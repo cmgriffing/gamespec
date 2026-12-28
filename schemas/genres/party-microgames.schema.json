@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/party-microgames.schema.json",
+  "title": "Party & Microgames Genre Config",
+  "description": "Rapid-fire 3-10 second micro-challenges with instant visual verbs, escalating tempo, and brisk pass/fail beats.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "structure",
+    "microgameDurationSeconds",
+    "promptCueStyle",
+    "failureModel"
+  ],
+  "properties": {
+    "structure": {
+      "type": "string",
+      "enum": [
+        "rapid-gauntlet",
+        "round-robin-party",
+        "score-attack-playlist",
+        "boss-capped-set",
+        "elimination-tournament"
+      ],
+      "description": "How individual microgames are sequenced and framed across a play session."
+    },
+    "microgameDurationSeconds": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 30,
+      "default": 5,
+      "description": "Baseline duration of a single microgame in seconds before speed-ups apply."
+    },
+    "promptCueStyle": {
+      "type": "string",
+      "enum": [
+        "single-verb-flash",
+        "icon-glyph",
+        "animated-demo-beat",
+        "rule-card",
+        "none-intuitive"
+      ],
+      "description": "How each microgame communicates its goal in under a second."
+    },
+    "failureModel": {
+      "type": "string",
+      "enum": [
+        "limited-lives",
+        "points-tally",
+        "knockout-elimination",
+        "streak-multiplier-reset",
+        "instant-sudden-death"
+      ],
+      "description": "How failing an individual microgame impacts the wider run or match."
+    },
+    "startingLives": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4,
+      "description": "Lives or hearts granted per gauntlet run when using limited-lives failure."
+    },
+    "speedEscalation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "description": "Tempo ramp settings that tighten reaction windows as the playlist progresses.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether microgames accelerate over the course of a run."
+        },
+        "stepEveryMicrogames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 4,
+          "description": "Number of microgames completed between speed-up beats."
+        },
+        "speedMultiplierStep": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.5,
+          "default": 0.12,
+          "description": "Additive simulation speed increase applied at each escalation step."
+        },
+        "maxSpeedMultiplier": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "default": 2.0,
+          "description": "Hard ceiling on speed multiplier so visual prompts remain humanly readable."
+        }
+      }
+    },
+    "intermissionBeatSeconds": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 6.0,
+      "default": 1.8,
+      "description": "Transition breather duration between microgames displaying pass/fail feedback and life/score state."
+    },
+    "bossMicrogameInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30,
+      "default": 10,
+      "description": "Number of microgames before triggering a multi-step boss microgame (0 disables boss beats)."
+    },
+    "microgamePoolSize": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 100,
+      "default": 8,
+      "description": "Number of distinct microgame templates active in the target prototype rotation."
+    },
+    "shufflePolicy": {
+      "type": "string",
+      "enum": [
+        "bag-no-repeat",
+        "weighted-difficulty-tiers",
+        "pure-random",
+        "fixed-sequence"
+      ],
+      "default": "bag-no-repeat",
+      "description": "Selection algorithm preventing stale back-to-back repeats and pacing variety."
+    },
+    "difficultyScaling": {
+      "type": "string",
+      "enum": [
+        "tier-1-to-3-variants",
+        "speed-only",
+        "tighter-hitboxes",
+        "modifier-mutators"
+      ],
+      "default": "tier-1-to-3-variants",
+      "description": "How repeated microgames grow harder across a session beyond raw clock speed."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive framing, shared world persistence, or unexpected rule linking the microgame playlist."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

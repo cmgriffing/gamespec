@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/survival-horror.schema.json",
+  "title": "Survival Horror Genre Config",
+  "description": "Resource scarcity, vulnerability, visibility constraints, stalking threats, and save-point tension.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scarcityAxis",
+    "threatBehavior",
+    "visibilityConstraint",
+    "saveMechanism",
+    "combatViability"
+  ],
+  "properties": {
+    "scarcityAxis": {
+      "type": "string",
+      "enum": [
+        "ammo-and-healing-supplies",
+        "battery-and-light-fuel",
+        "inventory-space-and-keys",
+        "sanity-and-calm-resources",
+        "multi-resource-survival"
+      ],
+      "description": "Primary depleted resource whose shortage forces anxious trade-offs."
+    },
+    "threatBehavior": {
+      "type": "string",
+      "enum": [
+        "patrolling-territorial",
+        "relentless-stalker-pursuer",
+        "sound-and-light-reactive",
+        "ambush-and-mimic",
+        "escalating-director-haunting"
+      ],
+      "description": "Behavioral pattern of primary threats creating dread and spatial pressure."
+    },
+    "visibilityConstraint": {
+      "type": "string",
+      "enum": [
+        "narrow-flashlight-cone",
+        "dynamic-line-of-sight-shadows",
+        "heavy-fog-short-draw",
+        "flickering-environmental-lights",
+        "fixed-angle-blind-corners"
+      ],
+      "description": "Perceptual limitation obscuring threats and amplifying atmospheric uncertainty."
+    },
+    "saveMechanism": {
+      "type": "string",
+      "enum": [
+        "safe-room-limited-tokens",
+        "safe-room-unlimited-manual",
+        "chapter-or-objective-checkpoints",
+        "single-slot-ironman-autosave"
+      ],
+      "description": "Save cadence governing how much exploration progress stays at risk."
+    },
+    "combatViability": {
+      "type": "string",
+      "enum": [
+        "defenseless-hide-and-flee",
+        "stun-and-escape-tools-only",
+        "clumsy-scarce-lethal-combat",
+        "tactical-weakpoint-dismemberment"
+      ],
+      "description": "How capable the player is of fighting back versus evading threats."
+    },
+    "inventorySlots": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 24,
+      "default": 6,
+      "description": "Strict carrying slot limit forcing painful leave-behind decisions and storage trips."
+    },
+    "safeRoomCadence": {
+      "type": "string",
+      "enum": [
+        "none",
+        "central-hub-storage-room",
+        "sparse-wing-save-rooms",
+        "portable-temporary-ward"
+      ],
+      "default": "central-hub-storage-room",
+      "description": "Frequency and nature of sanctuary spaces offering brief emotional relief."
+    },
+    "enemyLethalityHits": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 2,
+      "description": "Typical direct hits a player can survive from a primary threat before dying."
+    },
+    "stealthHidingSpots": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether players can break pursuit by ducking into lockers, alcoves, or dark cover."
+    },
+    "backtrackingKeyLoop": {
+      "type": "string",
+      "enum": [
+        "linear-gauntlet",
+        "interconnected-puzzle-mansion",
+        "hub-spokes-with-shortcuts",
+        "open-night-shelter-defense"
+      ],
+      "default": "interconnected-puzzle-mansion",
+      "description": "Spatial progression loop forcing players back through previously cleared—or newly haunted—corridors."
+    },
+    "tensionAudioVisualCue": {
+      "type": "string",
+      "enum": [
+        "diegetic-radio-static",
+        "heartbeat-and-vignette",
+        "environmental-footsteps-only",
+        "sanity-hallucination-distortion"
+      ],
+      "default": "diegetic-radio-static",
+      "description": "Proximity warning signal alerting the player to unseen danger."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature dread mechanic, vulnerability rule, or sensory subversion."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on pacing troughs, puzzle keys, or audio tension curves."
+    }
+  }
+}

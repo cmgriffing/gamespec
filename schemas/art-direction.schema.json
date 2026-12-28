@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/art-direction.schema.json",
+  "title": "GameSpec Art Direction",
+  "description": "Structured color palette, prototype vs. target visual direction, typography, lighting, and moodboard critique references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["palette", "styleKeywords", "prototypeVisuals"],
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "description": "6-digit RGB hex color string (e.g., #0E101A)."
+    }
+  },
+  "properties": {
+    "palette": {
+      "type": "object",
+      "description": "Semantic color roles rendered as live swatches with WCAG contrast checks.",
+      "additionalProperties": false,
+      "required": ["background", "primary", "accent", "text"],
+      "properties": {
+        "background": { "$ref": "#/$defs/hexColor" },
+        "surface": { "$ref": "#/$defs/hexColor" },
+        "primary": { "$ref": "#/$defs/hexColor" },
+        "secondary": { "$ref": "#/$defs/hexColor" },
+        "accent": { "$ref": "#/$defs/hexColor" },
+        "hazard": { "$ref": "#/$defs/hexColor" },
+        "text": { "$ref": "#/$defs/hexColor" }
+      }
+    },
+    "styleKeywords": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "3-6 concise aesthetic anchor words (e.g., neo-brutalist, crisp-vector, sun-bleached)."
+    },
+    "prototypeVisuals": {
+      "type": "object",
+      "description": "Low-friction, readable visual representation used for throwaway one-shot prototypes.",
+      "additionalProperties": false,
+      "required": ["renderingStyle", "readabilityRules"],
+      "properties": {
+        "renderingStyle": {
+          "type": "string",
+          "minLength": 3,
+          "description": "How the throwaway prototype renders (e.g., crisp geometric vector shapes with additive glow)."
+        },
+        "readabilityRules": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 3 },
+          "description": "Color/shape hierarchy rules so gameplay stays readable with zero art assets."
+        },
+        "placeholderShapes": {
+          "type": "string",
+          "description": "Concrete primitive mapping for entities (player, hazards, pickups, terrain)."
+        }
+      }
+    },
+    "targetVisuals": {
+      "type": "object",
+      "description": "Aspirational production visual direction reviewed prior to full implementation (required at Stage 2+).",
+      "additionalProperties": false,
+      "required": ["renderingStyle", "assetPipeline"],
+      "properties": {
+        "renderingStyle": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Final art style and shader/material direction."
+        },
+        "assetPipeline": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Planned authoring tools, sprite/mesh specs, or shader pipeline."
+        },
+        "animationGoals": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "uiStyle": {
+          "type": "string",
+          "description": "HUD and menu aesthetic direction (diegetic, minimal vector, tactile cards, etc.)."
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "displayFont": { "type": "string" },
+        "bodyFont": { "type": "string" },
+        "monoFont": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "lightingAndMood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atmosphere"],
+      "properties": {
+        "atmosphere": { "type": "string", "minLength": 3 },
+        "lightingModel": {
+          "type": "string",
+          "enum": [
+            "flat-unlit",
+            "2d-dynamic-lights",
+            "bloom-emissive",
+            "baked-lightmaps",
+            "realtime-pbr",
+            "stylized-cel"
+          ]
+        },
+        "moodShifts": { "type": "string" }
+      }
+    },
+    "moodboard": {
+      "type": "array",
+      "description": "Visual references with explicit Take and Avoid critique notes.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "source", "take", "avoid"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "imagePath": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Relative local image path resolved from the gamespec.json directory (inlined via --inline-images)."
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Remote image URL preserved as-is in rendered HTML."
+          },
+          "take": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 2 },
+            "description": "Visual elements, compositions, or palettes to adopt."
+          },
+          "avoid": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 2 },
+            "description": "Visual traits or clichés from this reference to explicitly reject."
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

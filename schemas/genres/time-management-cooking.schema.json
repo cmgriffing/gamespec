@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/time-management-cooking.schema.json",
+  "title": "Time Management & Cooking Genre Config",
+  "description": "Parallel order queues, station prep pipelines, customer patience timers, and rush-hour choreography.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "orderQueueModel",
+    "stationCount",
+    "prepStepsPerOrder",
+    "serviceExecutionModel"
+  ],
+  "properties": {
+    "orderQueueModel": {
+      "type": "string",
+      "enum": [
+        "fifo-ticket-rail",
+        "seated-table-timers",
+        "priority-vip-queue",
+        "continuous-conveyor-orders",
+        "hotkey-batch-tickets"
+      ],
+      "description": "How incoming customer requests are queued, ordered, and expired during a shift."
+    },
+    "stationCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12,
+      "default": 4,
+      "description": "Number of distinct prep, cooking, plating, or cleanup stations active in the workspace."
+    },
+    "prepStepsPerOrder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Minimum discrete prep or assembly actions required for the simplest dish."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Maximum discrete prep or assembly actions required for the most complex dish."
+        }
+      },
+      "description": "Complexity band of multi-step pipelines required to transform raw ingredients into plated orders."
+    },
+    "serviceExecutionModel": {
+      "type": "string",
+      "enum": [
+        "avatar-carry-stations",
+        "direct-station-assembly",
+        "hotkey-recipe-steps",
+        "automated-conveyor-kitchen"
+      ],
+      "description": "Spatial or procedural workflow through which the player executes dish assembly and delivery."
+    },
+    "patienceDecay": {
+      "type": "string",
+      "enum": [
+        "linear-gentle",
+        "linear-strict",
+        "segmented-tip-tiers",
+        "cascade-angry-contagion"
+      ],
+      "default": "segmented-tip-tiers",
+      "description": "How customer wait timers drain and impact tips, combo streaks, or shift failure strikes."
+    },
+    "rushWaveCurve": {
+      "type": "string",
+      "enum": [
+        "steady-trickle",
+        "lunch-and-dinner-peaks",
+        "escalating-endless-ramp",
+        "sudden-bus-arrivals"
+      ],
+      "default": "lunch-and-dinner-peaks",
+      "description": "Temporal arrival envelope shaping quiet prep windows versus chaotic rush peaks."
+    },
+    "burnOrSpoilHazard": {
+      "type": "string",
+      "enum": [
+        "none",
+        "burns-ruining-dish",
+        "fire-spread-extinguish",
+        "cold-quality-decay"
+      ],
+      "default": "burns-ruining-dish",
+      "description": "Failure consequence when dishes remain unattended on heat or sit plated too long."
+    },
+    "dishCleanupLoop": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether dirty plates or tools return and must be cleaned before reusing them for new orders."
+    },
+    "shiftDurationSeconds": {
+      "type": "integer",
+      "minimum": 45,
+      "maximum": 600,
+      "default": 180,
+      "description": "Target duration of a single service shift or level in seconds."
+    },
+    "menuComplexityCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 3,
+      "description": "Number of distinct recipes or order variants active simultaneously during a shift."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive kitchen hazard, layout modifier, or order-choreography twist."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional recipe timing, co-op collision, or difficulty tuning notes."
+    }
+  }
+}

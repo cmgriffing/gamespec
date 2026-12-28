@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/mystery-deduction.schema.json",
+  "title": "Mystery & Deduction Genre Config",
+  "description": "Clue gathering, contradiction spotting, hypothesis boards, and player-authored logical conclusions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidenceModel",
+    "deductionMechanic",
+    "wrongGuessPenalty",
+    "clueLinkBoard"
+  ],
+  "properties": {
+    "evidenceModel": {
+      "type": "string",
+      "enum": [
+        "physical-clues-and-statements",
+        "frozen-tableau-scenes",
+        "document-and-log-crossref",
+        "time-loop-observation",
+        "witness-testimony-contradictions"
+      ],
+      "description": "Primary form in which facts, alibis, and contradictions are gathered."
+    },
+    "deductionMechanic": {
+      "type": "string",
+      "enum": [
+        "fill-in-blank-sentences",
+        "fate-matrix-identity-cause",
+        "contradiction-present-evidence",
+        "node-link-hypothesis-graph",
+        "culprit-motive-method-accusation"
+      ],
+      "description": "Core interface through which the player proves they actually solved the mystery."
+    },
+    "wrongGuessPenalty": {
+      "type": "string",
+      "enum": [
+        "none-free-experimentation",
+        "batch-validation-anti-bruteforce",
+        "limited-strikes-credibility",
+        "narrative-consequence-wrong-verdict",
+        "cooldown-or-hint-unlock"
+      ],
+      "description": "How incorrect hypotheses are handled to discourage blind brute-forcing."
+    },
+    "clueLinkBoard": {
+      "type": "string",
+      "enum": [
+        "none-journal-only",
+        "corkboard-string-graph",
+        "structured-case-ledger",
+        "timeline-reconstruction-strip"
+      ],
+      "description": "Organizational workspace where the player reviews and synthesizes evidence."
+    },
+    "caseCountPrototype": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 1,
+      "description": "Number of self-contained solvable mysteries or scenarios in Slice 1."
+    },
+    "batchConfirmThreshold": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 3,
+      "description": "Number of simultaneous correct deductions needed before locking them in (1 = instant confirmation)."
+    },
+    "redHerringRatio": {
+      "type": "string",
+      "enum": [
+        "none-pure-signal",
+        "light-one-or-two-decoys",
+        "moderate-misdirection",
+        "heavy-unreliable-narrators"
+      ],
+      "default": "light-one-or-two-decoys",
+      "description": "Proportion of misleading clues or false alibis mixed into the evidence pool."
+    },
+    "suspectOrEntityCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20,
+      "default": 5,
+      "description": "Number of named suspects, victims, or entities cross-referenced in the prototype case."
+    },
+    "clueDiscoveryPacing": {
+      "type": "string",
+      "enum": [
+        "all-clues-open-from-start",
+        "gated-by-mini-deductions",
+        "time-scheduled-events",
+        "interrogation-unlocks"
+      ],
+      "default": "all-clues-open-from-start",
+      "description": "Whether the entire clue set is inspectable immediately or revealed in investigative stages."
+    },
+    "knowledgeGating": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether late discoveries unlock purely through player-learned codes, names, or rules rather than inventory flags."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature investigative lens or rule twist that shapes how truths are uncovered."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on logical proof trees, fairness rules, or spoiler safeguards."
+    }
+  }
+}

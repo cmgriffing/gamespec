@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/grid-match-puzzle.schema.json",
+  "title": "Grid & Match Puzzle Genre Module",
+  "description": "Tile-matching, falling blocks, chain cascades, and board clearing under move or time pressure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "matchMechanic",
+    "pressureModel",
+    "boardDimensions",
+    "winLoseCondition"
+  ],
+  "properties": {
+    "matchMechanic": {
+      "type": "string",
+      "enum": [
+        "swap-match-3",
+        "falling-tetromino",
+        "falling-color-pair",
+        "group-collapse",
+        "slide-merge",
+        "line-connect",
+        "tile-placement"
+      ],
+      "description": "Primary interaction verb used to form matches or clear board space."
+    },
+    "pressureModel": {
+      "type": "string",
+      "enum": [
+        "move-limited",
+        "timer-countdown",
+        "rising-stack",
+        "gravity-acceleration",
+        "turn-exchange",
+        "zen-endless"
+      ],
+      "description": "Source of tension pacing player decisions."
+    },
+    "boardDimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["columns", "rows"],
+      "description": "Active playable grid size in cells.",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 24,
+          "default": 8,
+          "description": "Number of horizontal columns on the puzzle board."
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 30,
+          "default": 8,
+          "description": "Number of vertical visible rows on the puzzle board."
+        }
+      }
+    },
+    "winLoseCondition": {
+      "type": "string",
+      "enum": [
+        "score-threshold",
+        "clear-target-tiles",
+        "top-out-survival",
+        "defeat-opponent-hp",
+        "reach-target-tile-value"
+      ],
+      "description": "Primary objective or failure boundary ending a board or run."
+    },
+    "symbolVariety": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12,
+      "default": 6,
+      "description": "Number of distinct tile colors, shapes, or piece types active in the spawn pool."
+    },
+    "cascadeMultiplierStyle": {
+      "type": "string",
+      "enum": ["none", "linear", "exponential", "fibonacci-combo"],
+      "default": "linear",
+      "description": "How chained gravity cascades scale score, energy, or attack output."
+    },
+    "specialTileCreation": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether 4+ matches or special shapes spawn bombs, line clearers, or wild tiles."
+    },
+    "gravityDirection": {
+      "type": "string",
+      "enum": ["down", "up", "four-way-slide", "radial-center", "none"],
+      "default": "down",
+      "description": "Direction remaining tiles compact or fall after a clear."
+    },
+    "deadlockHandling": {
+      "type": "string",
+      "enum": [
+        "auto-shuffle",
+        "game-over",
+        "wild-rescue-charge",
+        "free-swap-penalty"
+      ],
+      "default": "auto-shuffle",
+      "description": "Recovery behavior when the board reaches a state with zero valid moves."
+    },
+    "previewQueueSize": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 3,
+      "description": "Count of upcoming falling pieces or next-spawn tiles previewed in HUD."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature mechanic or rule bend that distinguishes this grid puzzle from standard clones."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional design notes, edge-case clarifications, or blend hooks."
+    }
+  }
+}

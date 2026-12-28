@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/platformer-3d.schema.json",
+  "title": "3D Platformer Genre Mechanics",
+  "description": "Three-dimensional spatial traversal, movement chains, landing depth readability, and vertical course structure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "courseStructure",
+    "movementChainStyle",
+    "movesetKit",
+    "depthReadabilityAid"
+  ],
+  "properties": {
+    "courseStructure": {
+      "type": "string",
+      "enum": [
+        "open-collectathon-sandbox",
+        "linear-obstacle-gauntlet",
+        "hub-and-stage-portals",
+        "vertical-climb-tower"
+      ],
+      "description": "Spatial goal architecture governing how players progress through 3D spaces."
+    },
+    "movementChainStyle": {
+      "type": "string",
+      "enum": [
+        "expressive-combo-tech",
+        "simple-accessible-hops",
+        "momentum-slope-flow",
+        "parkour-wall-chains"
+      ],
+      "description": "Core philosophy of chaining traversal actions together."
+    },
+    "movesetKit": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "triple-jump",
+          "long-jump",
+          "air-dive-roll",
+          "ground-pound",
+          "wall-kick",
+          "backflip",
+          "glide-hover",
+          "grapple-tether"
+        ]
+      },
+      "description": "3D traversal actions available to the character."
+    },
+    "depthReadabilityAid": {
+      "type": "string",
+      "enum": [
+        "crisp-drop-shadow",
+        "projected-landing-ring",
+        "vertical-laser-plumb",
+        "shadow-plus-elevation-ring"
+      ],
+      "description": "Visual grounding aid directly beneath the airborne player so 3D landing depth stays unambiguous."
+    },
+    "coyoteTimeMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 250,
+      "default": 120,
+      "description": "Grace window in milliseconds after stepping off a 3D edge where jump remains valid."
+    },
+    "jumpBufferMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 250,
+      "default": 130,
+      "description": "Pre-touchdown jump buffer window in milliseconds to preserve momentum across consecutive jumps."
+    },
+    "ledgeMantleMode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "auto-step-up",
+        "grab-and-climb",
+        "vault-preserve-momentum"
+      ],
+      "default": "grab-and-climb",
+      "description": "How near-miss jumps onto platform rims are forgiven and converted into successful climbs."
+    },
+    "airTurnRate": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1,
+      "default": 0.7,
+      "description": "Mid-air steering authority (0.1 = wide committed arcs, 1.0 = instant 360-degree air redirection)."
+    },
+    "diveCancelChain": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether aerial dives or ground-pounds can cancel into bounce or roll follow-ups to extend jump distance."
+    },
+    "slopeFrictionMode": {
+      "type": "string",
+      "enum": [
+        "snappy-grip",
+        "steep-slide-trigger",
+        "momentum-skiing"
+      ],
+      "default": "steep-slide-trigger",
+      "description": "How inclined 3D surfaces affect traction, sliding speed, and uphill jump-boosts."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature 3D traversal twist (e.g., throwing a hat bounce-pad, shifting gravity normals, or phase-toggling platforms)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional 3D collision, feel, or landmark layout notes."
+    }
+  }
+}

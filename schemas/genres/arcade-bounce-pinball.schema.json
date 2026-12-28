@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/arcade-bounce-pinball.schema.json",
+  "title": "Arcade Bounce / Pinball Genre Module",
+  "description": "Elastic ricochet, paddle or flipper actuation, bumper chains, and score-combo physics arenas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "playfieldArchetype",
+    "actuationModel",
+    "ballLossCondition",
+    "scoringEngine"
+  ],
+  "properties": {
+    "playfieldArchetype": {
+      "type": "string",
+      "enum": [
+        "classic-pinball-table",
+        "pachinko-peggle-drop",
+        "brick-breaker-paddle",
+        "multi-room-pinball-adventure",
+        "combat-ricochet-arena"
+      ],
+      "description": "Structural layout and primary spatial fantasy of the bounce playfield."
+    },
+    "actuationModel": {
+      "type": "string",
+      "enum": [
+        "dual-flippers",
+        "sliding-paddle",
+        "aimed-ball-launcher",
+        "radial-bumper-ring",
+        "sling-and-flippers"
+      ],
+      "description": "How the player imparts velocity and directional control to the ball."
+    },
+    "ballLossCondition": {
+      "type": "string",
+      "enum": [
+        "bottom-drain-stock",
+        "turn-limited-shots",
+        "timed-drain-respawn",
+        "hp-damage-on-drain",
+        "zero-drain-combo-reset"
+      ],
+      "description": "Penalty applied when a ball exits the active play zone."
+    },
+    "scoringEngine": {
+      "type": "string",
+      "enum": [
+        "bumper-chain-multiplier",
+        "peg-clear-damage",
+        "table-mission-modes",
+        "brick-wave-clear",
+        "trickshot-bank-bonus"
+      ],
+      "description": "How ricochets convert into score, combat damage, or progression objectives."
+    },
+    "restitutionCoefficient": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.5,
+      "default": 0.92,
+      "description": "Baseline bounciness of surfaces and bumpers (values above 1.0 inject extra energy)."
+    },
+    "gravityScale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 1.0,
+      "description": "Relative downward pull on the ball (0.0 for zero-gravity brick-breakers or arenas)."
+    },
+    "nudgeOrTiltMechanic": {
+      "type": "string",
+      "enum": [
+        "none",
+        "cooldown-shove",
+        "tilt-warning-meter",
+        "directional-air-dash"
+      ],
+      "default": "tilt-warning-meter",
+      "description": "Emergency impulse available to save drains or redirect trajectories."
+    },
+    "multiballMaxCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 3,
+      "description": "Maximum simultaneous balls permitted on the playfield during multiball states."
+    },
+    "startingBallStock": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3,
+      "description": "Initial reserve of balls or shots before a round ends."
+    },
+    "ballSaveSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 6,
+      "description": "Post-launch grace timer during which drained balls automatically return."
+    },
+    "aimPreviewBounces": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 1,
+      "description": "Number of wall or peg deflection segments previewed for aimed-shot playfields."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature table gimmick, ball transformation, or hybrid rule twist."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional physics tuning notes, table flow ideas, or genre-blending details."
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/fps.schema.json",
+  "title": "First-Person Shooter Genre Mechanics",
+  "description": "First-person gunplay ballistics, arena/corridor movement tech, weapon switching, and combat sustain loops.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "movementTechProfile",
+    "ballisticsModel",
+    "sustainLoop",
+    "loadoutStructure"
+  ],
+  "properties": {
+    "movementTechProfile": {
+      "type": "string",
+      "enum": [
+        "boomer-shooter-high-speed",
+        "tactical-grounded-peek",
+        "parkour-slide-wallrun",
+        "speedrun-card-boost"
+      ],
+      "description": "Core first-person locomotion cadence and agility ceiling."
+    },
+    "ballisticsModel": {
+      "type": "string",
+      "enum": [
+        "hitscan-primary",
+        "fast-projectile-primary",
+        "mixed-hitscan-and-projectile",
+        "ballistic-drop-sim"
+      ],
+      "description": "How shots travel from muzzle to target and reward leading or flick accuracy."
+    },
+    "sustainLoop": {
+      "type": "string",
+      "enum": [
+        "aggressive-kill-siphon",
+        "arena-health-armor-pickups",
+        "regenerating-shield-cover",
+        "scarcity-medkit-inventory"
+      ],
+      "description": "Primary recovery pressure pulling players either into aggressive close combat or cautious cover play."
+    },
+    "loadoutStructure": {
+      "type": "string",
+      "enum": [
+        "full-weapon-wheel",
+        "two-gun-tactical-slots",
+        "single-modular-weapon",
+        "consumable-discard-weapons"
+      ],
+      "description": "How many weapons the player carries simultaneously and why they rotate between them."
+    },
+    "aimDownSightsModel": {
+      "type": "string",
+      "enum": [
+        "hipfire-only",
+        "alt-fire-weapon-mod",
+        "precision-ads-zoom",
+        "tactical-ads-accuracy-gate"
+      ],
+      "default": "alt-fire-weapon-mod",
+      "description": "Role of secondary fire / right-click between pure hipfire mobility, weapon alt-fires, or precision iron sights."
+    },
+    "recoilPatternStyle": {
+      "type": "string",
+      "enum": [
+        "minimal-arcade-kick",
+        "predictable-spray-pattern",
+        "random-cone-bloom",
+        "visual-punch-only"
+      ],
+      "default": "minimal-arcade-kick",
+      "description": "How repeated shots displace aim and reward burst control or spray mastery."
+    },
+    "weakpointMultiplier": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 2,
+      "description": "Damage multiplier applied on headshots or exposed glowing enemy weakpoints."
+    },
+    "airControlFactor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.75,
+      "description": "Mid-air strafing authority enabling bunnyhopping, air-dodging, or committed jump arcs."
+    },
+    "weaponSwapMs": {
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 1200,
+      "default": 220,
+      "description": "Equip transition time in milliseconds governing quick-swap weapon combos versus deliberate loadouts."
+    },
+    "mobilityTechVerbs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "dash",
+          "crouch-slide",
+          "slam-drop",
+          "wall-jump",
+          "rocket-impulse",
+          "grapple-whiplash"
+        ]
+      },
+      "default": [
+        "dash",
+        "crouch-slide"
+      ],
+      "description": "Supplemental movement verbs extending base sprint and jump flow."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature FPS combat twist (e.g., punching your own shotgun pellets, ricocheting shots off tossed coins, or discarding guns for movement bursts)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional arena sightline, muzzle feel, or enemy projectile speed notes."
+    }
+  }
+}

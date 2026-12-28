@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/beat-em-up.schema.json",
+  "title": "Beat 'Em Up Genre Mechanics",
+  "description": "Belt-scrolling or arena crowd-control brawling built around grabs, juggles, wave lock-ins, special risk costs, and Z-plane hit clarity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "arenaLaneModel",
+    "crowdControlKit",
+    "specialMoveCost",
+    "encounterPacing"
+  ],
+  "properties": {
+    "arenaLaneModel": {
+      "type": "string",
+      "enum": [
+        "belt-scroll-2-5d-plane",
+        "flat-2d-side-arena",
+        "isometric-brawl-yard",
+        "3d-arena-brawler"
+      ],
+      "description": "Spatial fighting plane determining depth alignment and crowd positioning."
+    },
+    "crowdControlKit": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "grab-and-throw",
+          "launcher-air-juggle",
+          "wall-bounce-slam",
+          "crowd-clear-special",
+          "dodge-roll-weave",
+          "ground-otg-pickup"
+        ]
+      },
+      "description": "Signature brawler verbs used to herd, isolate, and style on packs of enemies."
+    },
+    "specialMoveCost": {
+      "type": "string",
+      "enum": [
+        "recoverable-hp-drain",
+        "combo-built-super-meter",
+        "fixed-cooldown",
+        "limited-star-charges"
+      ],
+      "description": "Risk-reward cost behind invincible crowd-clearing special attacks."
+    },
+    "encounterPacing": {
+      "type": "string",
+      "enum": [
+        "go-arrow-screen-locks",
+        "continuous-scrolling-waves",
+        "single-arena-round-clear"
+      ],
+      "description": "How enemy waves gate forward movement across a stage."
+    },
+    "zLaneHitTolerancePx": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 64,
+      "default": 18,
+      "description": "Generous depth-band tolerance in pixels so attacks connect cleanly on 2.5D belt-scroll lanes."
+    },
+    "maxSimultaneousAttackers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 2,
+      "description": "AI attack token cap limiting how many enemies actively swing at the player at once while others flank."
+    },
+    "juggleGravityDecay": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2,
+      "default": 0.85,
+      "description": "Gravity escalation factor per aerial hit to keep juggles expressive without trivial infinite loops."
+    },
+    "pickupTypes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "healing-food",
+          "melee-weapons",
+          "throwables",
+          "score-treasure",
+          "super-orbs"
+        ]
+      },
+      "default": [
+        "healing-food",
+        "melee-weapons"
+      ],
+      "description": "Interactive floor drops found in crates or dropped by enemies."
+    },
+    "knockdownIFramesMs": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 2000,
+      "default": 750,
+      "description": "Wakeup invulnerability window in milliseconds preventing unfair enemy dogpiling after knockdown."
+    },
+    "comboTimerSeconds": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3.5,
+      "description": "Grace duration before an active hit-chain counter cashes out or resets."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature brawler twist (e.g., bowling knocked enemies into explosive stage props or tag-swapping fighters mid-juggle)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional enemy archetype mix, friendly-fire toggle, or boss armor notes."
+    }
+  }
+}

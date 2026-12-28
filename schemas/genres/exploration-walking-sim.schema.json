@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/exploration-walking-sim.schema.json",
+  "title": "Exploration / Walking Sim Genre Config",
+  "description": "Low-combat spatial discovery driven by sightlines, environmental storytelling, landmarks, and quiet pacing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "worldTopology",
+    "wayfindingStrategy",
+    "narrativeDelivery",
+    "discoveryTool"
+  ],
+  "properties": {
+    "worldTopology": {
+      "type": "string",
+      "enum": [
+        "linear-scenic-trail",
+        "open-island-landmarks",
+        "layered-hub-and-vignettes",
+        "recursive-impossible-spaces"
+      ],
+      "description": "Spatial layout inviting curiosity and steering player flow through the environment."
+    },
+    "wayfindingStrategy": {
+      "type": "string",
+      "enum": [
+        "visual-sightlines-and-landmarks",
+        "diegetic-compass-or-map",
+        "audio-beacons-and-chimes",
+        "light-and-trail-breadcrumbs",
+        "minimal-hud-markers"
+      ],
+      "description": "Primary cue system guiding players toward discoveries without cluttered UI."
+    },
+    "narrativeDelivery": {
+      "type": "string",
+      "enum": [
+        "environmental-props-only",
+        "radio-or-companion-banter",
+        "discoverable-notes-and-audio-logs",
+        "visual-vignette-memories",
+        "interactive-object-inspection"
+      ],
+      "description": "How story and emotional resonance emerge as the player explores."
+    },
+    "discoveryTool": {
+      "type": "string",
+      "enum": [
+        "none-pure-observation",
+        "camera-or-sketchbook",
+        "scanner-or-signal-tuner",
+        "flashlight-or-lantern",
+        "glider-or-climbing-gear"
+      ],
+      "description": "Primary diegetic gadget or expressive verb carried during exploration."
+    },
+    "landmarkCountPrototype": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20,
+      "default": 4,
+      "description": "Number of major distinct landmarks or story vignettes included in Slice 1."
+    },
+    "traversalPace": {
+      "type": "string",
+      "enum": [
+        "meditative-slow-walk",
+        "brisk-hike-with-sprint",
+        "expressive-climb-and-glide",
+        "floating-or-drifting"
+      ],
+      "default": "brisk-hike-with-sprint",
+      "description": "Movement tempo and kinetic expressiveness while crossing terrain."
+    },
+    "environmentalInteractivity": {
+      "type": "string",
+      "enum": [
+        "look-and-trigger-only",
+        "pickup-and-rotate-props",
+        "light-environmental-puzzles",
+        "reactive-flora-and-weather"
+      ],
+      "default": "pickup-and-rotate-props",
+      "description": "Depth of physical interaction available when inspecting the world."
+    },
+    "atmosphereShiftCurve": {
+      "type": "string",
+      "enum": [
+        "static-mood",
+        "time-of-day-progression",
+        "biome-zone-transitions",
+        "dynamic-weather-escalation",
+        "surreal-tone-twist"
+      ],
+      "default": "time-of-day-progression",
+      "description": "How lighting, color palette, and ambient tone evolve across the journey."
+    },
+    "failStatePresence": {
+      "type": "string",
+      "enum": [
+        "none-zero-failure",
+        "gentle-respawn-hazards",
+        "light-stamina-or-cold-nudge"
+      ],
+      "default": "none-zero-failure",
+      "description": "Whether light environmental friction exists or traversal is completely failure-free."
+    },
+    "collectibleRole": {
+      "type": "string",
+      "enum": [
+        "none",
+        "optional-lore-fragments",
+        "unlock-traversal-upgrades",
+        "world-restoration-tokens"
+      ],
+      "default": "optional-lore-fragments",
+      "description": "Purpose served by optional pickups scattered off the golden path."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature sensory, spatial, or emotional hook that makes wandering unforgettable."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on vista composition, pacing beats, or diegetic UI."
+    }
+  }
+}

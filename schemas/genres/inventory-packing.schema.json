@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/inventory-packing.schema.json",
+  "title": "Inventory Packing Genre Config",
+  "description": "Spatial grid-tetris item organization where shape rotation, adjacency bonuses, and weight trade-offs matter.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gridDimensions",
+    "itemShapes",
+    "rotationAllowed"
+  ],
+  "properties": {
+    "gridDimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["columns", "rows"],
+      "description": "Starting width and height of the spatial packing grid in cells.",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 16,
+          "default": 6,
+          "description": "Number of horizontal grid cells."
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 16,
+          "default": 5,
+          "description": "Number of vertical grid cells."
+        }
+      }
+    },
+    "itemShapes": {
+      "type": "string",
+      "enum": [
+        "rectangles-only",
+        "polyominoes-tetris",
+        "irregular-with-dead-cells",
+        "mixed-rectangles-and-polyominoes"
+      ],
+      "description": "Geometric footprint family used by packable items."
+    },
+    "rotationAllowed": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether items can be rotated in 90-degree increments to fit gaps or orient directional synergies."
+    },
+    "adjacencyBonuses": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether neighboring or star-targeted item placements trigger stat buffs, cooldown reductions, or combos."
+    },
+    "weightLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "description": "Optional mass constraint layered over grid space to create space-versus-weight trade-offs.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether carried item weight is tracked alongside spatial footprint."
+        },
+        "maxWeight": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 30,
+          "description": "Weight threshold before encumbrance triggers."
+        },
+        "encumbranceBehavior": {
+          "type": "string",
+          "enum": [
+            "hard-block",
+            "speed-penalty",
+            "stamina-drain",
+            "value-risk"
+          ],
+          "default": "speed-penalty",
+          "description": "Effect applied when total packed weight exceeds maxWeight."
+        }
+      }
+    },
+    "overflowHandling": {
+      "type": "string",
+      "enum": [
+        "drop-or-leave-behind",
+        "temporary-staging-tray",
+        "auto-sell-scrap",
+        "encumbered-overflow-slot",
+        "destroy-on-close"
+      ],
+      "default": "drop-or-leave-behind",
+      "description": "What happens to loot that does not fit when closing the inventory or ending a prep phase."
+    },
+    "gridExpansionModel": {
+      "type": "string",
+      "enum": [
+        "fixed-size",
+        "unlock-cells-per-level",
+        "nested-pouch-containers",
+        "purchasable-bag-modules"
+      ],
+      "default": "fixed-size",
+      "description": "Whether and how the usable grid footprint expands across progression."
+    },
+    "damagedOrBlockedCells": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether hazards, hull damage, or awkward bag silhouettes block individual cells inside the bounding box."
+    },
+    "autoSortAssist": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether an automatic packing helper is offered (usually false when spatial fitting is the core fun)."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive spatial rule such as gravity settling, fragile cargo, heat propagation, or directional weapon arcs."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

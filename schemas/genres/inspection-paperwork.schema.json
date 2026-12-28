@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/inspection-paperwork.schema.json",
+  "title": "Inspection & Paperwork Genre Module",
+  "description": "Cross-referencing documents, spotting discrepancies under evolving rules, and making consequential approve/deny calls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "documentTypes",
+    "ruleEscalationCadence",
+    "decisionVerdicts",
+    "quotaOrTimer",
+    "mistakeFeedback"
+  ],
+  "properties": {
+    "documentTypes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "passport-id",
+          "entry-permit",
+          "cargo-manifest",
+          "medical-certificate",
+          "warrant-bulletin",
+          "financial-ledger",
+          "botanical-specimen",
+          "magic-contract",
+          "incident-report"
+        ]
+      },
+      "description": "Distinct document or artifact categories inspected and cross-referenced at the desk."
+    },
+    "ruleEscalationCadence": {
+      "type": "string",
+      "enum": [
+        "daily-new-rule",
+        "per-shift-wave",
+        "mid-shift-bulletins",
+        "case-by-case-modifiers",
+        "static-ruleset"
+      ],
+      "description": "How often new compliance directives or exceptions enter the rulebook."
+    },
+    "decisionVerdicts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "deny",
+          "detain",
+          "interrogate",
+          "escalate-supervisor",
+          "stamp-conditional",
+          "confiscate",
+          "forge-override"
+        ]
+      },
+      "description": "Available final stamps or disposition actions the inspector can issue."
+    },
+    "quotaOrTimer": {
+      "type": "string",
+      "enum": [
+        "shift-clock-only",
+        "applicant-quota-only",
+        "clock-plus-minimum-quota",
+        "untimed-case-stack"
+      ],
+      "description": "Pacing structure determining when a shift ends and whether throughput pressure applies."
+    },
+    "mistakeFeedback": {
+      "type": "string",
+      "enum": [
+        "immediate-citation",
+        "delayed-end-of-shift-audit",
+        "silent-consequence-drift",
+        "grace-warnings-then-fine"
+      ],
+      "description": "When and how the system reveals that an inspection call missed a discrepancy."
+    },
+    "discrepancyCategories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "expired-date",
+          "forged-seal",
+          "name-mismatch",
+          "photo-appearance-mismatch",
+          "missing-document",
+          "contraband-weight-mismatch",
+          "rule-clause-violation",
+          "alibi-contradiction"
+        ]
+      },
+      "default": ["expired-date", "name-mismatch", "missing-document"],
+      "description": "Types of errors or anomalies procedurally or hand-authored into cases."
+    },
+    "crossReferenceTool": {
+      "type": "string",
+      "enum": [
+        "manual-visual-scan",
+        "highlight-contradiction-linker",
+        "draggable-overlay-scanner",
+        "rulebook-tab-lookup"
+      ],
+      "default": "highlight-contradiction-linker",
+      "description": "Primary interaction mechanic for proving a mismatch between two fields or rules."
+    },
+    "deskWorkspaceLayout": {
+      "type": "string",
+      "enum": [
+        "free-draggable-papers",
+        "snapped-comparison-slots",
+        "split-pane-dossier"
+      ],
+      "default": "free-draggable-papers",
+      "description": "Spatial arrangement of active paperwork, stamps, and reference manuals."
+    },
+    "moralPressureLayer": {
+      "type": "string",
+      "enum": [
+        "none",
+        "bribes-and-pleas",
+        "family-upkeep-economy",
+        "faction-reputation-consequences"
+      ],
+      "default": "bribes-and-pleas",
+      "description": "Narrative or economic tension tempting the inspector to bend the rules."
+    },
+    "dailyTargetApplicants": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 30,
+      "default": 8,
+      "description": "Target number of applicants or dossiers processed in a single shift."
+    },
+    "freeMistakesPerShift": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 2,
+      "description": "Grace citations allowed per shift before wage fines or strike penalties trigger."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive thematic setting, tactile tool, or subversion of bureaucratic inspection."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional rulebook formatting details, edge-case adjudication notes, or narrative hooks."
+    }
+  }
+}

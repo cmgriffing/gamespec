@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/timing-bar-qte.schema.json",
+  "title": "Timing Bar & QTE Genre Config",
+  "description": "Crisp sweet-spot meter, radial dial, or short input sequence translating precision timing into tiered outcomes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "presentation",
+    "speedCurve",
+    "hitZones",
+    "missPenalty"
+  ],
+  "properties": {
+    "presentation": {
+      "type": "string",
+      "enum": [
+        "linear-oscillating-bar",
+        "radial-skill-check-dial",
+        "shrinking-concentric-ring",
+        "button-prompt-sequence",
+        "hold-and-release-charge",
+        "dual-axis-golf-meter"
+      ],
+      "description": "Visual geometry and input cadence of the timing check."
+    },
+    "speedCurve": {
+      "type": "string",
+      "enum": [
+        "constant",
+        "ease-in-out-pendulum",
+        "accelerating-per-stage",
+        "randomized-per-attempt",
+        "jitter-feint"
+      ],
+      "description": "Marker velocity profile balancing readability against high-stakes tension."
+    },
+    "hitZones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goodWidthPercent"],
+      "description": "Proportional sweet-spot zones defining critical, good, and miss outcomes across the track.",
+      "properties": {
+        "perfectWidthPercent": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 30,
+          "default": 6,
+          "description": "Width of the critical/perfect sweet spot as a percentage of the full track."
+        },
+        "goodWidthPercent": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 60,
+          "default": 22,
+          "description": "Total width of the acceptable hit zone (including the perfect core) as a percentage of the full track."
+        },
+        "hazardZoneEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether an explicit hazard band inflicts an escalated penalty if struck."
+        }
+      }
+    },
+    "missPenalty": {
+      "type": "string",
+      "enum": [
+        "reduced-effect",
+        "zero-effect-turn-ends",
+        "noise-or-regression-spike",
+        "self-damage-or-stagger",
+        "abort-entire-action"
+      ],
+      "description": "Consequence when the player misses the good hit zone or lets the timing prompt expire."
+    },
+    "consecutiveStages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 1,
+      "description": "Number of chained timing inputs required to complete a single check."
+    },
+    "telegraphLeadMs": {
+      "type": "integer",
+      "minimum": 150,
+      "maximum": 2000,
+      "default": 550,
+      "description": "Warning cue lead time in milliseconds before the active marker reaches or enters the hit zone."
+    },
+    "bounceCyclesAllowed": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1,
+      "description": "Number of marker sweeps permitted before an automatic miss (1 = single pass, >1 = rhythmic bounce)."
+    },
+    "perfectBonusEffect": {
+      "type": "string",
+      "enum": [
+        "damage-or-yield-multiplier",
+        "skip-next-stage",
+        "bonus-meter-progress",
+        "resource-refund",
+        "status-proc"
+      ],
+      "default": "damage-or-yield-multiplier",
+      "description": "Distinct reward differentiating a perfect strike from a regular good hit."
+    },
+    "inputAccessibilityMode": {
+      "type": "string",
+      "enum": [
+        "strict-timing",
+        "auto-good-assist-option",
+        "wider-window-toggle",
+        "hold-substitute-for-mash"
+      ],
+      "default": "wider-window-toggle",
+      "description": "Accessibility accommodation ensuring timing checks remain fair without soft-locking main progression."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive diegetic twist such as moving sweet spots, risk-reward double-or-nothing chains, or environmental interference."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

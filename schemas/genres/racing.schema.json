@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/racing.schema.json",
+  "title": "Racing Genre Module",
+  "description": "Speed, drift grip curves, track flow, boost economy, and lap or checkpoint competition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handlingModel",
+    "trackFormat",
+    "boostMechanic",
+    "collisionPenalty"
+  ],
+  "properties": {
+    "handlingModel": {
+      "type": "string",
+      "enum": [
+        "arcade-grip-drift",
+        "simcade-weight-transfer",
+        "top-down-micro-steer",
+        "kart-hop-powerslide",
+        "anti-gravity-airbrake"
+      ],
+      "description": "Core steering physics and lateral slip philosophy."
+    },
+    "trackFormat": {
+      "type": "string",
+      "enum": [
+        "circuit-laps",
+        "point-to-point-sprint",
+        "time-trial-medal-ghost",
+        "checkpoint-arcade-countdown",
+        "elimination-knockout"
+      ],
+      "description": "Course progression and race victory format."
+    },
+    "boostMechanic": {
+      "type": "string",
+      "enum": [
+        "none",
+        "drift-charge-mini-turbo",
+        "recharge-nitro-bar",
+        "pickup-pads-and-items",
+        "slipstream-draft-fuel"
+      ],
+      "description": "Primary burst-speed system and how players earn it on track."
+    },
+    "collisionPenalty": {
+      "type": "string",
+      "enum": [
+        "speed-scrub-bounce",
+        "wall-grind-spark",
+        "spinout-or-wreck-respawn",
+        "hull-damage-bar",
+        "ghost-no-contact"
+      ],
+      "description": "Consequence of hitting barriers, hazards, or rival vehicles."
+    },
+    "driftAssist": {
+      "type": "string",
+      "enum": [
+        "none",
+        "countersteer-damping",
+        "snap-angle-drift",
+        "auto-drift-corners"
+      ],
+      "default": "countersteer-damping",
+      "description": "Stabilization behavior helping players hold controlled drifts through corners."
+    },
+    "lapCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3,
+      "description": "Standard lap count for circuit races (set to 1 for point-to-point sprints)."
+    },
+    "aiRubberBanding": {
+      "type": "string",
+      "enum": [
+        "none",
+        "subtle-pack-tension",
+        "strong-arcade-catchup",
+        "ghost-only"
+      ],
+      "default": "subtle-pack-tension",
+      "description": "Dynamic pace scaling applied to AI opponents to keep packs competitive."
+    },
+    "surfaceTractionVariance": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether tarmac, gravel, grass, or ice meaningfully change grip and top speed."
+    },
+    "offTrackRecovery": {
+      "type": "string",
+      "enum": [
+        "manual-rejoin",
+        "auto-respawn-track",
+        "instant-reset-hotkey",
+        "speed-capped-rough"
+      ],
+      "default": "auto-respawn-track",
+      "description": "How vehicles recover after leaving the track boundary or flipping."
+    },
+    "racerFieldSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24,
+      "default": 8,
+      "description": "Total active vehicles on track including the player (1 for solo time trials)."
+    },
+    "slipstreamBonusRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.12,
+      "description": "Peak fractional top-speed gain earned by drafting behind a rival."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature track gimmick, vehicle transformation, or rule twist."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional vehicle feel notes, track design constraints, or hybrid loop ideas."
+    }
+  }
+}

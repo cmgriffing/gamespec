@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/sports.schema.json",
+  "title": "Sports & Arcade Athletics Genre Module",
+  "description": "Match-based scoring rulesets, ball or puck physics, team or 1v1 positioning, and clutch comeback mechanics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sportArchetype",
+    "matchStructure",
+    "possessionAndBallPhysics",
+    "teamRosterFormat"
+  ],
+  "properties": {
+    "sportArchetype": {
+      "type": "string",
+      "enum": [
+        "goal-ball-arena",
+        "net-rally-duel",
+        "bat-and-pitch-diamond",
+        "precision-shot-golf-bowling",
+        "combat-disc-or-dodgeball"
+      ],
+      "description": "Core athletic scoring fantasy and arena geometry."
+    },
+    "matchStructure": {
+      "type": "string",
+      "enum": [
+        "timed-halves-or-clock",
+        "first-to-point-cap",
+        "best-of-sets",
+        "inning-or-turn-frames",
+        "sudden-death-rounds"
+      ],
+      "description": "Match pacing and win condition cadence."
+    },
+    "possessionAndBallPhysics": {
+      "type": "string",
+      "enum": [
+        "free-elastic-physics",
+        "magnet-dribble-attach",
+        "hit-timing-arc-lock",
+        "curve-spin-projectile",
+        "turn-slingshot-impulse"
+      ],
+      "description": "How players interact with, carry, strike, or deflect the ball or puck."
+    },
+    "teamRosterFormat": {
+      "type": "string",
+      "enum": [
+        "1v1-duel",
+        "2v2-pair",
+        "3v3-arcade-squad",
+        "full-team-switch-active",
+        "solo-score-run"
+      ],
+      "description": "Number of active athletes per side and how player focus maps to them."
+    },
+    "matchDurationSeconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 900,
+      "default": 180,
+      "description": "Regulation clock length in seconds (or target duration for point-cap matches)."
+    },
+    "pointsToWin": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 7,
+      "description": "Score target required to win a match or set when using point-cap scoring."
+    },
+    "shotPrecisionModel": {
+      "type": "string",
+      "enum": [
+        "physics-contact-angle",
+        "directional-aim-charge",
+        "timing-sweet-spot-bar",
+        "auto-aim-with-spin"
+      ],
+      "default": "directional-aim-charge",
+      "description": "How shot power, placement, and curve are determined at release."
+    },
+    "specialOrClutchMeter": {
+      "type": "string",
+      "enum": [
+        "none",
+        "charged-super-shot",
+        "boost-stamina-gauge",
+        "overdrive-team-synergy",
+        "underdog-comeback-buff"
+      ],
+      "default": "charged-super-shot",
+      "description": "High-impact arcade resource built through rallies, tackles, or clean plays."
+    },
+    "foulAndBoundaryRules": {
+      "type": "string",
+      "enum": [
+        "arcade-enclosed-walls",
+        "out-of-bounds-reset",
+        "strict-referee-fouls",
+        "hazard-ring-out"
+      ],
+      "default": "arcade-enclosed-walls",
+      "description": "How arena boundaries and physical contact are enforced."
+    },
+    "overtimeRule": {
+      "type": "string",
+      "enum": [
+        "sudden-death-golden-goal",
+        "extra-timed-period",
+        "tiebreaker-shootout",
+        "draw-allowed"
+      ],
+      "default": "sudden-death-golden-goal",
+      "description": "Tie-resolution rule when regulation ends level."
+    },
+    "aiTeammateAutonomy": {
+      "type": "string",
+      "enum": [
+        "none-solo",
+        "role-anchored-zones",
+        "pass-call-responsive",
+        "full-squad-switch"
+      ],
+      "default": "role-anchored-zones",
+      "description": "Behavior of non-controlled teammates during team matches."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature arcade rule twist, arena hazard, or fantastical sport hook."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional match rules, scoring zone details, or tournament loop notes."
+    }
+  }
+}

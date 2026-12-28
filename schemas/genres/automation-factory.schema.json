@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/automation-factory.schema.json",
+  "title": "Automation & Factory Genre Config",
+  "description": "Resource extraction, transport logistics, machine throughput ratios, and recursive production chains.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transportModel",
+    "resourceChainDepth",
+    "extractionModel",
+    "productionGoal"
+  ],
+  "properties": {
+    "transportModel": {
+      "type": "string",
+      "enum": [
+        "conveyor-belts",
+        "inserter-arms-and-belts",
+        "pipes-and-fluids",
+        "logistic-drones",
+        "rail-and-trains",
+        "programmable-arms",
+        "abstract-links"
+      ],
+      "description": "Primary spatial logistics mechanism routing items or fluids between machines."
+    },
+    "resourceChainDepth": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12,
+      "description": "Number of sequential transformation tiers from raw extraction to the target finished output."
+    },
+    "extractionModel": {
+      "type": "string",
+      "enum": [
+        "infinite-nodes",
+        "depleting-patches",
+        "renewable-synthesis",
+        "abstract-spawners"
+      ],
+      "description": "Whether resource deposits exhaust over time (forcing expansion) or yield continuously."
+    },
+    "productionGoal": {
+      "type": "string",
+      "enum": [
+        "throughput-per-minute",
+        "cumulative-quota-delivery",
+        "science-pack-research",
+        "exact-shape-or-molecule-assembly",
+        "profit-export"
+      ],
+      "description": "Core milestone metric validating that the player's automated pipeline succeeds."
+    },
+    "bottleneckFeedback": {
+      "type": "string",
+      "enum": [
+        "visual-belt-backup",
+        "machine-status-lights",
+        "items-per-minute-inspector",
+        "flow-heatmap-overlay",
+        "combined-visual-and-telemetry"
+      ],
+      "default": "combined-visual-and-telemetry",
+      "description": "Diagnostic signaling that reveals input starvation, output jams, and ratio mismatches."
+    },
+    "blueprintCopyPaste": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether players can select, rotate, and stamp modular machine layouts cleanly."
+    },
+    "powerNetwork": {
+      "type": "string",
+      "enum": [
+        "none",
+        "global-capacity-pool",
+        "pole-grid-coverage",
+        "fuel-fed-machines",
+        "torque-and-shafts"
+      ],
+      "default": "global-capacity-pool",
+      "description": "Energy or mechanical power model governing factory uptime and brownout behavior."
+    },
+    "wasteOrByproducts": {
+      "type": "string",
+      "enum": [
+        "none",
+        "solid-slag-disposal",
+        "fluid-or-heat-venting",
+        "pollution-aggro",
+        "recyclable-secondary-outputs"
+      ],
+      "default": "none",
+      "description": "Secondary outputs, waste streams, or pollution that must be routed, vented, or recycled."
+    },
+    "splitterAndFilterLogic": {
+      "type": "string",
+      "enum": [
+        "basic-mergers-splitters",
+        "item-filters-and-priority",
+        "circuit-signals-and-combinators"
+      ],
+      "default": "item-filters-and-priority",
+      "description": "Routing control primitives available for balancing lanes, sorting items, or gating machines."
+    },
+    "gridFootprintScale": {
+      "type": "string",
+      "enum": [
+        "micro-puzzle-board",
+        "compact-single-screen",
+        "chunked-expanding-map"
+      ],
+      "default": "compact-single-screen",
+      "description": "Spatial floor scale deciding whether challenge leans toward tight compactness or macro logistics."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive transformation verb, logistics constraint, or material manipulation hook."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional throughput ratio, tick-rate, or recipe graph notes."
+    }
+  }
+}

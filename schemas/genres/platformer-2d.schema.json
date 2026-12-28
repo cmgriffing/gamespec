@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/platformer-2d.schema.json",
+  "title": "2D Platformer Genre Mechanics",
+  "description": "Side-view jump arcs, aerial traversal abilities, wall interactions, lethality, and checkpoint cadence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jumpProfile",
+    "movementAbilities",
+    "hazardLethality",
+    "checkpointStyle"
+  ],
+  "properties": {
+    "jumpProfile": {
+      "type": "string",
+      "enum": [
+        "variable-height-crisp",
+        "fixed-arc-classic",
+        "momentum-floaty",
+        "heavy-weighty"
+      ],
+      "description": "Primary jump arc feel: variable jump-cut height, fixed arcade arc, momentum-driven float, or weighty commitment."
+    },
+    "movementAbilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "double-jump",
+          "air-dash",
+          "wall-jump",
+          "wall-climb-grab",
+          "crouch-slide",
+          "grapple-swing",
+          "pogo-bounce",
+          "glide"
+        ]
+      },
+      "description": "Active traversal verbs beyond basic running and jumping. Use an empty array for pure jump-only platforming."
+    },
+    "hazardLethality": {
+      "type": "string",
+      "enum": [
+        "one-hit-instant-respawn",
+        "heart-hp-with-iframes",
+        "knockback-pit-reset",
+        "shield-absorption"
+      ],
+      "description": "How spikes, enemies, and hazards punish mistakes."
+    },
+    "checkpointStyle": {
+      "type": "string",
+      "enum": [
+        "per-screen-instant",
+        "mid-level-flags",
+        "start-of-stage",
+        "player-placed-anchor"
+      ],
+      "description": "Where the player respawns after failing a jump or hitting a lethal hazard."
+    },
+    "coyoteTimeMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 250,
+      "default": 100,
+      "description": "Grace window in milliseconds after walking off a ledge where a jump input still registers."
+    },
+    "jumpBufferMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 250,
+      "default": 110,
+      "description": "Pre-landing input buffer window in milliseconds that triggers a jump immediately upon touchdown."
+    },
+    "airControl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.85,
+      "description": "Ratio of mid-air horizontal acceleration relative to ground acceleration (0 = committed arc, 1 = full instant air steering)."
+    },
+    "wallMechanics": {
+      "type": "string",
+      "enum": [
+        "none",
+        "wall-slide-and-kick",
+        "stamina-wall-climb",
+        "sticky-wall-cling"
+      ],
+      "default": "wall-slide-and-kick",
+      "description": "How the character interacts with vertical surfaces during airtime."
+    },
+    "fallGravityMultiplier": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 3.5,
+      "default": 1.65,
+      "description": "Gravity multiplier applied while descending or after early jump release for snappy, non-floaty landings."
+    },
+    "apexHangBoost": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether gravity softens briefly and horizontal speed ticks up near zero vertical velocity at the top of a jump."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature platforming twist outside standard enums (e.g., teleporting to a thrown dagger or rewinding platform state)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional level design or physics implementation notes."
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/top-down-action.schema.json",
+  "title": "Top-Down Action Genre Mechanics",
+  "description": "Overhead melee/ranged spacing combat, dash evasion windows, enemy telegraph clarity, and room encounter cadence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "combatCore",
+    "evasionVerb",
+    "encounterStructure",
+    "telegraphStyle"
+  ],
+  "properties": {
+    "combatCore": {
+      "type": "string",
+      "enum": [
+        "melee-combo-primary",
+        "melee-ranged-weave",
+        "ability-cooldown-brawler",
+        "single-weapon-precision"
+      ],
+      "description": "Primary offensive loop used to control spacing and finish enemies."
+    },
+    "evasionVerb": {
+      "type": "string",
+      "enum": [
+        "iframe-dash",
+        "directional-roll",
+        "blink-teleport",
+        "shield-block-parry"
+      ],
+      "description": "Signature defensive maneuver used to clear enemy swings and projectiles."
+    },
+    "encounterStructure": {
+      "type": "string",
+      "enum": [
+        "locked-arena-waves",
+        "seamless-overworld-packs",
+        "room-by-room-clear",
+        "boss-rush-duels"
+      ],
+      "description": "How combat spaces open, escalate, and conclude."
+    },
+    "telegraphStyle": {
+      "type": "string",
+      "enum": [
+        "ground-aoe-decals",
+        "enemy-windup-flash",
+        "direction-line-lasers",
+        "windup-plus-ground-decals"
+      ],
+      "description": "How incoming enemy attacks announce timing and danger zones."
+    },
+    "dashIFramesMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 160,
+      "description": "Invulnerability window in milliseconds granted during an evasion dash or roll."
+    },
+    "dashCooldownMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3000,
+      "default": 450,
+      "description": "Recovery delay in milliseconds between consecutive dashes (or dash charge recharge)."
+    },
+    "attackCommitment": {
+      "type": "string",
+      "enum": [
+        "dash-cancelable",
+        "recovery-cancel-only",
+        "strict-full-commitment"
+      ],
+      "default": "dash-cancelable",
+      "description": "Whether attack animations can be interrupted mid-swing by an evasion input."
+    },
+    "aimSnapAssist": {
+      "type": "string",
+      "enum": [
+        "none",
+        "soft-cone-magnetism",
+        "hard-target-lock"
+      ],
+      "default": "soft-cone-magnetism",
+      "description": "Directional assist snapping melee arcs or casts toward enemies within an aiming cone."
+    },
+    "enemyKnockbackModel": {
+      "type": "string",
+      "enum": [
+        "stagger-on-every-hit",
+        "poise-armor-threshold",
+        "wall-slam-bonus"
+      ],
+      "default": "poise-armor-threshold",
+      "description": "How enemies physically react to player strikes and environmental impacts."
+    },
+    "sustainEconomy": {
+      "type": "string",
+      "enum": [
+        "consumable-flasks",
+        "room-clear-drops",
+        "damage-rally-lifesteal",
+        "no-mid-encounter-heal"
+      ],
+      "default": "consumable-flasks",
+      "description": "How players recover lost health across encounters."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive top-down combat twist (e.g., melee strikes recharge gun ammo or dashing leaves damaging tether lines)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional enemy behavior, hitbox shape, or room pacing notes."
+    }
+  }
+}

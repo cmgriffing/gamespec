@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/4x-grand-strategy.schema.json",
+  "title": "4X & Grand Strategy Genre Module",
+  "description": "Explore, expand, exploit, and exterminate across strategic regions, tech trees, diplomacy, and victory tracks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mapStructure",
+    "expansionModel",
+    "victoryTracks",
+    "combatAbstraction"
+  ],
+  "properties": {
+    "mapStructure": {
+      "type": "string",
+      "enum": [
+        "hex-tile-world",
+        "square-tile-world",
+        "region-province-graph",
+        "star-lane-constellation"
+      ],
+      "description": "Macro strategic geography dividing territory, borders, and movement routes."
+    },
+    "expansionModel": {
+      "type": "string",
+      "enum": [
+        "settler-city-founding",
+        "border-claim-outposts",
+        "neutral-village-capture",
+        "orbital-colony-ships"
+      ],
+      "description": "How factions claim new settlements, territories, or resource hubs."
+    },
+    "victoryTracks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "domination",
+          "science-tech",
+          "economy-trade",
+          "culture-influence",
+          "score-turn-limit",
+          "diplomatic-hegemony"
+        ]
+      },
+      "description": "Distinct strategic win paths competing for empire focus."
+    },
+    "combatAbstraction": {
+      "type": "string",
+      "enum": [
+        "one-unit-per-tile-tactical",
+        "army-stack-auto-resolve",
+        "tactical-battle-subscreen",
+        "frontline-attrition-push"
+      ],
+      "description": "Level of tactical granularity used when opposing forces clash."
+    },
+    "techTreeTopology": {
+      "type": "string",
+      "enum": [
+        "branching-dag",
+        "radial-spokes",
+        "tiered-era-cards",
+        "semi-random-research-draw"
+      ],
+      "default": "branching-dag",
+      "description": "Structure of technological or civic unlocks shaping empire specialization."
+    },
+    "diplomacyDepth": {
+      "type": "string",
+      "enum": [
+        "none-free-for-all",
+        "war-peace-alliance-only",
+        "treaties-trade-and-grievances",
+        "full-vassals-and-espionage"
+      ],
+      "default": "war-peace-alliance-only",
+      "description": "Complexity of inter-faction agreements, trade, and hostility states."
+    },
+    "fogOfWarModel": {
+      "type": "string",
+      "enum": [
+        "shroud-and-explored",
+        "full-map-visible",
+        "intel-decay-fog"
+      ],
+      "default": "shroud-and-explored",
+      "description": "Visibility rules driving early-game exploration and scouting."
+    },
+    "factionCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12,
+      "default": 4,
+      "description": "Total competing factions on the strategic map including the player."
+    },
+    "targetTurnLimit": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 300,
+      "default": 30,
+      "description": "Target match length in turns (compact 20-40 turns ideal for playable prototypes)."
+    },
+    "yieldTypes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "food",
+          "production",
+          "gold",
+          "science",
+          "culture",
+          "influence"
+        ]
+      },
+      "default": ["production", "gold", "science"],
+      "description": "Core empire yields harvested from tiles, provinces, or buildings."
+    },
+    "automationHelpers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "auto-explore-scouts",
+          "city-governor-queues",
+          "end-turn-blocker-prompts",
+          "combat-outcome-preview"
+        ]
+      },
+      "default": ["end-turn-blocker-prompts", "combat-outcome-preview"],
+      "description": "UI and management helpers that eliminate late-game turn tedium."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature strategic twist such as minimalist single-currency economies, shifting maps, or simultaneous turns."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional faction asymmetry, map generator seeds, or pacing notes."
+    }
+  }
+}

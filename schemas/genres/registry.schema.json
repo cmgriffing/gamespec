@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/registry.schema.json",
+  "title": "GameSpec Genre Catalog Registry",
+  "description": "Canonical manifest governing all registered genre and mini-game modules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "families", "genres"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "action-movement",
+              "arcade-vehicle-sports",
+              "strategy-tactics",
+              "rpg-runs-risk",
+              "narrative-atmosphere",
+              "puzzle-card-dice-board",
+              "sim-sandbox-management",
+              "social-minigame",
+              "custom"
+            ]
+          },
+          "name": { "type": "string", "minLength": 2 },
+          "description": { "type": "string", "minLength": 5 }
+        }
+      }
+    },
+    "genres": {
+      "type": "array",
+      "minItems": 65,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "family",
+          "roles",
+          "summary",
+          "exampleGames",
+          "pairsWellWith",
+          "suggestedMiniGames",
+          "schemaPath",
+          "guidePath"
+        ],
+        "properties": {
+          "id": { "$ref": "./_id.schema.json" },
+          "name": { "type": "string", "minLength": 2 },
+          "family": {
+            "type": "string",
+            "enum": [
+              "action-movement",
+              "arcade-vehicle-sports",
+              "strategy-tactics",
+              "rpg-runs-risk",
+              "narrative-atmosphere",
+              "puzzle-card-dice-board",
+              "sim-sandbox-management",
+              "social-minigame",
+              "custom"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["primary", "overlay", "mini-game"]
+            }
+          },
+          "summary": { "type": "string", "minLength": 10 },
+          "exampleGames": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "pairsWellWith": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "./_id.schema.json" }
+          },
+          "suggestedMiniGames": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "./_id.schema.json" }
+          },
+          "schemaPath": {
+            "type": "string",
+            "pattern": "^schemas/genres/[a-z0-9-]+\\.schema\\.json$"
+          },
+          "guidePath": {
+            "type": "string",
+            "pattern": "^skills/gamespec/references/genres/[a-z0-9-]+\\.md$"
+          }
+        }
+      }
+    }
+  }
+}

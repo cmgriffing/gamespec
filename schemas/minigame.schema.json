@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/minigame.schema.json",
+  "title": "GameSpec Embedded Mini-Game",
+  "description": "An embedded or alternating sub-loop whose config object is validated against its declared genre schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "genre",
+    "trigger",
+    "durationSeconds",
+    "frequency",
+    "stakes",
+    "optionalInMainLoop",
+    "config"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Unique kebab-case mini-game identifier referenced by slices[].includedMiniGames."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name of the embedded mini-game."
+    },
+    "genre": {
+      "$ref": "./genres/_id.schema.json",
+      "description": "Registered genre/micro-game module ID governing the config payload."
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 3,
+      "description": "How and when the player enters this mini-game from the main loop."
+    },
+    "durationSeconds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "integer", "minimum": 1 },
+        "max": { "type": "integer", "minimum": 1 }
+      },
+      "description": "Expected duration of a single mini-game play in seconds."
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "once-per-run",
+        "per-encounter",
+        "between-runs",
+        "on-demand",
+        "event-triggered",
+        "climactic"
+      ],
+      "description": "How often the mini-game recurs relative to the main loop."
+    },
+    "stakes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["success", "failure"],
+      "properties": {
+        "success": {
+          "type": "string",
+          "minLength": 3,
+          "description": "How winning the mini-game feeds rewards or advantages back into the main loop."
+        },
+        "failure": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Consequence of failing or aborting the mini-game."
+        }
+      }
+    },
+    "optionalInMainLoop": {
+      "type": "boolean",
+      "description": "Whether the player can skip this mini-game and still complete the main loop."
+    },
+    "config": {
+      "type": "object",
+      "description": "Genre-specific configuration validated against schemas/genres/<genre>.schema.json."
+    },
+    "notes": { "type": "string" }
+  }
+}

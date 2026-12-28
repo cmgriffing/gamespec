@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/flight-space.schema.json",
+  "title": "Flight & Space Genre Module",
+  "description": "Six-degree or thruster-momentum craft control, dogfighting or docking, and orbital or aerial navigation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "flightPhysicsModel",
+    "primaryActivity",
+    "energyOrFuelModel",
+    "targetingSystem"
+  ],
+  "properties": {
+    "flightPhysicsModel": {
+      "type": "string",
+      "enum": [
+        "newtonian-thruster-drift",
+        "arcade-atmospheric-lift",
+        "six-dof-coupled-dampers",
+        "orbital-gravity-slingshot",
+        "rail-corridor-bank"
+      ],
+      "description": "Underlying propulsion, inertia, and aerodynamic or zero-G flight model."
+    },
+    "primaryActivity": {
+      "type": "string",
+      "enum": [
+        "dogfight-combat",
+        "cargo-docking-delivery",
+        "exploration-salvage",
+        "canyon-or-ring-stunt-run",
+        "fleet-subsystem-command"
+      ],
+      "description": "Core moment-to-moment objective performed while piloting the craft."
+    },
+    "energyOrFuelModel": {
+      "type": "string",
+      "enum": [
+        "infinite-arcade",
+        "power-pip-triangle",
+        "regenerating-boost-heat",
+        "finite-fuel-tank",
+        "stall-and-momentum-energy"
+      ],
+      "description": "Resource constraint governing thrust, weapons, or defensive systems."
+    },
+    "targetingSystem": {
+      "type": "string",
+      "enum": [
+        "fixed-forward-boresight",
+        "gimbal-lead-reticle",
+        "lock-on-missile-cone",
+        "turret-cursor-aim",
+        "none-noncombat"
+      ],
+      "description": "How weapons or tractor beams acquire and track targets in space or sky."
+    },
+    "linearDamping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35,
+      "description": "Flight-assist velocity drag factor (0.0 = pure Newtonian drift; 1.0 = crisp arcade stop)."
+    },
+    "stallAndGravityFactor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.4,
+      "description": "Strength of downward gravity and low-speed stall pull (0.0 for deep space)."
+    },
+    "weaponLoadoutSlots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 2,
+      "description": "Number of active weapon, ordnance, or utility hardpoints on the player craft."
+    },
+    "shieldAndHullModel": {
+      "type": "string",
+      "enum": [
+        "single-hull-bar",
+        "regenerating-shield-over-hull",
+        "directional-shield-arcs",
+        "one-hit-ace",
+        "subsystem-component-damage"
+      ],
+      "default": "regenerating-shield-over-hull",
+      "description": "Survivability structure governing shields, hull integrity, and repair."
+    },
+    "maneuverAbility": {
+      "type": "string",
+      "enum": [
+        "none",
+        "afterburner-boost",
+        "barrel-roll-evade",
+        "flight-assist-toggle-drift",
+        "micro-warp-blink"
+      ],
+      "default": "afterburner-boost",
+      "description": "Signature burst maneuver for escaping locks or snapping turn vectors."
+    },
+    "radarPresentation": {
+      "type": "string",
+      "enum": [
+        "none",
+        "edge-screen-chevrons",
+        "2d-minimap-blip",
+        "3d-holo-sphere"
+      ],
+      "default": "edge-screen-chevrons",
+      "description": "Spatial awareness indicator locating off-screen threats, gates, or docks."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature propulsion gimmick, craft modularity, or environmental twist."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional flight tuning notes, cockpit HUD cues, or hybrid genre notes."
+    }
+  }
+}

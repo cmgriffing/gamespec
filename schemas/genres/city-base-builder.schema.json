@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/city-base-builder.schema.json",
+  "title": "City & Base Builder Genre Config",
+  "description": "Spatial zoning, adjacency synergies, infrastructure utilities, and defensive or civic growth mechanics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "placementTopology",
+    "zoningVsPlopping",
+    "coreResourceLoop",
+    "spatialConstraint"
+  ],
+  "properties": {
+    "placementTopology": {
+      "type": "string",
+      "enum": [
+        "square-grid",
+        "hex-grid",
+        "radial-rings",
+        "freeform-snap",
+        "node-and-link"
+      ],
+      "description": "Spatial layout grammar governing how structures, districts, and routes snap onto the map."
+    },
+    "zoningVsPlopping": {
+      "type": "string",
+      "enum": [
+        "direct-plop",
+        "zoned-organic-growth",
+        "hybrid-plop-and-zone",
+        "card-drafted-blueprints"
+      ],
+      "description": "Whether players place exact structures directly, paint zones that self-develop, or draft blueprints."
+    },
+    "coreResourceLoop": {
+      "type": "string",
+      "enum": [
+        "civic-tax-and-upkeep",
+        "raw-to-refined-materials",
+        "heat-or-energy-survival",
+        "worker-allocation-slots",
+        "traffic-flow-routing"
+      ],
+      "description": "Primary economic or logistical resource engine fueling settlement expansion."
+    },
+    "spatialConstraint": {
+      "type": "string",
+      "enum": [
+        "adjacency-synergies",
+        "utility-radius-coverage",
+        "road-network-connectivity",
+        "limited-buildable-footprint",
+        "hostile-perimeter"
+      ],
+      "description": "Main geometric puzzle forcing thoughtful layout decisions rather than arbitrary sprawl."
+    },
+    "utilityNetworks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "roads",
+          "power",
+          "water",
+          "heat",
+          "oxygen",
+          "morale-aura",
+          "defense-coverage"
+        ]
+      },
+      "default": [
+        "roads",
+        "power"
+      ],
+      "description": "Infrastructure networks or radius fields that must connect or cover structures."
+    },
+    "adjacencyBonusModel": {
+      "type": "string",
+      "enum": [
+        "none",
+        "positive-synergy-only",
+        "synergy-and-pollution-penalties",
+        "district-threshold-bonuses"
+      ],
+      "default": "synergy-and-pollution-penalties",
+      "description": "How neighboring placements amplify production or impose nuisance and pollution penalties."
+    },
+    "threatPressure": {
+      "type": "string",
+      "enum": [
+        "none-cozy",
+        "escalating-weather-storms",
+        "periodic-raids",
+        "citizen-unrest-impatience",
+        "resource-depletion"
+      ],
+      "default": "escalating-weather-storms",
+      "description": "External or civic pressure testing settlement resilience as the base expands."
+    },
+    "relocationPolicy": {
+      "type": "string",
+      "enum": [
+        "free-move",
+        "demolish-full-refund",
+        "demolish-partial-refund",
+        "permanent-commitment"
+      ],
+      "default": "demolish-partial-refund",
+      "description": "Economic friction for rearranging earlier layouts as needs evolve."
+    },
+    "starterFootprintTiles": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 256,
+      "description": "Approximate buildable tile or cell budget available in the initial playable slice."
+    },
+    "expansionUnlockModel": {
+      "type": "string",
+      "enum": [
+        "tech-tree",
+        "milestone-tiers",
+        "roguelite-blueprint-draft",
+        "territory-claims"
+      ],
+      "default": "milestone-tiers",
+      "description": "Progression gate unlocking new buildings, services, or map sectors."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature spatial rule, terrain mechanic, or civic dilemma distinguishing this builder."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional layout, zoning, or balance notes."
+    }
+  }
+}

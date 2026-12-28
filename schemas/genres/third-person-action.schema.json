@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/third-person-action.schema.json",
+  "title": "Third-Person Action Genre Mechanics",
+  "description": "3D melee/ranged combat flow, target lock-on behavior, defensive timing verbs, combo canceling, and crowd readability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "combatStyle",
+    "targetingModel",
+    "defensiveCore",
+    "comboStructure"
+  ],
+  "properties": {
+    "combatStyle": {
+      "type": "string",
+      "enum": [
+        "stylish-melee-combos",
+        "martial-dueling-posture",
+        "ranged-ability-kiting",
+        "melee-ranged-hybrid"
+      ],
+      "description": "Primary combat loop balancing close-range choreography against spatial kiting."
+    },
+    "targetingModel": {
+      "type": "string",
+      "enum": [
+        "soft-directional-assist",
+        "hard-lock-on-toggle",
+        "free-reticle-aim",
+        "lock-on-plus-free-reticle"
+      ],
+      "description": "How the character orients strikes and skills toward threats in 3D space."
+    },
+    "defensiveCore": {
+      "type": "string",
+      "enum": [
+        "perfect-dodge-slowmo",
+        "directional-parry-avoid",
+        "mobility-vertical-kiting",
+        "guard-and-counter"
+      ],
+      "description": "Signature defensive response that turns enemy pressure into an offensive opening."
+    },
+    "comboStructure": {
+      "type": "string",
+      "enum": [
+        "light-heavy-dial-a-combo",
+        "freeform-cancel-juggle",
+        "ability-cooldown-rotation",
+        "rhythm-timed-chains"
+      ],
+      "description": "How offensive inputs string together for damage, crowd control, and expression."
+    },
+    "dodgeIFramesMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 200,
+      "description": "Invulnerability window in milliseconds granted on an evade input."
+    },
+    "cancelWindowRule": {
+      "type": "string",
+      "enum": [
+        "anytime-dodge-cancel",
+        "hit-confirm-cancel-only",
+        "recovery-frame-cancel",
+        "locked-commitment"
+      ],
+      "default": "anytime-dodge-cancel",
+      "description": "When attack animations yield to defensive inputs or follow-up cancels."
+    },
+    "offscreenAttackCue": {
+      "type": "string",
+      "enum": [
+        "screen-edge-chevron",
+        "audio-warning-sting",
+        "ai-attack-token-queue",
+        "chevron-and-token-queue"
+      ],
+      "default": "chevron-and-token-queue",
+      "description": "Fairness mechanism preventing unreactable hits from enemies behind the character."
+    },
+    "styleRankFeedback": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether move variety, aerial uptime, and clean dodges feed an active style grade or score multiplier."
+    },
+    "staggerFinisherSystem": {
+      "type": "string",
+      "enum": [
+        "none",
+        "posture-break-takedown",
+        "low-hp-execution",
+        "aerial-launcher-chase"
+      ],
+      "default": "posture-break-takedown",
+      "description": "Payoff trigger when an enemy's guard, posture, or health crosses a critical threshold."
+    },
+    "hitMagnetLungeMeters": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 2.5,
+      "description": "Maximum forward lunge assist distance in meters that closes awkward melee whiff gaps."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature 3D action twist (e.g., aging on every revival, beat-synced finishers, or grappling enemies as projectiles)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional root-motion, hitbox arc, or encounter pacing notes."
+    }
+  }
+}

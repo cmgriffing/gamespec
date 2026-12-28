@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/gamespec.schema.json",
+  "title": "GameSpec Specification",
+  "description": "Formal stage-gated game prototype and proposal specification (loop -> slices -> proposal).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "identity",
+    "technical",
+    "coreSystems",
+    "artDirection",
+    "mechanics",
+    "slices"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional JSON Schema reference for editor validation and autocomplete."
+    },
+    "meta": {
+      "$ref": "./core.schema.json#/$defs/meta"
+    },
+    "identity": {
+      "$ref": "./core.schema.json#/$defs/identity"
+    },
+    "technical": {
+      "$ref": "./core.schema.json#/$defs/technical"
+    },
+    "coreSystems": {
+      "$ref": "./core.schema.json#/$defs/coreSystems"
+    },
+    "artDirection": {
+      "$ref": "./art-direction.schema.json"
+    },
+    "mechanics": {
+      "type": "object",
+      "description": "Composable primary + overlay genres and embedded genre-typed mini-games.",
+      "additionalProperties": false,
+      "required": ["primaryGenre", "genres"],
+      "properties": {
+        "primaryGenre": {
+          "$ref": "./genres/_id.schema.json",
+          "description": "Primary genre anchor; must also exist as a key in mechanics.genres."
+        },
+        "genres": {
+          "$ref": "./genres/_map.schema.json",
+          "minProperties": 1,
+          "description": "Map of included genre modules (primary plus any overlay/blended genres)."
+        },
+        "blendingNotes": {
+          "type": "string",
+          "description": "How primary and overlay genres reinforce or constrain each other."
+        },
+        "miniGames": {
+          "type": "array",
+          "items": { "$ref": "./minigame.schema.json" },
+          "description": "Embedded or alternating sub-loops validated against the genre schema catalog."
+        }
+      }
+    },
+    "slices": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "./slice.schema.json" },
+      "description": "Independently targetable playable prototype slices and playtest iteration logs."
+    },
+    "proposal": {
+      "$ref": "./proposal.schema.json"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "meta": {
+            "properties": {
+              "stage": { "enum": ["slices", "proposal"] }
+            },
+            "required": ["stage"]
+          }
+        },
+        "required": ["meta"]
+      },
+      "then": {
+        "properties": {
+          "coreSystems": {
+            "required": ["gameFeel"]
+          },
+          "artDirection": {
+            "required": ["targetVisuals"]
+          },
+          "slices": {
+            "items": {
+              "required": ["outOfScope", "hypotheses"],
+              "properties": {
+                "outOfScope": { "minItems": 1 },
+                "hypotheses": { "minItems": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "meta": {
+            "properties": {
+              "stage": { "const": "proposal" }
+            },
+            "required": ["stage"]
+          }
+        },
+        "required": ["meta"]
+      },
+      "then": {
+        "required": ["proposal"]
+      }
+    }
+  ]
+}

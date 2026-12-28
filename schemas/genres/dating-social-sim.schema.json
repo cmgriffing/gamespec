@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/dating-social-sim.schema.json",
+  "title": "Dating & Social Sim Genre Config",
+  "description": "Time-slotted social schedules, affinity/bond progression, gift/dialogue preferences, and character milestones.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scheduleModel",
+    "affinityModel",
+    "socialInteractionLoop",
+    "relationshipScope"
+  ],
+  "properties": {
+    "scheduleModel": {
+      "type": "string",
+      "enum": [
+        "day-period-action-slots",
+        "weekly-planner-calendar",
+        "open-roam-daily-clock",
+        "event-node-dates-only"
+      ],
+      "description": "How time is budgeted across hangouts, self-improvement, and character schedules."
+    },
+    "affinityModel": {
+      "type": "string",
+      "enum": [
+        "single-bond-rank-ladder",
+        "multi-axis-trust-passion-spark",
+        "hidden-preference-scoring",
+        "faction-and-group-reputation"
+      ],
+      "description": "Data model quantifying relationship depth and milestone thresholds."
+    },
+    "socialInteractionLoop": {
+      "type": "string",
+      "enum": [
+        "dialogue-choice-dates",
+        "gift-economy-and-preferences",
+        "shared-activity-minigames",
+        "stat-raising-and-dates-hybrid"
+      ],
+      "description": "Primary gameplay verb used to build bonds during scheduled encounters."
+    },
+    "relationshipScope": {
+      "type": "string",
+      "enum": [
+        "exclusive-single-route",
+        "poly-or-ensemble-bonds",
+        "platonic-and-romantic-paths",
+        "competitive-multiplayer-chaos"
+      ],
+      "description": "Romantic, platonic, or ensemble relationship boundaries supported by the game."
+    },
+    "romanceableCastPrototype": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 3,
+      "description": "Number of bondable characters included in Slice 1."
+    },
+    "actionsPerDay": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 2,
+      "description": "Number of time-slotted social or stat-building actions available per in-game day."
+    },
+    "calendarLengthDays": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 90,
+      "default": 7,
+      "description": "Total in-game days spanning the prototype arc up to its milestone event."
+    },
+    "personalStatAxes": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      },
+      "description": "Player personality or social stats that unlock choices or impress characters (e.g., charm, wit, boldness)."
+    },
+    "affinityVisibility": {
+      "type": "string",
+      "enum": [
+        "exact-meter-and-ranks",
+        "qualitative-mood-icons",
+        "hidden-dialogue-cues-only"
+      ],
+      "default": "exact-meter-and-ranks",
+      "description": "How explicitly relationship progress and preference feedback are surfaced to the player."
+    },
+    "rejectionOrDecayRule": {
+      "type": "string",
+      "enum": [
+        "no-decay-forgiving",
+        "affinity-drops-on-bad-choices",
+        "neglect-decay-over-time",
+        "jealousy-cross-character-tension"
+      ],
+      "default": "affinity-drops-on-bad-choices",
+      "description": "Consequence model for poor social reads, ignored invitations, or competing romances."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature mechanical or thematic hook differentiating this social sim."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on gift matrices, confession gates, or cast archetypes."
+    }
+  }
+}

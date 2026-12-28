@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/turn-based-rpg.schema.json",
+  "title": "Turn-Based RPG Genre Config",
+  "description": "Menu or timeline-driven party/solo combat centered on elemental weaknesses, status effects, and resource economy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "turnOrderModel",
+    "partyStructure",
+    "tacticalHook",
+    "resourceEconomy"
+  ],
+  "properties": {
+    "turnOrderModel": {
+      "type": "string",
+      "enum": [
+        "speed-stat-timeline",
+        "phase-based-party-then-enemy",
+        "press-turn-weakness-extra",
+        "action-point-bank-boost",
+        "ctb-delay-manipulation"
+      ],
+      "description": "Rule governing how combatant turns are sequenced and manipulated."
+    },
+    "partyStructure": {
+      "type": "string",
+      "enum": [
+        "solo-protagonist",
+        "fixed-small-party",
+        "swappable-bench-party",
+        "duo-synergy-pair"
+      ],
+      "description": "Composition and roster flexibility of the player's combat party."
+    },
+    "tacticalHook": {
+      "type": "string",
+      "enum": [
+        "elemental-weakness-break",
+        "status-effect-combos",
+        "stance-or-formation-rows",
+        "timed-action-commands",
+        "spare-or-persuade-dialogue"
+      ],
+      "description": "Primary decision lever that keeps turns engaging beyond basic attack spam."
+    },
+    "resourceEconomy": {
+      "type": "string",
+      "enum": [
+        "mp-sp-attrition-per-dungeon",
+        "per-battle-refreshing-ap",
+        "shared-party-momentum-gauge",
+        "cooldown-and-charge-skills",
+        "hp-and-item-budget"
+      ],
+      "description": "Skill-spending resource model across a battle and between encounters."
+    },
+    "activePartySize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 3,
+      "description": "Number of player-controlled combatants active simultaneously in battle."
+    },
+    "enemyIntentVisibility": {
+      "type": "string",
+      "enum": [
+        "hidden",
+        "target-and-type-icons",
+        "full-next-action-telegraph",
+        "timeline-order-only"
+      ],
+      "default": "target-and-type-icons",
+      "description": "How much information players see about upcoming enemy moves."
+    },
+    "encounterTrigger": {
+      "type": "string",
+      "enum": [
+        "visible-overworld-roamers",
+        "curated-story-nodes",
+        "random-step-encounters",
+        "arena-wave-gauntlet"
+      ],
+      "default": "visible-overworld-roamers",
+      "description": "How battles initiate from exploration or progression menus."
+    },
+    "activeTimingPrompts": {
+      "type": "string",
+      "enum": [
+        "none",
+        "attack-crit-bonus",
+        "defend-parry-reduction",
+        "attack-and-defend-timed"
+      ],
+      "default": "none",
+      "description": "Optional real-time button timing prompts layered into turn execution."
+    },
+    "postBattleRecovery": {
+      "type": "string",
+      "enum": [
+        "full-hp-mp-heal",
+        "hp-heals-mp-persists",
+        "no-auto-heal-attrition",
+        "camp-or-save-point-restore"
+      ],
+      "default": "hp-heals-mp-persists",
+      "description": "How health and resources recover automatically after winning an encounter."
+    },
+    "statusStackingRule": {
+      "type": "string",
+      "enum": [
+        "refresh-duration",
+        "stack-intensity-counters",
+        "trigger-elemental-reactions",
+        "exclusive-single-debuff"
+      ],
+      "default": "stack-intensity-counters",
+      "description": "How repeated buffs and debuffs interact on the same combatant."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature combat twist that subverts standard menu-driven turn loops."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional combat math, pacing, or encounter design notes."
+    }
+  }
+}

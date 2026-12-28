@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/survival-crafting.schema.json",
+  "title": "Survival & Crafting Genre Config",
+  "description": "Gathering raw materials, managing vitals/hazards, unlocking tech tiers, and building shelter against the environment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vitalMeters",
+    "craftingTierStructure",
+    "worldStructure",
+    "deathPenalty"
+  ],
+  "properties": {
+    "vitalMeters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "health",
+          "hunger",
+          "thirst",
+          "temperature",
+          "oxygen",
+          "sanity",
+          "radiation-toxicity",
+          "stamina"
+        ]
+      },
+      "description": "Active physiological or environmental survival meters that pressure exploration and preparation."
+    },
+    "craftingTierStructure": {
+      "type": "string",
+      "enum": [
+        "hand-craft-only",
+        "workbench-tier-ladder",
+        "blueprint-discovery-scanning",
+        "recipe-experimentation"
+      ],
+      "description": "Progression architecture unlocking stronger tools, equipment, and base structures."
+    },
+    "worldStructure": {
+      "type": "string",
+      "enum": [
+        "procedural-biome-map",
+        "handcrafted-zones",
+        "layered-depth-strata",
+        "shrinking-or-shifting-island"
+      ],
+      "description": "Spatial topology organizing resource scarcity and risk-reward exploration gradients."
+    },
+    "deathPenalty": {
+      "type": "string",
+      "enum": [
+        "keep-inventory-respawn",
+        "drop-backpack-corpse-run",
+        "durability-or-resource-tax",
+        "permadeath-world-wipe"
+      ],
+      "description": "Consequence when vitals deplete or hazards overwhelm the player."
+    },
+    "dayNightThreatShift": {
+      "type": "string",
+      "enum": [
+        "cosmetic-only",
+        "visibility-and-cold-drop",
+        "nocturnal-predator-waves",
+        "safe-camp-required-at-night"
+      ],
+      "default": "nocturnal-predator-waves",
+      "description": "How nightfall shifts the loop from outward gathering to defensive shelter or lighting management."
+    },
+    "shelterRole": {
+      "type": "string",
+      "enum": [
+        "optional-storage-hub",
+        "weather-and-thermal-protection",
+        "fortified-wave-defense",
+        "mobile-vehicle-base"
+      ],
+      "default": "weather-and-thermal-protection",
+      "description": "Primary mechanical function of base building beyond aesthetic customization."
+    },
+    "inventoryConstraint": {
+      "type": "string",
+      "enum": [
+        "unlimited",
+        "slot-stack-limit",
+        "weight-encumbrance",
+        "grid-tetris-backpack"
+      ],
+      "default": "slot-stack-limit",
+      "description": "Carrying limit governing expedition length and inventory triage decisions."
+    },
+    "toolDurability": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether tools and gear wear down through use, sustaining demand for basic materials."
+    },
+    "foodSpoilage": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether gathered food decays over time, rewarding cooking, storage, and fresh foraging."
+    },
+    "biomeHazardProgression": {
+      "type": "string",
+      "enum": [
+        "none",
+        "gear-gated-hazards",
+        "consumable-buff-gated",
+        "skill-avoidable-hazards"
+      ],
+      "default": "gear-gated-hazards",
+      "description": "How outer high-reward biomes gate exploration until the player crafts specialized protection."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature environmental hazard, symbiotic ecology, or crafting loop twist."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional drain-rate, resource respawn, or recipe balancing notes."
+    }
+  }
+}

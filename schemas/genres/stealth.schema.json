@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/stealth.schema.json",
+  "title": "Stealth Genre Mechanics",
+  "description": "Information asymmetry, vision and sound detection meters, alert state escalation, distraction gadgets, and hiding loops.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "detectionModel",
+    "alertEscalation",
+    "engagementEthos",
+    "informationClarity"
+  ],
+  "properties": {
+    "detectionModel": {
+      "type": "string",
+      "enum": [
+        "vision-cones-and-sound",
+        "light-shadow-visibility-meter",
+        "binary-line-of-sight",
+        "grid-overwatch-tiles"
+      ],
+      "description": "Sensory simulation rules governing how guards perceive the player."
+    },
+    "alertEscalation": {
+      "type": "string",
+      "enum": [
+        "suspicious-search-combat",
+        "instant-fail-on-spot",
+        "alarm-lockdown-reinforcements",
+        "escalation-heat-clock"
+      ],
+      "description": "Consequence chain when a guard spots the player or discovers anomalies."
+    },
+    "engagementEthos": {
+      "type": "string",
+      "enum": [
+        "pure-ghost-nonlethal",
+        "predator-silent-takedowns",
+        "improvised-combat-fallback",
+        "gadget-disruption-sandbox"
+      ],
+      "description": "Intended balance between avoiding guards completely, eliminating them silently, and recovering from blown cover."
+    },
+    "informationClarity": {
+      "type": "string",
+      "enum": [
+        "explicit-cones-and-noise-rings",
+        "diegetic-world-tells",
+        "tactical-xray-vision-toggle",
+        "minimal-high-tension"
+      ],
+      "description": "How clearly enemy sightlines, sound radii, and patrol states are communicated to the player."
+    },
+    "detectionFillMs": {
+      "type": "integer",
+      "minimum": 150,
+      "maximum": 3000,
+      "default": 750,
+      "description": "Suspicion meter fill time in milliseconds giving players a clutch window to break line-of-sight before full alert."
+    },
+    "searchDecaySeconds": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 60,
+      "default": 12,
+      "description": "Seconds an alerted guard searches the last-known position before stepping back down to patrol."
+    },
+    "distractionTools": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "throwable-noise-lure",
+          "light-extinguisher",
+          "hackable-camera-turret",
+          "decoy-hologram",
+          "smoke-screen"
+        ]
+      },
+      "default": [
+        "throwable-noise-lure",
+        "light-extinguisher"
+      ],
+      "description": "Active tools used to manipulate guard facing, lighting, or security coverage."
+    },
+    "hidingMechanics": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "dark-shadow-zones",
+          "lockers-vents-cover",
+          "tall-grass-foliage",
+          "disguise-blending"
+        ]
+      },
+      "default": [
+        "dark-shadow-zones",
+        "lockers-vents-cover"
+      ],
+      "description": "Environmental concealment states available for breaking pursuit or setting ambushes."
+    },
+    "bodyDiscoveryEnabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether patrol guards noticing neutralized bodies trigger an alert escalation unless bodies are hidden."
+    },
+    "soundPropagationModel": {
+      "type": "string",
+      "enum": [
+        "discrete-radius-rings",
+        "wall-occluded-raycast",
+        "surface-material-modifiers"
+      ],
+      "default": "discrete-radius-rings",
+      "description": "How footsteps, takedowns, and lures propagate to nearby guards."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature stealth twist (e.g., possessing guards briefly, freezing time while standing still, or rewinding patrol loops)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional patrol spline, door-peek, or alarm reset notes."
+    }
+  }
+}

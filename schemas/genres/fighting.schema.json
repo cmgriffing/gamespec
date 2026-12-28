@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/fighting.schema.json",
+  "title": "Fighting Genre Mechanics",
+  "description": "1v1 neutral footsies, command execution model, blocking/mixup defense, meter economy, cancels, and round structure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "subgenreStyle",
+    "commandExecutionModel",
+    "blockingModel",
+    "meterEconomy"
+  ],
+  "properties": {
+    "subgenreStyle": {
+      "type": "string",
+      "enum": [
+        "traditional-2d-footsies",
+        "anime-airdasher",
+        "platform-ringout",
+        "one-hit-minimalist"
+      ],
+      "description": "Foundational fighting game archetype defining spacing, verticality, and match lethality."
+    },
+    "commandExecutionModel": {
+      "type": "string",
+      "enum": [
+        "classic-motion-inputs",
+        "directional-simple-specials",
+        "hybrid-modern-and-classic",
+        "two-button-micro"
+      ],
+      "description": "How special moves and supers are executed during neutral and combo cancels."
+    },
+    "blockingModel": {
+      "type": "string",
+      "enum": [
+        "hold-back-high-low",
+        "dedicated-guard-button",
+        "parry-and-clash-only",
+        "directional-shield-decay"
+      ],
+      "description": "Defensive rule creating the attack/block/throw RPS triangle."
+    },
+    "meterEconomy": {
+      "type": "string",
+      "enum": [
+        "build-super-bars",
+        "regenerating-drive-gauge",
+        "burst-and-tension",
+        "no-meter-pure-neutral"
+      ],
+      "description": "Resource system funding enhanced specials, reversals, guard breaks, and super finishers."
+    },
+    "roundsToWin": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 2,
+      "description": "Number of rounds required to win a match set (e.g., 2 for best-of-3)."
+    },
+    "roundTimerSeconds": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 180,
+      "default": 99,
+      "description": "Per-round countdown clock in seconds enforcing forward engagement."
+    },
+    "cancelSystem": {
+      "type": "string",
+      "enum": [
+        "links-and-special-cancel",
+        "gatling-chain-combos",
+        "roman-cancel-meter-break",
+        "target-combos-only"
+      ],
+      "default": "gatling-chain-combos",
+      "description": "Rules governing how normals chain into heavier normals, specials, or meter-spent state resets."
+    },
+    "comboScalingCurve": {
+      "type": "string",
+      "enum": [
+        "steep-anti-touch-of-death",
+        "moderate-arcade-scaling",
+        "minimal-high-lethality"
+      ],
+      "default": "moderate-arcade-scaling",
+      "description": "Per-hit damage proration and gravity decay preventing infinite or single-touch kills."
+    },
+    "throwTechWindowFrames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 7,
+      "description": "Throw-escape window measured in 60fps reference frames."
+    },
+    "comebackMechanic": {
+      "type": "string",
+      "enum": [
+        "none",
+        "low-hp-damage-boost",
+        "desperation-super-unlock",
+        "round-carry-overdrive"
+      ],
+      "default": "desperation-super-unlock",
+      "description": "Clutch tension system available to a trailing fighter."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature fighting twist (e.g., two-button divekick physics, shared tug-of-war meter, or mid-match weapon disarming)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional frame-data table, hurtbox/hitbox priority, or AI sparring behavior notes."
+    }
+  }
+}

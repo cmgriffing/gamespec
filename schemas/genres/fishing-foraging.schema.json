@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/fishing-foraging.schema.json",
+  "title": "Fishing & Foraging Genre Config",
+  "description": "Calm-to-tense catch-and-reel or resource-spotting sub-loops with tension gauges, bite tells, and rarity tables.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catchMechanism",
+    "biteTell",
+    "rarityTiers"
+  ],
+  "properties": {
+    "catchMechanism": {
+      "type": "string",
+      "enum": [
+        "tension-bar-reel",
+        "moving-bobber-chase",
+        "radial-timing-ring",
+        "rhythm-tug-counters",
+        "spot-and-harvest-node",
+        "net-sweep-trajectory"
+      ],
+      "description": "Core tactile interaction used to reel in a catch or harvest a forageable resource."
+    },
+    "biteTell": {
+      "type": "string",
+      "enum": [
+        "bobber-dip-and-splash",
+        "audio-chime-and-ripple",
+        "exclamation-flash",
+        "vibration-pulse-cadence",
+        "environmental-glint"
+      ],
+      "description": "Primary sensory cue signaling the exact moment to hook or harvest."
+    },
+    "rarityTiers": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 6,
+      "default": 4,
+      "description": "Number of catch or forage rarity tiers (e.g., common, uncommon, rare, mythic) scaling difficulty and value."
+    },
+    "tensionDecayRate": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.0,
+      "default": 0.35,
+      "description": "Normalized rate per second at which line tension or struggle pressure dissipates when the player eases off."
+    },
+    "biteWindowSeconds": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "default": 0.9,
+      "description": "Reaction window in seconds after the bite tell before the catch bolts."
+    },
+    "waitTimeSeconds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "description": "Randomized anticipation window between casting or scanning and the bite tell.",
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 20.0,
+          "default": 2.0,
+          "description": "Minimum wait time in seconds before a bite can occur."
+        },
+        "max": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 30.0,
+          "default": 6.5,
+          "description": "Maximum wait time in seconds before a bite is guaranteed."
+        }
+      }
+    },
+    "weatherOrSpotModifiers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "time-of-day",
+          "weather-state",
+          "water-depth",
+          "biome-hotspot",
+          "bait-affinity",
+          "depleting-shoal"
+        ]
+      },
+      "default": ["time-of-day", "biome-hotspot"],
+      "description": "Environmental factors that alter catch drop tables, struggle patterns, and rare spawn odds."
+    },
+    "lineSnapPenalty": {
+      "type": "string",
+      "enum": [
+        "lose-catch-only",
+        "lose-bait-and-catch",
+        "durability-loss",
+        "stamina-or-time-cost",
+        "spook-nearby-spot"
+      ],
+      "default": "lose-bait-and-catch",
+      "description": "Consequence when tension maxes out, a fish escapes, or a forage attempt botches."
+    },
+    "trophyGrading": {
+      "type": "string",
+      "enum": [
+        "none",
+        "weight-size-record",
+        "star-quality-tiers",
+        "aberration-variants"
+      ],
+      "default": "weight-size-record",
+      "description": "Secondary mastery or collection hook rewarding skillful catches and return visits."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature ecological, eldritch, or mechanical twist that gives this gathering loop character."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/bullet-hell-shmup.schema.json",
+  "title": "Bullet Hell / Shmup Genre Mechanics",
+  "description": "Dense readable projectile curtains, micro-hitbox weaving, graze scoring incentives, polarity or bomb defenses, and bullet-cancel rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scrollFlow",
+    "defensiveMechanic",
+    "scoringHook",
+    "hitSurvivability"
+  ],
+  "properties": {
+    "scrollFlow": {
+      "type": "string",
+      "enum": [
+        "vertical-tate",
+        "horizontal-yoko",
+        "fixed-arena-boss-duel",
+        "omni-directional-scroll"
+      ],
+      "description": "Stage scroll axis and playfield orientation."
+    },
+    "defensiveMechanic": {
+      "type": "string",
+      "enum": [
+        "screen-clear-bomb",
+        "color-polarity-absorb",
+        "graze-charged-shield",
+        "time-slow-focus-burst"
+      ],
+      "description": "Core panic or tactical mitigation verb against dense bullet patterns."
+    },
+    "scoringHook": {
+      "type": "string",
+      "enum": [
+        "graze-proximity-multiplier",
+        "color-chain-combos",
+        "point-blank-risk-bonus",
+        "medal-cancel-harvest"
+      ],
+      "description": "Risk-reward scoring loop pulling skilled players toward danger."
+    },
+    "hitSurvivability": {
+      "type": "string",
+      "enum": [
+        "one-hit-stock-lives",
+        "auto-bomb-shield-trigger",
+        "segmented-hull-hp",
+        "regenerating-barrier"
+      ],
+      "description": "How damage impacts the run when a bullet clips the player core."
+    },
+    "hitboxToSpriteRatio": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1,
+      "default": 0.22,
+      "description": "Diameter of the lethal collision core relative to the visible ship or character sprite."
+    },
+    "focusSpeedMultiplier": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.9,
+      "default": 0.45,
+      "description": "Movement speed multiplier while holding precision/focus mode to thread tight curtains."
+    },
+    "grazeRadiusMultiplier": {
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 6,
+      "default": 2.8,
+      "description": "Near-miss graze trigger radius expressed as a multiple of the core hitbox radius."
+    },
+    "bulletCancelRule": {
+      "type": "string",
+      "enum": [
+        "on-bomb-only",
+        "on-enemy-kill-local",
+        "on-phase-clear-full-screen",
+        "never-cancel"
+      ],
+      "default": "on-phase-clear-full-screen",
+      "description": "When hostile bullets transform into score pickups or vanish."
+    },
+    "dynamicRankScaling": {
+      "type": "string",
+      "enum": [
+        "none",
+        "subtle-survival-rank",
+        "aggressive-arcade-rank"
+      ],
+      "default": "subtle-survival-rank",
+      "description": "Whether bullet density and speed adapt upward as the player survives without dying or bombing."
+    },
+    "maxActiveBulletsBudget": {
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 5000,
+      "default": 600,
+      "description": "Object-pool cap for simultaneously active projectiles to preserve frame pacing and readability."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature shmup twist (e.g., catching enemy bullets in a tether to sling them back or rotating the stage orientation mid-boss)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional emitter pattern, boss phase, or safe-lane design notes."
+    }
+  }
+}

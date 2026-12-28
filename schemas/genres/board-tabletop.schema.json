@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/board-tabletop.schema.json",
+  "title": "Board & Tabletop Genre Module",
+  "description": "Digital tabletop loops using worker placement, hex/tile drafting, turn phases, and transparent victory points.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "primaryTabletopMechanic",
+    "boardTopology",
+    "turnStructure",
+    "victoryTrack"
+  ],
+  "properties": {
+    "primaryTabletopMechanic": {
+      "type": "string",
+      "enum": [
+        "tile-laying-adjacency",
+        "worker-placement",
+        "route-network-building",
+        "area-majority-control",
+        "resource-engine-tableau",
+        "roll-and-move-adventure",
+        "auction-and-trading"
+      ],
+      "description": "Signature Euro or Ameritrash board-game core mechanism."
+    },
+    "boardTopology": {
+      "type": "string",
+      "enum": [
+        "hex-grid",
+        "square-grid",
+        "point-to-point-graph",
+        "ring-or-track-loop",
+        "modular-zone-boards"
+      ],
+      "description": "Geometric layout of territories, spaces, or placement slots."
+    },
+    "turnStructure": {
+      "type": "string",
+      "enum": [
+        "single-action-rotating",
+        "multi-phase-round",
+        "action-point-allowance",
+        "simultaneous-draft-and-place",
+        "worker-pass-until-round-end"
+      ],
+      "description": "Cadence of player actions and upkeep phases across each round."
+    },
+    "victoryTrack": {
+      "type": "string",
+      "enum": [
+        "highest-vp-after-fixed-rounds",
+        "first-to-target-vp",
+        "stack-depletion-score-attack",
+        "objective-milestone-race",
+        "survival-against-board-threat"
+      ],
+      "description": "Condition triggering endgame scoring and crowning a winner."
+    },
+    "roundCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 8,
+      "description": "Number of full rounds in a standard match (or phase milestones before endgame)."
+    },
+    "draftOrMarketVisibility": {
+      "type": "string",
+      "enum": [
+        "open-draft-row",
+        "blind-top-deck-draw",
+        "rotating-draft-hand",
+        "shared-worker-spaces"
+      ],
+      "default": "open-draft-row",
+      "description": "Information visibility when selecting tiles, cards, or action spaces."
+    },
+    "scoringTransparency": {
+      "type": "string",
+      "enum": [
+        "live-vp-counter",
+        "hidden-endgame-bonuses",
+        "live-base-plus-hidden-objectives"
+      ],
+      "default": "live-base-plus-hidden-objectives",
+      "description": "How visibly points are tracked during the match versus tallied at endgame."
+    },
+    "aiOpponentStyle": {
+      "type": "string",
+      "enum": [
+        "solo-beat-your-score",
+        "automa-deck-bot",
+        "heuristic-ai-players",
+        "pass-and-play-human-only"
+      ],
+      "default": "solo-beat-your-score",
+      "description": "How opposition or solo-play tension is simulated in Slice 1."
+    },
+    "resourceTypeCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 3,
+      "description": "Number of distinct tabletop currencies or resource tokens managed by players."
+    },
+    "catchUpOrBlockingRules": {
+      "type": "string",
+      "enum": [
+        "none",
+        "exclusive-occupied-spaces",
+        "pay-tax-to-share-space",
+        "trailing-player-turn-order"
+      ],
+      "default": "exclusive-occupied-spaces",
+      "description": "Interaction rule governing space contention or turn-order balancing."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Digital-only quality or thematic twist that elevates the tabletop loop beyond cardboard."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional tie-breaker rules, upkeep reminders, or component clarity notes."
+    }
+  }
+}

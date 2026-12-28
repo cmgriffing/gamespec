@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/soulslike.schema.json",
+  "title": "Soulslike Genre Mechanics",
+  "description": "Deliberate stamina or posture governance, animation commitment, parry/dodge windows, flask budgeting, and corpse-run risk stakes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "staminaModel",
+    "defensePrimary",
+    "deathStake",
+    "healingFlaskCharges"
+  ],
+  "properties": {
+    "staminaModel": {
+      "type": "string",
+      "enum": [
+        "strict-action-stamina",
+        "posture-meter-no-stamina",
+        "hybrid-stamina-and-posture",
+        "regenerating-focus-bars"
+      ],
+      "description": "Resource constraint governing attack cadence, dodging, blocking, and overextension punishment."
+    },
+    "defensePrimary": {
+      "type": "string",
+      "enum": [
+        "iframe-dodge-roll",
+        "timed-deflect-parry",
+        "shield-guard-counter",
+        "dodge-and-deflect-equal"
+      ],
+      "description": "Primary survival verb tuned into enemy swing cadences and boss patterns."
+    },
+    "deathStake": {
+      "type": "string",
+      "enum": [
+        "single-corpse-run-currency",
+        "partial-currency-loss",
+        "escalating-curse-max-hp",
+        "checkpoint-reset-keep-currency"
+      ],
+      "description": "Risk-reward penalty applied upon death to drive tense recovery runs."
+    },
+    "healingFlaskCharges": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 15,
+      "default": 5,
+      "description": "Starting refillable healing charges replenished at shrines or bonfires."
+    },
+    "parryWindowMs": {
+      "type": "integer",
+      "minimum": 40,
+      "maximum": 400,
+      "default": 140,
+      "description": "Active deflection or parry acceptance window in milliseconds."
+    },
+    "dodgeIFramesMs": {
+      "type": "integer",
+      "minimum": 80,
+      "maximum": 500,
+      "default": 220,
+      "description": "Invulnerability duration in milliseconds during a standard weight dodge roll or dash."
+    },
+    "poiseStaggerModel": {
+      "type": "string",
+      "enum": [
+        "hidden-poise-threshold",
+        "visible-posture-bar",
+        "hyper-armor-heavy-attacks",
+        "single-hit-stagger"
+      ],
+      "default": "visible-posture-bar",
+      "description": "How sustained aggression or deflects break enemy stance for a critical riposte."
+    },
+    "inputQueueWindowMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 400,
+      "default": 180,
+      "description": "Deliberate action buffer window before current animation ends; enforces commitment without dropping intentional inputs."
+    },
+    "checkpointWorldReset": {
+      "type": "string",
+      "enum": [
+        "respawn-regular-enemies",
+        "respawn-all-except-bosses",
+        "persistent-cleared-zones"
+      ],
+      "default": "respawn-all-except-bosses",
+      "description": "Which enemies reset when resting at a checkpoint shrine to refill flasks."
+    },
+    "shortcutLoopPhilosophy": {
+      "type": "string",
+      "enum": [
+        "one-way-gates-to-hub",
+        "frequent-boss-stakes",
+        "linear-gauntlet-bonfires"
+      ],
+      "default": "one-way-gates-to-hub",
+      "description": "How level architecture reduces runback friction while preserving tension."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature soulslike mechanic (e.g., attaching talismans after deflects to detonate internal damage or rallying lost HP via immediate counterattacks)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional boss telegraph timing, stamina regen delay, or flask drink vulnerability notes."
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/extraction.schema.json",
+  "title": "Extraction Genre Config",
+  "description": "Push-your-luck raids where carrying more loot increases risk until reaching a contested or timed extraction point.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "riskEscalation",
+    "extractTrigger",
+    "lossOnDeath",
+    "inventoryCapacityModel"
+  ],
+  "properties": {
+    "riskEscalation": {
+      "type": "string",
+      "enum": [
+        "shrinking-zone-timer",
+        "alert-heat-meter",
+        "loot-weight-attractant",
+        "escalating-wave-pressure",
+        "depleting-life-support"
+      ],
+      "description": "Force that steadily raises danger the longer the player stays greedy in the raid."
+    },
+    "extractTrigger": {
+      "type": "string",
+      "enum": [
+        "fixed-exit-gates",
+        "timed-beacon-holdout",
+        "dynamic-flare-callout",
+        "return-to-entry-portal",
+        "vehicle-or-pod-departure"
+      ],
+      "description": "How the player commits to leaving the raid and securing carried loot."
+    },
+    "lossOnDeath": {
+      "type": "string",
+      "enum": [
+        "lose-all-carried-loot",
+        "lose-loot-keep-equipped",
+        "corpse-recovery-window",
+        "insured-gear-partial-return",
+        "full-kit-and-loot-wipe"
+      ],
+      "description": "Penalty applied to carried items and brought gear upon failing to extract."
+    },
+    "inventoryCapacityModel": {
+      "type": "string",
+      "enum": [
+        "slot-count",
+        "weight-encumbrance",
+        "grid-tetris-pack",
+        "volume-and-weight",
+        "value-stack-limit"
+      ],
+      "description": "Constraint governing how much loot can be hauled out in a single raid."
+    },
+    "raidDurationMinutes": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 60,
+      "default": 8,
+      "description": "Target raid timer in minutes before extraction closes or lethal pressure overwhelms."
+    },
+    "safePocketSlots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12,
+      "default": 2,
+      "description": "Number of protected secure slots whose contents survive death."
+    },
+    "extractionChannelSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 120,
+      "default": 10,
+      "description": "Countdown or holdout duration required after triggering extraction before escaping safely."
+    },
+    "encumbrancePenalty": {
+      "type": "string",
+      "enum": [
+        "none",
+        "linear-speed-drag",
+        "tiered-thresholds",
+        "noise-and-stamina-drain",
+        "slot-hard-cap"
+      ],
+      "default": "tiered-thresholds",
+      "description": "How carrying heavy or abundant loot impedes mobility or stealth."
+    },
+    "stashAndTraderLoop": {
+      "type": "string",
+      "enum": [
+        "sell-for-credits-only",
+        "upgrade-base-and-loadout",
+        "faction-contracts-and-barter",
+        "crafting-salvage-loop"
+      ],
+      "default": "upgrade-base-and-loadout",
+      "description": "How extracted haul converts into persistent power or economy back at base."
+    },
+    "entryGearRisk": {
+      "type": "string",
+      "enum": [
+        "starter-kit-free",
+        "bring-custom-loadout",
+        "buy-in-ante",
+        "scav-random-kit"
+      ],
+      "default": "bring-custom-loadout",
+      "description": "What equipment stake the player risks when deploying into a raid."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature push-your-luck twist that makes deciding when to extract uniquely tense."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional design notes for extraction pacing, maps, or economy."
+    }
+  }
+}

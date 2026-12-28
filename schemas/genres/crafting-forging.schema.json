@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/crafting-forging.schema.json",
+  "title": "Crafting & Forging Genre Config",
+  "description": "Tactile item creation combining ingredient ratios, temperature/timing steps, and quality-tier outcomes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "craftingInteraction",
+    "qualityOutcomeModel",
+    "recipeDiscovery",
+    "materialRisk"
+  ],
+  "properties": {
+    "craftingInteraction": {
+      "type": "string",
+      "enum": [
+        "heat-hammer-quench-stages",
+        "recipe-map-navigation",
+        "ingredient-ratio-mixing",
+        "sequential-station-assembly",
+        "timing-strike-forging",
+        "rune-socket-arrangement"
+      ],
+      "description": "Primary tactile interaction transforming raw inputs into a crafted item."
+    },
+    "qualityOutcomeModel": {
+      "type": "string",
+      "enum": [
+        "tiered-grades-by-accuracy",
+        "continuous-stat-scaling",
+        "pass-fail-with-crit-masterwork",
+        "trait-inheritance-from-steps"
+      ],
+      "description": "How execution precision translates into item stats, traits, or sale value."
+    },
+    "recipeDiscovery": {
+      "type": "string",
+      "enum": [
+        "known-blueprints-only",
+        "freeform-experimentation",
+        "hinted-silhouette-recipes",
+        "npc-commission-orders"
+      ],
+      "description": "How players learn new recipes or discover hidden combinations."
+    },
+    "materialRisk": {
+      "type": "string",
+      "enum": [
+        "consumed-on-start",
+        "partial-salvage-on-fail",
+        "degraded-scrap-output",
+        "zero-loss-retry"
+      ],
+      "description": "Resource stakes when a craft fails or finishes below target precision."
+    },
+    "processSteps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 3,
+      "description": "Number of distinct tactile sub-steps per crafted item (e.g., heat, shape, quench)."
+    },
+    "temperatureOrStabilityGauge": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the player manages a decaying heat, stability, or purity meter while working."
+    },
+    "qualityTiers": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 5,
+      "default": 4,
+      "description": "Number of discrete item quality grades (e.g., Flawed, Standard, Fine, Masterwork)."
+    },
+    "batchCraftingAllowed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether mastered recipes can be auto-crafted in bulk to prevent late-game tedium."
+    },
+    "customerSpecScoring": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether outputs are judged against bespoke NPC order requirements rather than raw power alone."
+    },
+    "stationUpgradeHook": {
+      "type": "string",
+      "enum": [
+        "none",
+        "wider-sweet-spots",
+        "extra-ingredient-slots",
+        "faster-heat-recovery",
+        "automation-assist"
+      ],
+      "default": "wider-sweet-spots",
+      "description": "Primary mechanical benefit unlocked by upgrading the anvil, cauldron, or workbench."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive physical metaphor, hazard, or emergent recipe property making crafting memorable."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

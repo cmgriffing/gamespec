@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/visual-novel.schema.json",
+  "title": "Visual Novel Genre Config",
+  "description": "Character portrait scenes, branching dialogue trees, relationship flags, and narrative route convergence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "branchingTopology",
+    "presentationLayout",
+    "choiceConsequenceModel",
+    "prototypeEndingCount"
+  ],
+  "properties": {
+    "branchingTopology": {
+      "type": "string",
+      "enum": [
+        "linear-kinetic",
+        "branch-and-bottleneck",
+        "multi-route-character-arcs",
+        "time-loop-knowledge-gates",
+        "state-tracked-reactive-scenes"
+      ],
+      "description": "Macro narrative structure governing how player choices diverge and reconverge."
+    },
+    "presentationLayout": {
+      "type": "string",
+      "enum": [
+        "classic-bottom-textbox",
+        "nvl-full-screen-overlay",
+        "comic-panel-and-bubbles",
+        "split-portrait-stage",
+        "diegetic-terminal-or-chat"
+      ],
+      "description": "How dialogue text, speaker busts, and backgrounds share the screen."
+    },
+    "choiceConsequenceModel": {
+      "type": "string",
+      "enum": [
+        "affinity-points-and-routes",
+        "boolean-story-flags",
+        "stat-checks-and-thresholds",
+        "inventory-or-evidence-presents",
+        "tone-and-personality-tracking"
+      ],
+      "description": "Underlying state mechanism through which dialogue picks alter future scenes."
+    },
+    "prototypeEndingCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 3,
+      "description": "Number of distinct endings reachable in the prototype slice."
+    },
+    "prototypeSceneCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 40,
+      "default": 6,
+      "description": "Target count of scripted scenes or story beats in Slice 1."
+    },
+    "castSizePrototype": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 15,
+      "default": 3,
+      "description": "Number of distinct speaking characters with portrait assets in the prototype."
+    },
+    "expressionStatesPerCharacter": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 4,
+      "description": "Number of emotional portrait expressions per character (e.g., neutral, warm, guarded, shocked)."
+    },
+    "readingQolFeatures": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "backlog-history",
+          "skip-read-text",
+          "auto-advance",
+          "branch-flowchart-jump",
+          "instant-text-reveal",
+          "rollback-choice"
+        ]
+      },
+      "default": [
+        "backlog-history",
+        "auto-advance",
+        "instant-text-reveal"
+      ],
+      "description": "Reader comfort controls shipped with the dialogue runner."
+    },
+    "timedChoicePressure": {
+      "type": "string",
+      "enum": [
+        "none",
+        "optional-silence-timeout",
+        "urgent-countdown-bar"
+      ],
+      "default": "none",
+      "description": "Whether choices allow infinite contemplation or enforce conversational time pressure."
+    },
+    "scriptDataFormat": {
+      "type": "string",
+      "enum": [
+        "json-node-graph",
+        "ink-script",
+        "yarn-spinner",
+        "custom-dsl"
+      ],
+      "default": "json-node-graph",
+      "description": "Data representation storing dialogue lines, conditions, and transitions."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature interactive narrative hook beyond standard dialogue branching."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on voice pacing, text effects, or UI transitions."
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/turn-based-tactics.schema.json",
+  "title": "Turn-Based Tactics Genre Module",
+  "description": "Grid positioning, action points, enemy telegraphs, deterministic or probabilistic combat, and environmental combos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gridTopology",
+    "actionEconomy",
+    "hitResolution",
+    "turnOrderModel"
+  ],
+  "properties": {
+    "gridTopology": {
+      "type": "string",
+      "enum": [
+        "square-orthogonal",
+        "square-8-way",
+        "hex-grid",
+        "node-graph-zones"
+      ],
+      "description": "Underlying spatial board geometry governing range, flanking, and pathfinding."
+    },
+    "actionEconomy": {
+      "type": "string",
+      "enum": [
+        "move-plus-action-two-ap",
+        "flexible-ap-pool",
+        "one-move-one-attack-strict",
+        "initiative-ct-bar",
+        "card-hand-driven"
+      ],
+      "description": "Per-unit action budget rules during a turn."
+    },
+    "hitResolution": {
+      "type": "string",
+      "enum": [
+        "deterministic-100-percent",
+        "percentage-to-hit-cover",
+        "dice-pool-mitigation",
+        "grazing-partial-damage"
+      ],
+      "description": "Whether attack outcomes are exact math puzzles or probability-governed rolls."
+    },
+    "turnOrderModel": {
+      "type": "string",
+      "enum": [
+        "player-phase-enemy-phase",
+        "interleaved-unit-initiative",
+        "simultaneous-resolve",
+        "alternating-single-unit"
+      ],
+      "description": "Sequencing structure alternating allied and enemy tactical activations."
+    },
+    "telegraphedEnemyIntent": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether upcoming enemy targets, attacks, or movements are explicitly previewed on the grid."
+    },
+    "friendlyFire": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether explosions, knockbacks, or piercing attacks can harm allied units."
+    },
+    "environmentalInteractions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "knockback-collision",
+          "elevation-bonus",
+          "directional-cover",
+          "destructible-obstacles",
+          "elemental-tile-hazards",
+          "line-of-sight-blocking"
+        ]
+      },
+      "default": ["knockback-collision", "directional-cover"],
+      "description": "Active tactical board interactions amplifying positioning decisions."
+    },
+    "undoPolicy": {
+      "type": "string",
+      "enum": [
+        "unlimited-turn-rewind",
+        "single-move-undo",
+        "once-per-battle-reset",
+        "ironman-no-undo"
+      ],
+      "default": "single-move-undo",
+      "description": "Player ability to revert misclicks or experiment with turn sequencing."
+    },
+    "squadSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 4,
+      "description": "Typical number of player-controlled tactical units deployed per encounter."
+    },
+    "overwatchOrReactionFire": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether units can reserve actions to interrupt enemies moving into sightlines."
+    },
+    "elevationTiers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 2,
+      "description": "Number of discrete tile height tiers impacting range, sightlines, or damage (1 for flat)."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature tactical twist such as displacement combos, timeline rewinding, or destructible cover."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional unit class roles, encounter pacing, or meta-layer notes."
+    }
+  }
+}

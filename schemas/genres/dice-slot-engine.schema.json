@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/dice-slot-engine.schema.json",
+  "title": "Dice & Slot Engine Genre Module",
+  "description": "Probability mitigation, reroll economics, custom die faces or slot reels, and push-your-luck combo multipliers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "engineType",
+    "mitigationMechanics",
+    "symbolCustomization",
+    "pushYourLuckPenalty"
+  ],
+  "properties": {
+    "engineType": {
+      "type": "string",
+      "enum": [
+        "dice-allocation-pool",
+        "slot-machine-reels",
+        "yahtzee-combo-builder",
+        "dice-deck-bag-builder",
+        "wheel-roulette-engine"
+      ],
+      "description": "Core randomization and resolution apparatus driving each turn or spin."
+    },
+    "mitigationMechanics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "reroll-charges",
+          "lock-and-hold",
+          "nudge-plus-minus-one",
+          "flip-opposite-face",
+          "split-or-combine-dice",
+          "wild-joker-slot",
+          "banish-symbol"
+        ]
+      },
+      "description": "Player agency levers for bending raw RNG rolls or spins into intentional combos."
+    },
+    "symbolCustomization": {
+      "type": "string",
+      "enum": [
+        "none-standard-faces",
+        "add-remove-pool-symbols",
+        "paint-or-forge-die-faces",
+        "upgrade-symbol-tiers",
+        "adjacency-synergy-symbols"
+      ],
+      "description": "How players modify probability tables, die faces, or reel symbols across a run."
+    },
+    "pushYourLuckPenalty": {
+      "type": "string",
+      "enum": [
+        "none",
+        "bust-loses-turn-score",
+        "cursed-face-trigger",
+        "rent-or-quota-escalator",
+        "escalating-damage-risk"
+      ],
+      "description": "Downside stake that creates tension around rerolling, spinning again, or greeding combos."
+    },
+    "reelOrDiceCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25,
+      "default": 5,
+      "description": "Number of active dice rolled per turn or visible slot grid cells evaluated per spin."
+    },
+    "rerollsPerTurn": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 2,
+      "description": "Base free rerolls or nudges granted per turn before spending extra resources."
+    },
+    "scoringTopology": {
+      "type": "string",
+      "enum": [
+        "sum-and-sets",
+        "slot-paylines",
+        "adjacency-grid-triggers",
+        "equipment-slot-activation",
+        "threshold-quota-payout"
+      ],
+      "default": "adjacency-grid-triggers",
+      "description": "How rolled faces or landed symbols convert into points, coins, or combat actions."
+    },
+    "dieFaceCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20,
+      "default": 6,
+      "description": "Number of faces per die or distinct slots per reel strip."
+    },
+    "synergyTriggerOrder": {
+      "type": "string",
+      "enum": [
+        "left-to-right-top-to-bottom",
+        "player-ordered-activation",
+        "simultaneous-snapshot",
+        "priority-tier-queue"
+      ],
+      "default": "left-to-right-top-to-bottom",
+      "description": "Deterministic sequence in which chained symbol or die effects fire."
+    },
+    "entropyGuarantee": {
+      "type": "string",
+      "enum": [
+        "pure-rng",
+        "pity-bad-luck-protection",
+        "bag-shuffled-distribution",
+        "seeded-deterministic-run"
+      ],
+      "default": "pure-rng",
+      "description": "Randomness model balancing authentic variance against frustrating cold streaks."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature probability twist or tactile modifier defining this dice/slot engine."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional math-curve notes, payout ratios, or animation-speed expectations."
+    }
+  }
+}

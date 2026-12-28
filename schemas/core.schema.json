@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/core.schema.json",
+  "title": "GameSpec Core Domain Definitions",
+  "description": "Shared core metadata, game identity, technical constraints, and cross-cutting core systems.",
+  "$defs": {
+    "isoDateOrDateTime": {
+      "oneOf": [
+        { "type": "string", "format": "date" },
+        { "type": "string", "format": "date-time" }
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "description": "Document metadata and lifecycle stage tracking.",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "stage", "revision"],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "pattern": "^1\\.\\d+\\.\\d+$",
+          "default": "1.0.0",
+          "description": "GameSpec schema semantic version (1.x)."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["loop", "slices", "proposal"],
+          "description": "Current progressive depth profile: loop (Stage 1), slices (Stage 2), or proposal (Stage 3)."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Monotonically incremented revision number bumped after playtest iterations."
+        },
+        "createdAt": {
+          "$ref": "#/$defs/isoDateOrDateTime",
+          "description": "ISO 8601 date or timestamp when the spec was created."
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/isoDateOrDateTime",
+          "description": "ISO 8601 date or timestamp of the most recent update."
+        },
+        "authors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Creators or contributors to this specification."
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Freeform discovery tags."
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "description": "High-level game concept, pitch, and core loop summary.",
+      "additionalProperties": false,
+      "required": ["title", "logline", "coreLoopSummary"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Working title of the game."
+        },
+        "workingCodename": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional short internal codename."
+        },
+        "logline": {
+          "type": "string",
+          "minLength": 5,
+          "description": "One-sentence hook capturing genre, twist, and fantasy."
+        },
+        "elevatorPitch": {
+          "type": "string",
+          "minLength": 10,
+          "description": "2-4 sentence pitch expanding on why the game is fun and distinctive."
+        },
+        "coreLoopSummary": {
+          "type": "string",
+          "minLength": 5,
+          "description": "Concise moment-to-moment action -> feedback -> reward cycle."
+        },
+        "playerFantasy": {
+          "type": "string",
+          "minLength": 3,
+          "description": "What the player should feel like while playing."
+        },
+        "inspirations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Reference games, films, or toys that anchor expectations."
+        },
+        "sessionLengthMinutes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "number", "exclusiveMinimum": 0 },
+            "max": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "description": "Target length of a single play session or run in minutes."
+        }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "description": "Runtime, engine/framework, platform, and one-shot prototyping constraints.",
+      "additionalProperties": false,
+      "required": ["dimension", "targetPlatforms", "framework", "assetStrategy"],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": ["2d", "2.5d", "3d", "text-ui"],
+          "description": "Primary spatial presentation dimension."
+        },
+        "targetPlatforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "web-browser",
+              "desktop-windows",
+              "desktop-macos",
+              "desktop-linux",
+              "mobile-touch",
+              "handheld-gamepad",
+              "console"
+            ]
+          },
+          "description": "Target runtime platforms."
+        },
+        "framework": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Engine or runtime framework (e.g., canvas-2d, phaser-3, pixi-js, threejs, godot-4, unity, react-dom)."
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary implementation language (e.g., typescript, javascript, gdscript, csharp, rust)."
+        },
+        "assetStrategy": {
+          "type": "string",
+          "enum": [
+            "procedural-primitives",
+            "procedural-svg-canvas",
+            "mixed-placeholder",
+            "licensed-asset-pack",
+            "custom-hand-crafted-assets"
+          ],
+          "description": "Visual asset sourcing strategy for prototyping. Procedural primitives or procedural SVG/canvas are strongly preferred for Slice 1 one-shots."
+        },
+        "targetFps": {
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 240,
+          "default": 60,
+          "description": "Target simulation/render frame rate."
+        },
+        "resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 160 },
+            "height": { "type": "integer", "minimum": 120 },
+            "scaling": {
+              "type": "string",
+              "enum": ["letterbox", "responsive", "pixel-perfect", "stretch"],
+              "default": "responsive"
+            }
+          }
+        },
+        "persistence": {
+          "type": "string",
+          "enum": ["none", "local-storage", "save-file", "cloud"],
+          "default": "none",
+          "description": "Save state persistence requirement for the prototype."
+        },
+        "constraints": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Hard technical boundaries for one-shot generation (e.g., offline single-file HTML, zero external textures)."
+        }
+      }
+    },
+    "coreSystems": {
+      "type": "object",
+      "description": "Shared cross-cutting gameplay systems declared once across all blended genres.",
+      "additionalProperties": false,
+      "required": ["camera", "timeModel", "controls"],
+      "properties": {
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["perspective"],
+          "properties": {
+            "perspective": {
+              "type": "string",
+              "enum": [
+                "side-view",
+                "top-down",
+                "top-down-angled",
+                "isometric",
+                "first-person",
+                "third-person-follow",
+                "third-person-fixed",
+                "fixed-screen",
+                "ui-board",
+                "split-screen"
+              ]
+            },
+            "behavior": {
+              "type": "string",
+              "enum": [
+                "static",
+                "follow-tight",
+                "follow-lookahead",
+                "room-snap",
+                "rail-scroll",
+                "free-pan-zoom",
+                "orbit"
+              ],
+              "default": "follow-tight"
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "timeModel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "real-time",
+                "real-time-with-pause",
+                "turn-based-strict",
+                "turn-based-simultaneous",
+                "active-time-bar",
+                "beat-synced",
+                "idle-tick",
+                "hybrid"
+              ]
+            },
+            "pacing": {
+              "type": "string",
+              "enum": ["frantic", "brisk", "deliberate", "cozy", "alternating"]
+            },
+            "timeScaleMechanics": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Optional time manipulation behaviors (e.g., hitstop, bullet-time, fast-forward)."
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "controls": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primaryInput", "actionMap"],
+          "properties": {
+            "primaryInput": {
+              "type": "string",
+              "enum": [
+                "keyboard",
+                "keyboard-mouse",
+                "mouse-only",
+                "gamepad",
+                "touch",
+                "keyboard-or-gamepad"
+              ]
+            },
+            "actionMap": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["action", "binding"],
+                "properties": {
+                  "action": { "type": "string", "minLength": 1 },
+                  "binding": { "type": "string", "minLength": 1 },
+                  "feelNote": { "type": "string" }
+                }
+              }
+            },
+            "accessibilityOptions": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "gameFeel": {
+          "type": "object",
+          "description": "Juice, responsiveness, and tactile feedback parameters (required at Stage 2+).",
+          "additionalProperties": false,
+          "required": ["responsiveness", "feedbackChannels"],
+          "properties": {
+            "responsiveness": {
+              "type": "string",
+              "minLength": 3,
+              "description": "How crisp, weighty, or deliberate movement and input handling should feel."
+            },
+            "feedbackChannels": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Concrete tactile/visual feedback cues (e.g., hitstop, screenshake, flash-frames, knockback)."
+            },
+            "hitstopMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 500
+            },
+            "screenShakeIntensity": {
+              "type": "string",
+              "enum": ["none", "subtle", "punchy", "heavy"]
+            },
+            "inputBufferMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 500
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "audio": {
+          "type": "object",
+          "description": "Prototype and target sound design expectations.",
+          "additionalProperties": false,
+          "required": ["prototypeApproach"],
+          "properties": {
+            "prototypeApproach": {
+              "type": "string",
+              "enum": ["silent", "web-audio-synth", "sfx-placeholders", "full-audio"]
+            },
+            "musicMood": { "type": "string" },
+            "keySfxEvents": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "multiplayer": {
+          "type": "object",
+          "description": "Player count and multiplayer architecture (defaults to single-player if omitted).",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "single-player",
+                "local-coop",
+                "local-versus",
+                "online-coop",
+                "online-versus",
+                "async-leaderboard",
+                "pass-and-play"
+              ]
+            },
+            "minPlayers": { "type": "integer", "minimum": 1, "default": 1 },
+            "maxPlayers": { "type": "integer", "minimum": 1, "default": 1 },
+            "networkModel": {
+              "type": "string",
+              "enum": ["none", "local-shared-screen", "peer-to-peer", "client-server", "turn-async"]
+            },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

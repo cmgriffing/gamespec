@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#0B0F1A"/>
+  <rect x="28" y="28" width="584" height="304" rx="12" fill="#131B2E" stroke="#334155" stroke-width="2"/>
+  <text x="52" y="64" fill="#22D3EE" font-family="ui-monospace, monospace" font-size="14" font-weight="700">VAULT SIGNAL BREACH // MINI-GAME UI STUDY</text>
+  <text x="454" y="64" fill="#FB7185" font-family="ui-monospace, monospace" font-size="13" font-weight="700">TRACE: 11.4s</text>
+  <!-- Signal rings -->
+  <g transform="translate(215, 198)">
+    <circle r="86" fill="none" stroke="#1E293B" stroke-width="14"/>
+    <path d="M 0 -86 A 86 86 0 0 1 74 -43" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round"/>
+    <circle r="58" fill="none" stroke="#1E293B" stroke-width="12"/>
+    <path d="M -58 0 A 58 58 0 0 1 0 -58" fill="none" stroke="#22D3EE" stroke-width="12" stroke-linecap="round"/>
+    <circle r="30" fill="#0B0F1A" stroke="#A78BFA" stroke-width="3"/>
+    <line x1="0" y1="0" x2="54" y2="-66" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="6" fill="#F8FAFC"/>
+  </g>
+  <!-- Status column -->
+  <rect x="364" y="106" width="216" height="44" rx="6" fill="#0B0F1A" stroke="#22D3EE" stroke-width="1.5"/>
+  <text x="380" y="133" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="13">RING 1: LOCKED [OK]</text>
+  <rect x="364" y="166" width="216" height="44" rx="6" fill="#0B0F1A" stroke="#FBBF24" stroke-width="2"/>
+  <text x="380" y="193" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="13">RING 2: ALIGNING...</text>
+  <rect x="364" y="226" width="216" height="44" rx="6" fill="#0B0F1A" stroke="#334155" stroke-width="1.5"/>
+  <text x="380" y="253" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">RING 3: PENDING</text>
+  <!-- Trace bar -->
+  <rect x="52" y="300" width="536" height="10" rx="5" fill="#1E293B"/>
+  <rect x="52" y="300" width="320" height="10" rx="5" fill="#FB7185"/>
+</svg>

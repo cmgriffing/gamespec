@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/sokoban-logic-puzzle.schema.json",
+  "title": "Sokoban & Logic Puzzle Genre Module",
+  "description": "Deterministic tile-pushing and rule-interaction puzzles with instant undo/reset and elegant aha moments.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "coreVerb",
+    "undoPolicy",
+    "levelStructure",
+    "winCondition"
+  ],
+  "properties": {
+    "coreVerb": {
+      "type": "string",
+      "enum": [
+        "box-pushing",
+        "rule-word-manipulation",
+        "tile-rotation-routing",
+        "linked-actor-movement",
+        "pull-and-push",
+        "state-toggling"
+      ],
+      "description": "Primary deterministic manipulation rule driving puzzle state transitions."
+    },
+    "undoPolicy": {
+      "type": "string",
+      "enum": [
+        "unlimited-step-undo",
+        "checkpoint-rewind",
+        "limited-undo-charges",
+        "reset-room-only"
+      ],
+      "description": "How players recover from dead-end states without unnecessary friction."
+    },
+    "levelStructure": {
+      "type": "string",
+      "enum": [
+        "linear-sequence",
+        "branching-overworld-map",
+        "interconnected-metapuzzle",
+        "nested-rooms"
+      ],
+      "description": "Macro progression layout connecting individual logic puzzles."
+    },
+    "winCondition": {
+      "type": "string",
+      "enum": [
+        "all-goals-covered",
+        "reach-exit-tile",
+        "satisfy-rule-predicate",
+        "clear-all-hazards",
+        "circuit-completed"
+      ],
+      "description": "Exact board predicate checked after every turn to mark a puzzle solved."
+    },
+    "gridTopology": {
+      "type": "string",
+      "enum": [
+        "square-orthogonal",
+        "hexagonal",
+        "isometric-layered",
+        "wrapping-torus"
+      ],
+      "default": "square-orthogonal",
+      "description": "Spatial connectivity of tiles and neighbor adjacency."
+    },
+    "mechanicRuleCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3,
+      "description": "Number of distinct interactive entity types or rule primitives in Slice 1."
+    },
+    "deadlockDetection": {
+      "type": "string",
+      "enum": [
+        "none",
+        "corner-warning-highlight",
+        "auto-prompt-undo",
+        "prevent-impossible-push"
+      ],
+      "default": "none",
+      "description": "Whether the game detects and surfaces unsolvable corner/wall traps."
+    },
+    "parMoveTracking": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether each puzzle tracks an optional par step count for mastery stars."
+    },
+    "hintSystem": {
+      "type": "string",
+      "enum": [
+        "none",
+        "nudge-text",
+        "highlight-next-object",
+        "step-by-step-ghost",
+        "skip-level-unlock"
+      ],
+      "default": "none",
+      "description": "Assistance offered when a player stalls on a single room."
+    },
+    "interactionChainDepth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 1,
+      "description": "Maximum number of adjacent blocks pushed or triggered simultaneously in one step."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature systemic twist that produces surprising aha moments from minimal rules."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional design notes, turn-order edge cases, or progression details."
+    }
+  }
+}

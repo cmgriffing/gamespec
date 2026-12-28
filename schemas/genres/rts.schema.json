@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/rts.schema.json",
+  "title": "Real-Time Strategy Genre Module",
+  "description": "Simultaneous resource harvesting, unit production, multi-unit selection and micro, and map control.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commandModel",
+    "economyModel",
+    "productionModel",
+    "mapControlObjective"
+  ],
+  "properties": {
+    "commandModel": {
+      "type": "string",
+      "enum": [
+        "classic-box-select-micro",
+        "squad-card-command",
+        "commander-avatar-rally",
+        "indirect-flag-bounty"
+      ],
+      "description": "How the player selects, routes, and directs multiple combat units."
+    },
+    "economyModel": {
+      "type": "string",
+      "enum": [
+        "worker-harvest-nodes",
+        "captured-territory-income",
+        "kill-and-salvage-bounty",
+        "passive-energy-generator",
+        "zero-eco-fixed-reinforcements"
+      ],
+      "description": "Macro resource engine funding armies, structures, and tech upgrades."
+    },
+    "productionModel": {
+      "type": "string",
+      "enum": [
+        "base-buildings-queues",
+        "mobile-mothership-fabricator",
+        "off-map-drop-cooldowns",
+        "captured-barracks-spawners"
+      ],
+      "description": "Mechanism by which new units enter the battlefield."
+    },
+    "mapControlObjective": {
+      "type": "string",
+      "enum": [
+        "destroy-enemy-hq",
+        "capture-victory-points",
+        "survive-timed-assault",
+        "escort-or-extract-convoy"
+      ],
+      "description": "Primary win condition driving expansion and army engagements."
+    },
+    "fogOfWar": {
+      "type": "string",
+      "enum": [
+        "none-full-vision",
+        "explored-shroud-plus-fog",
+        "dynamic-line-of-sight"
+      ],
+      "default": "explored-shroud-plus-fog",
+      "description": "Information hiding model rewarding scouting and map presence."
+    },
+    "populationCap": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 400,
+      "default": 60,
+      "description": "Maximum active supply or unit count allowed per faction."
+    },
+    "resourceTypesCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 2,
+      "description": "Number of distinct strategic resources tracked in the economy."
+    },
+    "techTierDepth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "default": 2,
+      "description": "Number of tech tiers unlocking advanced counters and abilities."
+    },
+    "combatCounterTriangle": {
+      "type": "string",
+      "enum": [
+        "hard-rps-counters",
+        "soft-armor-type-multipliers",
+        "positioning-and-flank-driven",
+        "ability-micro-driven"
+      ],
+      "default": "soft-armor-type-multipliers",
+      "description": "Combat resolution hierarchy shaping army composition decisions."
+    },
+    "automationAssists": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "auto-harvest-rally",
+          "attack-move-default",
+          "auto-cast-abilities",
+          "unit-stance-toggles",
+          "rally-point-chaining"
+        ]
+      },
+      "default": ["auto-harvest-rally", "attack-move-default"],
+      "description": "Quality-of-life micro automation reducing tedious clicking."
+    },
+    "buildingPlacementRule": {
+      "type": "string",
+      "enum": [
+        "anywhere-in-power-radius",
+        "free-terrain-build",
+        "fixed-base-slots",
+        "territory-zone-only"
+      ],
+      "default": "free-terrain-build",
+      "description": "Spatial constraint governing where structures may be placed."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature RTS twist such as single-button commander rallying, mobile bases, or destructible terrain."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional faction asymmetry, AI skirmish goals, or UI ergonomics notes."
+    }
+  }
+}

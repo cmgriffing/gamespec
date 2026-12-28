@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/social-deduction.schema.json",
+  "title": "Social Deduction Genre Config",
+  "description": "Hidden roles, asymmetric objectives, task execution, timed discussion/voting rounds, and bluffing tells.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "factionStructure",
+    "roundStructure",
+    "evidenceSource",
+    "eliminationRule"
+  ],
+  "properties": {
+    "factionStructure": {
+      "type": "string",
+      "enum": [
+        "informed-minority-vs-majority",
+        "multi-faction-with-neutrals",
+        "hidden-traitor-coop",
+        "one-vs-all-hunt",
+        "rotating-secret-allegiance"
+      ],
+      "description": "Asymmetric alignment setup driving hidden information and bluffing incentives."
+    },
+    "roundStructure": {
+      "type": "string",
+      "enum": [
+        "free-roam-plus-meetings",
+        "strict-day-night-cycles",
+        "timed-task-waves-with-votes",
+        "structured-debate-rounds"
+      ],
+      "description": "Macro phase alternation between action/evidence gathering and social deliberation."
+    },
+    "evidenceSource": {
+      "type": "string",
+      "enum": [
+        "spatial-alibi-and-sightlines",
+        "role-ability-investigations",
+        "task-progress-and-sabotage",
+        "statement-contradictions",
+        "hybrid-tasks-and-abilities"
+      ],
+      "description": "Primary concrete information channel enabling logical deduction rather than blind guessing."
+    },
+    "eliminationRule": {
+      "type": "string",
+      "enum": [
+        "plurality-vote-with-skip",
+        "majority-threshold-vote",
+        "accusation-trial-duel",
+        "exile-on-ties-prevented",
+        "point-deduction-no-elimination"
+      ],
+      "description": "Voting resolution rule determining how suspects are exiled or penalized."
+    },
+    "roleRevealOnElimination": {
+      "type": "string",
+      "enum": [
+        "full-role",
+        "alignment-only",
+        "hidden-until-end",
+        "last-will-only"
+      ],
+      "default": "alignment-only",
+      "description": "Information revealed when a participant is eliminated, tuning deduction certainty."
+    },
+    "impostorRatio": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.45,
+      "default": 0.25,
+      "description": "Target proportion of deceptive or hostile roles relative to total participants."
+    },
+    "discussionSeconds": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 300,
+      "default": 60,
+      "description": "Duration of the structured discussion and voting window in seconds."
+    },
+    "sabotageOrDisruptionAvailable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the deceptive faction can trigger crisis events, blackouts, or misdirection."
+    },
+    "eliminatedPlayerRole": {
+      "type": "string",
+      "enum": [
+        "ghost-tasks",
+        "spectator-only",
+        "haunt-abilities",
+        "reassigned-minor-role"
+      ],
+      "default": "ghost-tasks",
+      "description": "Participation loop for eliminated players so early knockouts stay engaged."
+    },
+    "botSimulationSupport": {
+      "type": "string",
+      "enum": [
+        "none-human-only",
+        "ai-suspects-single-player",
+        "fill-empty-seats"
+      ],
+      "default": "ai-suspects-single-player",
+      "description": "Whether AI personas with suspicion graphs and behavioral tells support solo playtesting."
+    },
+    "emergencyMeetingCapPerPlayer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 1,
+      "description": "Maximum unscheduled meetings an individual participant may call per match."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive deception mechanic, shared resource, or role interaction setting this deduction loop apart."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

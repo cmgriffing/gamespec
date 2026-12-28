@@ -1,0 +1,389 @@
+{
+  "$schema": "../schemas/gamespec.schema.json",
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "stage": "proposal",
+    "revision": 5,
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "authors": ["GameSpec Demo Studio"],
+    "tags": ["2d-platformer", "grapple", "roguelite", "lockpicking-hacking", "proposal"]
+  },
+  "identity": {
+    "title": "Neon Tether",
+    "workingCodename": "tether-01",
+    "logline": "A high-velocity 2D grapple-swing platformer where momentum charges your plasma blade across collapsing synth-vault shafts.",
+    "elevatorPitch": "Neon Tether fuses Celeste-grade grapple traversal with bite-sized roguelite physics builds and tense 15-second vault signal breaches. Every swing accelerates you into a living projectile; slow down and the shaft collapses behind you.",
+    "coreLoopSummary": "Grapple anchor -> sling past patrol drones -> slice core to refill dash -> crack optional vault lock -> draft tether mod",
+    "playerFantasy": "An acrobatic neon courier threading impossible kinetic arcs at 60 FPS.",
+    "inspirations": ["Celeste", "Sanabi", "Downwell"],
+    "sessionLengthMinutes": {
+      "min": 8,
+      "max": 15
+    }
+  },
+  "technical": {
+    "dimension": "2d",
+    "targetPlatforms": ["web-browser", "desktop-macos", "desktop-windows", "handheld-gamepad"],
+    "framework": "canvas-2d",
+    "language": "typescript",
+    "assetStrategy": "procedural-svg-canvas",
+    "targetFps": 60,
+    "resolution": {
+      "width": 1280,
+      "height": 720,
+      "scaling": "letterbox"
+    },
+    "persistence": "local-storage",
+    "constraints": [
+      "Maintain 60 FPS on integrated laptop GPUs and Steam Deck",
+      "Instant R-key restart in under 100ms",
+      "Keep deterministic seeded physics step (fixed 120Hz sub-stepping)"
+    ]
+  },
+  "coreSystems": {
+    "camera": {
+      "perspective": "side-view",
+      "behavior": "follow-lookahead",
+      "notes": "Velocity-weighted lookahead shifts 140px ahead of swing trajectory; snaps gently on room transitions."
+    },
+    "timeModel": {
+      "mode": "real-time",
+      "pacing": "alternating",
+      "timeScaleMechanics": ["brief-aim-slowmo-on-tether-hold", "hitstop-on-kinetic-slice"]
+    },
+    "controls": {
+      "primaryInput": "keyboard-mouse",
+      "actionMap": [
+        { "action": "Move Left / Right", "binding": "A / D or Left Stick", "feelNote": "High ground snap with 0.88 mid-air steering" },
+        { "action": "Jump / Release Boost", "binding": "Space / A Button", "feelNote": "115ms jump buffer + 110ms coyote time" },
+        { "action": "Fire & Hold Tether", "binding": "Left Mouse / RT", "feelNote": "35-degree magnetic snap cone to visible anchors" },
+        { "action": "Kinetic Dash / Ring Lock", "binding": "Right Mouse / Shift / X", "feelNote": "Dual-purpose in vault signal breach mini-game" },
+        { "action": "Instant Restart", "binding": "R / Select" }
+      ],
+      "accessibilityOptions": ["remappable-keys", "reduced-screenshake-toggle", "game-speed-assist-80-percent", "high-contrast-hazard-outline"]
+    },
+    "gameFeel": {
+      "responsiveness": "Ultra-crisp 1-frame tether latch, 110ms coyote time, 115ms jump buffer, and forgiving magnetic anchor snap cone.",
+      "feedbackChannels": ["hitstop", "micro-screenshake", "tether-spark-burst", "kinetic-afterimage", "pitch-escalating-chime"],
+      "hitstopMs": 55,
+      "screenShakeIntensity": "punchy",
+      "inputBufferMs": 115,
+      "notes": "Locked after Slice 1 rev 3 validation."
+    },
+    "audio": {
+      "prototypeApproach": "web-audio-synth",
+      "musicMood": "Driving 132 BPM darksynth pulse that low-pass filters during vault breaches",
+      "keySfxEvents": ["tether-latch-click", "swing-whoosh", "kinetic-slice-crunch", "ring-align-ping", "trace-alarm"]
+    },
+    "multiplayer": {
+      "mode": "async-leaderboard",
+      "minPlayers": 1,
+      "maxPlayers": 1,
+      "networkModel": "turn-async",
+      "notes": "Optional daily seeded shaft leaderboard in post-vertical-slice milestone."
+    }
+  },
+  "artDirection": {
+    "palette": {
+      "background": "#0B0F1A",
+      "surface": "#162033",
+      "primary": "#22D3EE",
+      "secondary": "#A78BFA",
+      "accent": "#FBBF24",
+      "hazard": "#FB7185",
+      "text": "#F8FAFC"
+    },
+    "styleKeywords": ["neon-vector", "kinetic-trails", "high-contrast-arcade", "synth-brutalist"],
+    "prototypeVisuals": {
+      "renderingStyle": "Crisp procedural SVG/Canvas vector geometry with additive glow halos and velocity ribbons.",
+      "readabilityRules": [
+        "Player silhouette and active tether always render in electric cyan (#22D3EE)",
+        "Charged kinetic blade aura shifts border to bright white + cyan afterimages",
+        "Lethal hazards strictly use pulsing crimson (#FB7185); never use red for decoration",
+        "Grapple anchors and vault rings highlight in amber (#FBBF24)"
+      ],
+      "placeholderShapes": "Capsule courier with scarf ribbon, diamond patrol drones, ringed amber grapple nodes."
+    },
+    "targetVisuals": {
+      "renderingStyle": "Razor-sharp inked vector/pixel hybrid with selective bloom shaders, subtle CRT scanlines, and volumetric shaft fog.",
+      "assetPipeline": "Aseprite 32x32 character & drone animations + custom WebGL2 bloom/chromatic-aberration post-process.",
+      "animationGoals": [
+        "Fluid tether lean poses tied to angular swing velocity",
+        "3-frame smear arc on kinetic blade slice",
+        "Satisfying mechanical ring click-in animations during vault breaches"
+      ],
+      "uiStyle": "Minimal diegetic velocity meter beside the courier and crisp monospace telemetry counters."
+    },
+    "typography": {
+      "displayFont": "Space Grotesk (bold geometric uppercase)",
+      "bodyFont": "Inter",
+      "monoFont": "JetBrains Mono (tabular speedrun & trace timers)",
+      "notes": "Zero decorative serif fonts; every HUD readout must remain legible at 720p handheld scale."
+    },
+    "lightingAndMood": {
+      "atmosphere": "Subterranean neon data-vaults suspended over deep indigo abysses.",
+      "lightingModel": "bloom-emissive",
+      "moodShifts": "Cool cyan calm at shaft entry shifts toward warm amber-crimson urgency as collapse timer peaks."
+    },
+    "moodboard": [
+      {
+        "title": "Silhouette & Tether Contrast Study",
+        "source": "Internal Concept Board (examples/assets)",
+        "imagePath": "assets/mood-neon-arcade.svg",
+        "take": [
+          "Instant figure-ground separation between dark grid (#0B0F1A), cyan courier, and amber anchor",
+          "Dashed trajectory arc cues that communicate swing release vector without HUD clutter"
+        ],
+        "avoid": [
+          "Over-saturated background neon signage that competes with lethal crimson drones",
+          "Heavy motion blur that hides hitbox edges during high-speed swings"
+        ],
+        "notes": "Primary reference for maintaining Slice 1 readability when moving to WebGL shaders."
+      },
+      {
+        "title": "Concentric Vault Breach Console",
+        "source": "Internal Mini-Game UI Study (examples/assets)",
+        "imagePath": "assets/mood-vault-signal.svg",
+        "take": [
+          "High-contrast radial sweet-spot arcs readable in peripheral vision",
+          "Single unified trace countdown bar anchored at the bottom edge"
+        ],
+        "avoid": [
+          "Dense hacker terminal text walls that slow down 15-second arcade cadence",
+          "Tiny hit targets that punish controller analog stick players"
+        ]
+      }
+    ]
+  },
+  "mechanics": {
+    "primaryGenre": "platformer-2d",
+    "genres": {
+      "platformer-2d": {
+        "jumpProfile": "variable-height-crisp",
+        "movementAbilities": ["grapple-swing", "air-dash", "wall-jump"],
+        "hazardLethality": "one-hit-instant-respawn",
+        "checkpointStyle": "per-screen-instant",
+        "coyoteTimeMs": 110,
+        "jumpBufferMs": 115,
+        "airControl": 0.88,
+        "wallMechanics": "wall-slide-and-kick",
+        "fallGravityMultiplier": 1.75,
+        "apexHangBoost": true,
+        "uniqueTwist": "Releasing a grapple swing above threshold velocity converts the player into an invincible kinetic blade that slices through drones and resets dash."
+      },
+      "roguelike-roguelite": {
+        "runStructure": "room-chain-floors",
+        "metaProgression": "unlock-pool-only",
+        "rewardDraftModel": "pick-one-of-three",
+        "permadeathScope": "full-run-reset",
+        "targetRunMinutes": 10,
+        "floorsOrZones": 3,
+        "synergyAxes": ["tether-momentum", "dash-reset", "arc-lightning", "vault-overclock"],
+        "rerollEconomy": "limited-charges-per-run",
+        "difficultyScaling": "ascension-modifiers",
+        "seedDeterministic": true,
+        "uniqueTwist": "Drafted mods alter tether physics directly (elastic bungee recoil, twin anchors, shockwave release) rather than flat stat boosts."
+      }
+    },
+    "blendingNotes": "Precision grapple flow is the hero verb; roguelite mods mutate tether physics across 3 collapsing floors, while optional Vault Signal Breaches inject sharp 15-second push-your-luck tension.",
+    "miniGames": [
+      {
+        "id": "vault-signal-breach",
+        "name": "Vault Signal Breach",
+        "genre": "lockpicking-hacking",
+        "trigger": "Interact with optional sealed Overclock Vault door at the end of a floor",
+        "durationSeconds": {
+          "min": 10,
+          "max": 20
+        },
+        "frequency": "once-per-run",
+        "stakes": {
+          "success": "Unlocks a rare Overclock Tether Mod and restores 1 run reroll charge",
+          "failure": "Trips vault trace alarm, spawning two hunter drones in the next shaft"
+        },
+        "optionalInMainLoop": true,
+        "config": {
+          "mechanism": "timing-ring-lock",
+          "pressureSource": "trace-countdown",
+          "failureConsequence": "trigger-alarm-or-alert",
+          "difficultyTiers": 3,
+          "sweetSpotTolerance": 0.14,
+          "hintSignals": ["audio-click-pitch", "visual-shake-tension"],
+          "bypassItemAllowed": true,
+          "pauseWorldDuringAttempt": true,
+          "uniqueTwist": "Locking consecutive rings without missing accelerates the needle slightly in exchange for a double-mod jackpot."
+        }
+      }
+    ]
+  },
+  "slices": [
+    {
+      "id": "core-tether-loop",
+      "name": "Slice 1: Grapple Momentum & 3-Room Chain",
+      "purpose": "Prove that chaining grapple swings into momentum-charged drone slices feels exhilarating and readable in Canvas 2D.",
+      "stageTarget": "loop",
+      "includedGenres": ["platformer-2d", "roguelike-roguelite"],
+      "includedMiniGames": [],
+      "outOfScope": [
+        "Vault Signal Breach mini-game",
+        "Final WebGL shaders and sprite sheets",
+        "Meta-progression unlock menus"
+      ],
+      "hypotheses": [
+        {
+          "id": "h1-swing-feel",
+          "question": "Does snapping to grapple anchors and releasing into a kinetic slice feel effortless and thrilling within 60 seconds?",
+          "passCriteria": "Playtesters chain at least 3 consecutive aerial grapple swings without touching the floor and voluntarily replay 3+ runs.",
+          "status": "validated"
+        },
+        {
+          "id": "h2-mod-variety",
+          "question": "Do physics-altering roguelite tether mods meaningfully change routing across a 3-room chain?",
+          "passCriteria": "Testers describe noticeably different swing rhythms between Elastic Recoil and Twin Anchor builds.",
+          "status": "validated"
+        }
+      ],
+      "iterations": [
+        {
+          "rev": 2,
+          "date": "2026-12-25",
+          "feedback": "Initial jump felt floaty on descent and anchor clicks felt unforgiving at peak swing speed.",
+          "specChanges": [
+            "Raised fallGravityMultiplier to 1.75 and coyoteTimeMs to 110ms",
+            "Added 35-degree magnetic anchor snap cone and 55ms slice hitstop"
+          ],
+          "verdict": "continue"
+        },
+        {
+          "rev": 3,
+          "date": "2026-12-25",
+          "feedback": "Swing chains clicked immediately across 4/4 testers.",
+          "specChanges": [
+            "Marked h1-swing-feel and h2-mod-variety as validated"
+          ],
+          "verdict": "validated"
+        }
+      ],
+      "status": "validated"
+    },
+    {
+      "id": "vault-breach-minigame",
+      "name": "Slice 2: Vault Signal Breach Mini-Game",
+      "purpose": "Validate that a 15-second concentric timing-ring hack creates exhilarating pacing contrast without stalling run momentum.",
+      "stageTarget": "slices",
+      "includedGenres": [],
+      "includedMiniGames": ["vault-signal-breach"],
+      "outOfScope": [
+        "Full shaft level generator",
+        "Online leaderboards"
+      ],
+      "hypotheses": [
+        {
+          "id": "h3-breach-pacing",
+          "question": "Does the 3-ring signal breach feel tense and rewarding in 10-20 seconds without feeling like a chore?",
+          "passCriteria": "Playtesters complete tier 2 breaches in under 16 seconds with >65% success rate and choose to attempt vaults when optional.",
+          "status": "validated"
+        }
+      ],
+      "iterations": [
+        {
+          "rev": 4,
+          "date": "2026-12-25",
+          "feedback": "Tier 3 needle speed felt unfair on first attempt; widening baseline sweetSpotTolerance from 0.10 to 0.14 made risk-chasing jackpot runs addictive.",
+          "specChanges": [
+            "Set vault-signal-breach.config.sweetSpotTolerance to 0.14",
+            "Added escalating pitch audio ping per locked ring"
+          ],
+          "verdict": "validated"
+        }
+      ],
+      "status": "validated"
+    }
+  ],
+  "proposal": {
+    "pillars": [
+      {
+        "name": "Momentum Is Armor",
+        "description": "High swing velocity turns the courier into a lethal blade; hesitating or dropping speed exposes you to patrol drones and shaft collapse."
+      },
+      {
+        "name": "Physics Mods Over Stat Math",
+        "description": "Every roguelite upgrade visibly alters how your tether swings, recoils, or arcs lightning rather than offering passive +10% damage ticks."
+      },
+      {
+        "name": "Crisp Contrast Between Speed & Nerve",
+        "description": "Frantic 45-second shaft descents alternate cleanly with 15-second high-stakes Vault Signal Breaches."
+      }
+    ],
+    "targetAudience": {
+      "primarySegment": "Precision platformer and action-roguelite fans seeking tight 10-minute high-skill runs.",
+      "playerMotivations": ["Kinetic mastery", "Speedrun routing", "Creative build synergies", "High-stakes risk/reward"],
+      "comparableTitles": ["Celeste", "Sanabi", "Downwell", "Hades"],
+      "accessibilityNotes": "Includes 80% game-speed assist, reduced screenshake toggle, remappable bindings, and optional bypass keycards for the vault mini-game."
+    },
+    "narrativeAndWorld": {
+      "notApplicable": false,
+      "premise": "As a rogue signal courier inside an orbital mega-bank undergoing automated purge cycles, you descend collapsing data shafts to liberate archived memory cores before total erasure.",
+      "setting": "Vertical synth-brutalist orbital data vaults suspended above a storm-lit night horizon.",
+      "tone": "Kinetic, sleek, high-stakes cyberpunk optimism without grimdark clutter.",
+      "storyDelivery": "environmental",
+      "keyFactionsOrCharacters": ["Unit-09 (Player Courier)", "The Archivist AI (Radio Voice)", "Purge Sentinel Drones"],
+      "worldRules": [
+        "Every floor enters thermal purge 45 seconds after breach",
+        "Tether anchors draw live power from the vault grid, sparking brighter as instability rises"
+      ]
+    },
+    "progressionArc": {
+      "onboarding": "Opening 60-second training shaft introduces jump, tether swing, and kinetic blade slice through spatial anchor trails with zero text popups.",
+      "midGame": "Floors 2 and 3 introduce moving anchors, laser sweep gates, optional Vault Signal Breaches, and 18 physics-bending tether mods.",
+      "endGameOrReplayability": "10 Ascension Purge tiers, daily seeded runs, and unlockable alternate tether rigs (Twin Hook, Plasma Yo-Yo, Phase Anchor).",
+      "estimatedPlaytime": "8-15 hours for full Ascension mastery"
+    },
+    "scopeAndMilestones": {
+      "teamAssumptions": "1 developer + 1 part-time pixel/audio collaborator building on validated Canvas/WebGL2 TypeScript core.",
+      "milestones": [
+        {
+          "name": "M1: Prototype Core & Mini-Game Slices",
+          "goal": "Validate grapple swing physics and Vault Signal Breach standalone prototypes.",
+          "exitCriteria": ["Slice 1 and Slice 2 hypotheses validated via playtesting", "Core gameFeel numbers locked"],
+          "targetDuration": "2 weeks (Complete)"
+        },
+        {
+          "name": "M2: Integrated 3-Floor Vertical Slice",
+          "goal": "Merge main grapple loop, 12 tether mods, Vault Signal Breaches, and target Aseprite + bloom shader pipeline.",
+          "exitCriteria": ["Complete 10-minute playable run from entry to boss core at locked 60 FPS"],
+          "targetDuration": "4 weeks"
+        },
+        {
+          "name": "M3: Content Polish & Release Candidate",
+          "goal": "Expand to 3 distinct vault biomes, 24 mods, 3 tether rigs, daily seeds, and full gamepad/accessibility pass.",
+          "exitCriteria": ["Zero critical physics soft-locks across 100 seeded runs", "Full Steam Deck & web browser parity"],
+          "targetDuration": "6 weeks"
+        }
+      ],
+      "nonGoals": [
+        "Real-time multiplayer or co-op netcode",
+        "Branching dialogue trees or long voiced cutscenes",
+        "User-generated level editor in v1.0"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Procedural room chains can occasionally spawn awkward anchor spacing that breaks swing flow.",
+        "severity": "high",
+        "mitigation": "Assemble shafts from handcrafted, swing-tested micro-chunks stitched by validated entry/exit velocity gates."
+      },
+      {
+        "risk": "WebGL bloom shaders could obscure crimson hazard silhouettes in busy rooms.",
+        "severity": "medium",
+        "mitigation": "Enforce Art Board readability rules: cap background luminance and reserve pure bloom halos for player, anchors, and lethal hazards."
+      },
+      {
+        "risk": "Optional Vault Signal Breaches might feel repetitive after 20+ runs.",
+        "severity": "low",
+        "mitigation": "Include rare EMP bypass tokens and vary ring counter-rotation patterns by vault biome."
+      }
+    ]
+  }
+}

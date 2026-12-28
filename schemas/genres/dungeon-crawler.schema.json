@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/dungeon-crawler.schema.json",
+  "title": "Dungeon Crawler Genre Config",
+  "description": "Room-by-room or grid-stepped subterranean delves combining navigation, traps, resource attrition, and treasure rooms.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "navigationModel",
+    "dungeonGeneration",
+    "attritionPressure",
+    "mappingAndFog"
+  ],
+  "properties": {
+    "navigationModel": {
+      "type": "string",
+      "enum": [
+        "grid-step-blobber",
+        "room-to-room-graph",
+        "free-roam-corridors",
+        "side-view-rank-march",
+        "tile-turn-roguelike"
+      ],
+      "description": "How the player or party traverses dungeon corridors and rooms."
+    },
+    "dungeonGeneration": {
+      "type": "string",
+      "enum": [
+        "handcrafted-floors",
+        "procedural-room-graphs",
+        "hybrid-handcrafted-chunks",
+        "persistent-shifting-labyrinth"
+      ],
+      "description": "How floor layouts, treasure rooms, and hazards are authored or generated."
+    },
+    "attritionPressure": {
+      "type": "string",
+      "enum": [
+        "torchlight-and-sanity",
+        "food-and-supply-rations",
+        "limited-inventory-and-hp",
+        "escalating-floor-hazard",
+        "key-and-shortcut-economy"
+      ],
+      "description": "Resource drain that forces tense push-deeper vs. turn-back decisions."
+    },
+    "mappingAndFog": {
+      "type": "string",
+      "enum": [
+        "auto-reveal-minimap",
+        "line-of-sight-fog-of-war",
+        "manual-cartography-notes",
+        "darkness-cone-only",
+        "unmapped-landmark-memory"
+      ],
+      "description": "How spatial exploration is revealed and recorded by the player."
+    },
+    "roomsPerFloor": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60,
+      "default": 14,
+      "description": "Target count of rooms or major junctions per dungeon floor."
+    },
+    "trapAndSecretDensity": {
+      "type": "string",
+      "enum": [
+        "none",
+        "light-signposted",
+        "moderate-scoutable",
+        "high-deadly-oldschool"
+      ],
+      "default": "moderate-scoutable",
+      "description": "Frequency and lethality of hidden traps, secret walls, and curious interactables."
+    },
+    "retreatAndShortcutModel": {
+      "type": "string",
+      "enum": [
+        "elevator-checkpoints",
+        "unlockable-loopback-doors",
+        "escape-rope-item",
+        "push-to-boss-only",
+        "voluntary-retreat-anytime"
+      ],
+      "default": "unlockable-loopback-doors",
+      "description": "How delves connect back to safety or unlock faster subsequent descents."
+    },
+    "partyFormationDepth": {
+      "type": "string",
+      "enum": [
+        "single-delver",
+        "front-and-back-rows",
+        "four-rank-position-skills",
+        "free-spatial-squad"
+      ],
+      "default": "front-and-back-rows",
+      "description": "How character positioning or marching order affects combat reach and vulnerability."
+    },
+    "campAndRestModel": {
+      "type": "string",
+      "enum": [
+        "none",
+        "limited-campfire-ambush-risk",
+        "safe-fountain-rooms",
+        "town-return-only"
+      ],
+      "default": "limited-campfire-ambush-risk",
+      "description": "Mid-delve recovery mechanics and the risk attached to resting."
+    },
+    "doorAndLockProgression": {
+      "type": "string",
+      "enum": [
+        "open-exploration",
+        "color-key-and-switch-gates",
+        "one-way-chutes-and-levers",
+        "cursed-seals-require-miniboss"
+      ],
+      "default": "color-key-and-switch-gates",
+      "description": "Spatial gating patterns that structure dungeon traversal."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature dungeon-delving rule or hazard that distinguishes this labyrinth."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on curio tables, enemy roaming, or floor ecology."
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/rhythm.schema.json",
+  "title": "Rhythm Genre Mechanics",
+  "description": "Beat-synchronized inputs governed by BPM clocks, timing judgement windows, streak multipliers, and audiovisual telegraphing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "notePresentation",
+    "chartTrackModel",
+    "judgementStrictness",
+    "failCondition"
+  ],
+  "properties": {
+    "notePresentation": {
+      "type": "string",
+      "enum": [
+        "scrolling-note-highway",
+        "radial-approach-circles",
+        "beat-synced-world-actions",
+        "audio-call-and-response"
+      ],
+      "description": "How upcoming beats and input cues are visually and aurally telegraphed."
+    },
+    "chartTrackModel": {
+      "type": "string",
+      "enum": [
+        "single-beat-tap",
+        "two-lane-dual",
+        "four-lane-highway",
+        "directional-world-verbs",
+        "continuous-spin-track"
+      ],
+      "description": "Structural layout of note lanes or rhythm-gated gameplay verbs."
+    },
+    "judgementStrictness": {
+      "type": "string",
+      "enum": [
+        "forgiving-groove",
+        "standard-arcade",
+        "strict-precision"
+      ],
+      "description": "Overall timing generosity profile balancing flow-state accessibility against high-skill accuracy."
+    },
+    "failCondition": {
+      "type": "string",
+      "enum": [
+        "health-gauge-drain",
+        "no-fail-grade-chase",
+        "streak-break-penalty-only",
+        "sudden-death-miss"
+      ],
+      "description": "How missed or offbeat inputs affect song completion or survival."
+    },
+    "bpmRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 300,
+          "default": 95,
+          "description": "Slowest song or stage tempo in beats per minute."
+        },
+        "max": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 300,
+          "default": 145,
+          "description": "Fastest song or climax tempo in beats per minute."
+        }
+      },
+      "default": {
+        "min": 95,
+        "max": 145
+      },
+      "description": "Target tempo band across the prototype or full tracklist."
+    },
+    "perfectWindowMs": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 120,
+      "default": 45,
+      "description": "Half-window in milliseconds (+/- around exact beat time) scoring a Perfect hit."
+    },
+    "goodWindowMs": {
+      "type": "integer",
+      "minimum": 35,
+      "maximum": 220,
+      "default": 105,
+      "description": "Half-window in milliseconds (+/- around exact beat time) scoring a Good hit without dropping combo."
+    },
+    "visualTelegraphLeadBeats": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 8,
+      "default": 2,
+      "description": "How many beats ahead notes or enemy beat-cues become readable before the hit moment."
+    },
+    "streakMultiplierCap": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 8,
+      "description": "Maximum score or damage multiplier earned from consecutive on-beat hits."
+    },
+    "audioOffsetCalibrationMs": {
+      "type": "integer",
+      "minimum": -250,
+      "maximum": 250,
+      "default": 0,
+      "description": "Default audiovisual sync calibration offset in milliseconds adjustable for speaker/Bluetooth latency."
+    },
+    "offbeatActionRule": {
+      "type": "string",
+      "enum": [
+        "ignore-no-penalty",
+        "break-combo-multiplier",
+        "stumble-miss-damage",
+        "reduced-power-action"
+      ],
+      "default": "break-combo-multiplier",
+      "description": "What happens when the player triggers an input clearly outside any valid beat window."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature rhythm twist (e.g., enemies step to polyrhythms, player composes combat combos on a sequencer, or BPM speeds up with combo)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional audio clock scheduling, synth beat generation, or chart format notes."
+    }
+  }
+}

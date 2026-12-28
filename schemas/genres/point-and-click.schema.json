@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/point-and-click.schema.json",
+  "title": "Point & Click Adventure Genre Config",
+  "description": "Scene hotspots, inventory item combinations, environmental clues, and dialogue-driven puzzle chains.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verbInterface",
+    "puzzleDependencyShape",
+    "inventoryInteraction",
+    "hintAndDiscoverability"
+  ],
+  "properties": {
+    "verbInterface": {
+      "type": "string",
+      "enum": [
+        "single-context-smart-click",
+        "look-and-interact-two-verb",
+        "verb-coin-radial",
+        "classic-verb-bar",
+        "drag-item-onto-hotspot"
+      ],
+      "description": "Cursor and verb UX used to inspect, take, talk, or trigger scene hotspots."
+    },
+    "puzzleDependencyShape": {
+      "type": "string",
+      "enum": [
+        "linear-chain",
+        "hub-and-spoke-parallel",
+        "multi-room-lock-and-key",
+        "dialogue-and-social-puzzles"
+      ],
+      "description": "Topological flow of puzzle dependencies across rooms and objectives."
+    },
+    "inventoryInteraction": {
+      "type": "string",
+      "enum": [
+        "use-on-scene-only",
+        "combine-items-in-bag",
+        "inspect-and-disassemble",
+        "no-inventory-environmental"
+      ],
+      "description": "How collected items can be manipulated and applied to solve obstacles."
+    },
+    "hintAndDiscoverability": {
+      "type": "string",
+      "enum": [
+        "hotspot-highlight-key",
+        "tiered-character-hints",
+        "automatic-subtle-glint",
+        "purist-no-highlights"
+      ],
+      "description": "Safeguards against pixel-hunting and opaque moon-logic roadblocks."
+    },
+    "sceneCountPrototype": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 3,
+      "description": "Number of navigable rooms or screens included in Slice 1."
+    },
+    "maxInventoryItems": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24,
+      "default": 8,
+      "description": "Ceiling on simultaneous inventory items in the prototype to prevent combinatorial bloat."
+    },
+    "deadEndPolicy": {
+      "type": "string",
+      "enum": [
+        "impossible-softlock-proof",
+        "recoverable-with-rewind",
+        "classic-lethal-with-autosave"
+      ],
+      "default": "impossible-softlock-proof",
+      "description": "Rule governing whether players can enter unwinnable states or fatal traps."
+    },
+    "dialogueTreeDepth": {
+      "type": "string",
+      "enum": [
+        "one-liner-barks",
+        "shallow-topic-list",
+        "branching-persuasion-puzzles"
+      ],
+      "default": "shallow-topic-list",
+      "description": "Complexity of NPC conversations as clue sources or puzzle gates."
+    },
+    "walkToInteraction": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether an on-screen character walks to a clicked hotspot before interacting."
+    },
+    "customFailResponses": {
+      "type": "string",
+      "enum": [
+        "generic-witty-fallback",
+        "tailored-per-pair-hints",
+        "visual-shrug-only"
+      ],
+      "default": "tailored-per-pair-hints",
+      "description": "Feedback strategy when players try invalid item-hotspot or item-item combinations."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature interaction, perspective, or puzzle twist beyond classic inventory chains."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on puzzle dependency charts, comedy tone, or scene transitions."
+    }
+  }
+}

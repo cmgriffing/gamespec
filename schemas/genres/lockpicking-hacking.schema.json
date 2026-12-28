@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/lockpicking-hacking.schema.json",
+  "title": "Lockpicking & Hacking Genre Config",
+  "description": "High-tension bypass sub-loops using tumblers, signal matching, circuit routing, or trace-timer pressure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mechanism",
+    "pressureSource",
+    "failureConsequence"
+  ],
+  "properties": {
+    "mechanism": {
+      "type": "string",
+      "enum": [
+        "tumbler-pin-set",
+        "radial-sweet-spot-rotate",
+        "pipe-circuit-routing",
+        "matrix-sequence-breach",
+        "waveform-frequency-match",
+        "node-graph-intrusion",
+        "timing-ring-lock"
+      ],
+      "description": "Core physical or logical bypass puzzle interaction."
+    },
+    "pressureSource": {
+      "type": "string",
+      "enum": [
+        "none-deliberate",
+        "trace-countdown",
+        "live-world-patrols",
+        "limited-attempts-or-picks",
+        "escalating-noise-meter"
+      ],
+      "description": "Source of urgency keeping the bypass tense rather than trivial."
+    },
+    "failureConsequence": {
+      "type": "string",
+      "enum": [
+        "retry-immediately",
+        "break-pick-or-charge",
+        "trigger-alarm-or-alert",
+        "lockout-cooldown",
+        "permanent-lockout",
+        "damage-or-shock"
+      ],
+      "description": "Immediate penalty incurred when a bypass fails, snaps, or trips security."
+    },
+    "difficultyTiers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 3,
+      "description": "Number of lock or firewall difficulty tiers scaling pins, matrix depth, or trace speed."
+    },
+    "sweetSpotTolerance": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.5,
+      "default": 0.14,
+      "description": "Normalized alignment or timing tolerance width (0-1 scale) for a successful bypass at baseline difficulty."
+    },
+    "hintSignals": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "haptic-rumble",
+          "audio-click-pitch",
+          "visual-shake-tension",
+          "proximity-heat-gauge",
+          "partial-node-preview"
+        ]
+      },
+      "default": ["audio-click-pitch", "visual-shake-tension"],
+      "description": "Sensory feedback channels helping skilled players read closeness to the solution."
+    },
+    "bypassItemAllowed": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether consumable skeleton keys, auto-crackers, or EMP charges can skip the mini-game."
+    },
+    "pauseWorldDuringAttempt": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the surrounding parent simulation freezes during the bypass or keeps patrols and timers live."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive security countermeasure, multi-reward daemon, or diegetic twist on the bypass loop."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

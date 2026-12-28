@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/endless-runner.schema.json",
+  "title": "Endless Runner Genre Module",
+  "description": "Auto-advancing obstacle courses with escalating speed curves, lane or jump reflexes, and risk-reward score multipliers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "movementAxis",
+    "speedProgression",
+    "obstacleGeneration",
+    "failureModel"
+  ],
+  "properties": {
+    "movementAxis": {
+      "type": "string",
+      "enum": [
+        "side-jump-slide",
+        "three-lane-dodge",
+        "free-lateral-steer",
+        "gravity-flip",
+        "slope-momentum-trick"
+      ],
+      "description": "Primary traversal verb along the auto-advancing course."
+    },
+    "speedProgression": {
+      "type": "string",
+      "enum": [
+        "linear-ramp",
+        "stepped-zones",
+        "rubber-band-on-stumble",
+        "trick-fueled-boost",
+        "constant-pace"
+      ],
+      "description": "How forward scroll velocity escalates or fluctuates over a run."
+    },
+    "obstacleGeneration": {
+      "type": "string",
+      "enum": [
+        "handcrafted-chunks",
+        "parametric-procedural",
+        "beat-patterned-waves",
+        "hybrid-chunk-modifiers"
+      ],
+      "description": "Strategy used to assemble guaranteed-solvable obstacle sequences."
+    },
+    "failureModel": {
+      "type": "string",
+      "enum": [
+        "instant-one-hit",
+        "stumble-then-caught",
+        "shield-or-hp-pips",
+        "distance-timer-drain"
+      ],
+      "description": "How collisions or missed jumps terminate a run."
+    },
+    "maxSpeedMultiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 6.0,
+      "default": 2.4,
+      "description": "Top scroll speed expressed as a multiple of starting speed."
+    },
+    "laneCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7,
+      "default": 3,
+      "description": "Number of discrete traversal lanes (1 for pure side-scrolling runners)."
+    },
+    "nearMissReward": {
+      "type": "string",
+      "enum": [
+        "none",
+        "score-multiplier",
+        "boost-meter",
+        "slow-mo-pulse",
+        "shield-charge"
+      ],
+      "default": "score-multiplier",
+      "description": "Bonus granted when grazing an obstacle or landing a tight dodge."
+    },
+    "collectibleRole": {
+      "type": "string",
+      "enum": [
+        "pure-score",
+        "currency-meta",
+        "meter-fuel",
+        "risk-line-guide",
+        "magnet-combo"
+      ],
+      "default": "risk-line-guide",
+      "description": "Functional purpose of coins, orbs, or tokens placed along the course."
+    },
+    "powerupSlots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 2,
+      "description": "Maximum concurrent temporary powerups or modifiers active on the runner."
+    },
+    "obstacleDifficultyTiers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4,
+      "description": "Number of escalating obstacle pattern tiers unlocked across run distance."
+    },
+    "trickOrComboSystem": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether chaining aerial flips, grinds, or dodges builds a decaying score multiplier."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature mechanic or rule twist that separates this runner from standard templates."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional tuning notes, pacing goals, or genre-blending interactions."
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/idle-incremental.schema.json",
+  "title": "Idle & Incremental Genre Config",
+  "description": "Compounding generators, exponential upgrade curves, unlockable automation, and prestige reset multipliers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "primaryCurve",
+    "activeVsPassiveRatio",
+    "prestigeResetLayer",
+    "progressionArc"
+  ],
+  "properties": {
+    "primaryCurve": {
+      "type": "string",
+      "enum": [
+        "linear-stepped",
+        "polynomial-tiers",
+        "exponential-compounding",
+        "logistic-phase-shifts",
+        "hyper-exponential-multipliers"
+      ],
+      "description": "Mathematical scaling shape relating upgrade costs, generator output, and milestone jumps."
+    },
+    "activeVsPassiveRatio": {
+      "type": "string",
+      "enum": [
+        "pure-idle-management",
+        "hybrid-click-and-generators",
+        "active-burst-idle-cooldown",
+        "active-micro-loop-driven"
+      ],
+      "description": "Balance between hands-on active engagement and autonomous passive income."
+    },
+    "prestigeResetLayer": {
+      "type": "string",
+      "enum": [
+        "none-finite-ending",
+        "single-soft-reset-currency",
+        "multi-layer-nested-prestige",
+        "branching-skill-tree-resets"
+      ],
+      "description": "Meta-reset structure converting run progress into permanent multipliers or new mechanics."
+    },
+    "progressionArc": {
+      "type": "string",
+      "enum": [
+        "endless-number-go-up",
+        "finite-narrative-phases",
+        "short-session-run-completion",
+        "tiered-system-unfolding"
+      ],
+      "description": "Macro structure determining whether scaling runs indefinitely or culminates in phase shifts and an ending."
+    },
+    "offlineProgress": {
+      "type": "string",
+      "enum": [
+        "none",
+        "full-rate-capped",
+        "reduced-rate-capped",
+        "banked-time-speedup"
+      ],
+      "default": "reduced-rate-capped",
+      "description": "How elapsed wall-clock time is rewarded when the player returns after closing the game."
+    },
+    "automationUnlocks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "auto-clicker",
+          "auto-buyer",
+          "auto-collector",
+          "auto-prestige",
+          "smart-priority-rules"
+        ]
+      },
+      "default": [
+        "auto-clicker",
+        "auto-buyer"
+      ],
+      "description": "Manual loops that progressively convert into automated upgrades as reward milestones."
+    },
+    "costGrowthBase": {
+      "type": "number",
+      "minimum": 1.05,
+      "maximum": 3.0,
+      "default": 1.15,
+      "description": "Per-unit exponential cost multiplier for standard generators (e.g., 1.15 equals +15% cost per purchase)."
+    },
+    "numberFormatting": {
+      "type": "string",
+      "enum": [
+        "standard-commas",
+        "short-suffixes",
+        "scientific-notation",
+        "engineering-notation"
+      ],
+      "default": "short-suffixes",
+      "description": "Readability format for displaying escalating currency and rate magnitudes."
+    },
+    "activeBonusEvents": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether timed clickable surges or combo windows spawn to reward active attention."
+    },
+    "targetFirstPrestigeMinutes": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 240,
+      "default": 15,
+      "description": "Target active session duration before the player reaches the first reset or major phase unlock."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature unfolding paradigm shift, tactile active loop, or unconventional resource economy."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional curve formulas, big-number precision, or pacing notes."
+    }
+  }
+}

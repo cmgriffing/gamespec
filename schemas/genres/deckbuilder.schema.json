@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/deckbuilder.schema.json",
+  "title": "Deckbuilder Genre Module",
+  "description": "Draw/play/discard cycle where acquiring, upgrading, and thinning cards reshapes engine synergies over a run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acquisitionModel",
+    "resourceSystem",
+    "discardPolicy",
+    "deckCycleBehavior"
+  ],
+  "properties": {
+    "acquisitionModel": {
+      "type": "string",
+      "enum": [
+        "post-combat-draft",
+        "market-row",
+        "shop-buy",
+        "booster-packs",
+        "event-rewards",
+        "hybrid"
+      ],
+      "description": "Primary mechanism through which new cards enter the player's deck during a run or match."
+    },
+    "resourceSystem": {
+      "type": "string",
+      "enum": [
+        "per-turn-energy",
+        "card-play-limit",
+        "mana-ramp-pool",
+        "combo-action-points",
+        "discard-as-cost",
+        "free-with-cooldowns"
+      ],
+      "description": "Constraint limiting how many or which cards can be played on a single turn."
+    },
+    "discardPolicy": {
+      "type": "string",
+      "enum": [
+        "discard-all-at-turn-end",
+        "retain-all-hand",
+        "retain-up-to-limit",
+        "explicit-retain-keyword-only"
+      ],
+      "description": "What happens to unplayed cards remaining in hand when the turn ends."
+    },
+    "deckCycleBehavior": {
+      "type": "string",
+      "enum": [
+        "reshuffle-discard-unlimited",
+        "reshuffle-with-fatigue-penalty",
+        "one-pass-per-encounter",
+        "auto-cycle-top-card"
+      ],
+      "description": "Rule triggered whenever the draw pile empties and another card must be drawn."
+    },
+    "handSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 5,
+      "description": "Base number of cards drawn at the start of each turn."
+    },
+    "starterDeckSize": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 40,
+      "default": 10,
+      "description": "Count of basic starter cards in the player's deck at run start."
+    },
+    "deckThinningAvailable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether players can permanently remove cards to tighten draw consistency."
+    },
+    "exhaustMechanics": {
+      "type": "string",
+      "enum": [
+        "none",
+        "single-use-exhaust",
+        "burn-and-curse-bloat",
+        "transform-on-play"
+      ],
+      "default": "single-use-exhaust",
+      "description": "How temporary removal, status bloat, or card transformation operates within an encounter."
+    },
+    "relicsOrModifiers": {
+      "type": "string",
+      "enum": [
+        "none",
+        "passive-relic-bar",
+        "consumable-potions",
+        "passive-relics-and-consumables",
+        "card-socket-enhancements"
+      ],
+      "default": "passive-relics-and-consumables",
+      "description": "External run modifiers that warp deck math or grant tactical emergency valves."
+    },
+    "cardUpgradePath": {
+      "type": "string",
+      "enum": [
+        "none",
+        "single-plus-upgrade",
+        "branching-upgrade-tree",
+        "merge-duplicate-cards",
+        "sticker-affixes"
+      ],
+      "default": "single-plus-upgrade",
+      "description": "How existing cards in the deck scale in power without bloating deck count."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature deckbuilding rule bend (e.g., spatial board cards, poker hand scoring, countdown timers)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional synergy archetype notes, rarity weights, or combat pacing details."
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/colony-sim.schema.json",
+  "title": "Colony Sim Genre Config",
+  "description": "Indirect agent management through task priorities, needs/mood simulation, emergent crises, and base survival.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commandModel",
+    "colonistNeeds",
+    "crisisDirector",
+    "startingColonistCount"
+  ],
+  "properties": {
+    "commandModel": {
+      "type": "string",
+      "enum": [
+        "priority-matrix",
+        "job-role-assignments",
+        "zone-and-bill-orders",
+        "hybrid-priority-and-direct-draft"
+      ],
+      "description": "How the player indirectly steers autonomous colonists without micromanaging every movement."
+    },
+    "colonistNeeds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "hunger",
+          "sleep",
+          "temperature",
+          "oxygen",
+          "hygiene",
+          "recreation",
+          "social",
+          "comfort",
+          "faith-devotion",
+          "safety"
+        ]
+      },
+      "description": "Physiological and psychological need gauges driving colonist self-care interruptions and mood."
+    },
+    "crisisDirector": {
+      "type": "string",
+      "enum": [
+        "escalating-waves",
+        "wealth-scaled-storyteller",
+        "environmental-cycles",
+        "cascading-internal-failures",
+        "cozy-low-threat"
+      ],
+      "description": "System pacing raids, environmental hazards, or emergent disasters against colony development."
+    },
+    "startingColonistCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 4,
+      "description": "Number of autonomous colonists spawned when starting a new colony."
+    },
+    "moodBreakdownModel": {
+      "type": "string",
+      "enum": [
+        "none",
+        "efficiency-debuff-only",
+        "mental-breaks-nonlethal",
+        "destructive-or-mutiny-breaks"
+      ],
+      "default": "mental-breaks-nonlethal",
+      "description": "Emergent behavior triggered when a colonist's mood or stress crosses a critical threshold."
+    },
+    "traitAndSkillDepth": {
+      "type": "string",
+      "enum": [
+        "uniform-workers",
+        "archetype-roles",
+        "numeric-skills-with-passions",
+        "procedural-backstories-and-quirks"
+      ],
+      "default": "numeric-skills-with-passions",
+      "description": "Granularity of individual colonist aptitudes, work-speed modifiers, and personality quirks."
+    },
+    "haulingAndStorageModel": {
+      "type": "string",
+      "enum": [
+        "global-shared-pool",
+        "physical-stockpile-zones",
+        "typed-containers-and-spoilage"
+      ],
+      "default": "physical-stockpile-zones",
+      "description": "Whether gathered materials enter an instant global pool or must be physically carried and stored."
+    },
+    "socialRelationships": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether colonists form bonds, rivalries, or shared-space morale modifiers."
+    },
+    "deathAndReplacement": {
+      "type": "string",
+      "enum": [
+        "no-death-incapacitated",
+        "permanent-death-recruitable",
+        "permanent-death-scarce",
+        "revivable-at-cost"
+      ],
+      "default": "permanent-death-recruitable",
+      "description": "Lethality stakes and recruitment pathways when colonists fall."
+    },
+    "maxPriorityLevels": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 9,
+      "default": 4,
+      "description": "Number of discrete priority ranks exposed in the work scheduler."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature colonist rule, environmental simulation, or emergent storytelling hook."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional AI scheduler, needs tuning, or pathfinding notes."
+    }
+  }
+}

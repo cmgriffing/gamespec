@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/tower-defense.schema.json",
+  "title": "Tower Defense Genre Module",
+  "description": "Spatial turret placement, enemy pathing or mazing, wave escalation, and resource reinvestment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pathingModel",
+    "towerPlacement",
+    "economyLoop",
+    "wavePacing"
+  ],
+  "properties": {
+    "pathingModel": {
+      "type": "string",
+      "enum": [
+        "fixed-single-lane",
+        "fixed-multi-lane",
+        "open-grid-mazing",
+        "dynamic-barricade-reroute",
+        "radial-center-defense"
+      ],
+      "description": "How enemies navigate from spawn portals toward the defended objective."
+    },
+    "towerPlacement": {
+      "type": "string",
+      "enum": [
+        "fixed-build-pads",
+        "tile-grid-freeform",
+        "terrain-elevation-slots",
+        "mobile-hero-plus-pads"
+      ],
+      "description": "Spatial rules constraining where defensive structures can be constructed."
+    },
+    "economyLoop": {
+      "type": "string",
+      "enum": [
+        "kill-bounty-plus-wave-clear",
+        "interest-compounding-bank",
+        "harvester-buildings-income",
+        "card-or-energy-drip",
+        "scrap-pickup-collect"
+      ],
+      "description": "Primary currency generation loop funding tower purchases and upgrades."
+    },
+    "wavePacing": {
+      "type": "string",
+      "enum": [
+        "manual-ready-send",
+        "countdown-with-early-call-bonus",
+        "continuous-trickle-escalation",
+        "day-build-night-siege"
+      ],
+      "description": "Tempo governing the gap between building phases and enemy wave spawns."
+    },
+    "sellRefundRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.75,
+      "description": "Fraction of total invested build and upgrade cost returned upon selling a tower."
+    },
+    "targetingPriorities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "first",
+          "last",
+          "strongest",
+          "weakest",
+          "closest",
+          "aerial-priority",
+          "unarmored"
+        ]
+      },
+      "default": ["first", "strongest", "closest"],
+      "description": "Selectable target-selection rules supported by towers."
+    },
+    "upgradeTreeDepth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 3,
+      "description": "Number of upgrade tiers per tower archetype."
+    },
+    "upgradeBranching": {
+      "type": "string",
+      "enum": [
+        "linear-stat-tiers",
+        "two-way-specialization",
+        "modular-socket-mods",
+        "merge-combine"
+      ],
+      "default": "two-way-specialization",
+      "description": "Structure of tower upgrade paths beyond base level."
+    },
+    "startingLives": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20,
+      "description": "Base integrity or leak allowance before the defense fails."
+    },
+    "waveCountPerMap": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 100,
+      "default": 15,
+      "description": "Total enemy waves to clear a complete map run."
+    },
+    "playerDirectIntervention": {
+      "type": "string",
+      "enum": [
+        "none-pure-towers",
+        "global-cooldown-spells",
+        "controllable-hero-unit",
+        "manual-turret-overcharge"
+      ],
+      "default": "global-cooldown-spells",
+      "description": "Active player agency available during live wave combat beyond building."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature defensive twist such as movable towers, friendly creep waves, or destructible terrain."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional damage-type counters, synergy notes, or hybrid genre interactions."
+    }
+  }
+}

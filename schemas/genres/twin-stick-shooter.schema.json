@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/twin-stick-shooter.schema.json",
+  "title": "Twin-Stick Shooter Genre Mechanics",
+  "description": "Decoupled 360-degree movement and aiming, weapon reload cadence, bullet dodging, and arena sightlines.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "weaponLoadoutModel",
+    "reloadEconomy",
+    "defensiveTool",
+    "arenaFlow"
+  ],
+  "properties": {
+    "weaponLoadoutModel": {
+      "type": "string",
+      "enum": [
+        "single-upgradable-blaster",
+        "two-weapon-swap",
+        "arsenal-wheel-ammo-pool",
+        "infinite-sidearm-plus-limited-power"
+      ],
+      "description": "How the player equips, swaps, and manages firepower during runs."
+    },
+    "reloadEconomy": {
+      "type": "string",
+      "enum": [
+        "magazine-manual-reload",
+        "overheat-cooldown",
+        "infinite-stream-no-reload",
+        "active-reload-timing-bar"
+      ],
+      "description": "Rhythm of firing pauses, cooling, or timed reloads."
+    },
+    "defensiveTool": {
+      "type": "string",
+      "enum": [
+        "dodge-roll-over-bullets",
+        "screen-blank-clear",
+        "directional-shield",
+        "pure-footwork-weaving"
+      ],
+      "description": "Primary survival verb when enemy projectile lanes close in."
+    },
+    "arenaFlow": {
+      "type": "string",
+      "enum": [
+        "single-score-arena",
+        "connected-combat-rooms",
+        "scrolling-corridor-gauntlet",
+        "destructible-cover-rooms"
+      ],
+      "description": "Spatial layout and combat transition rhythm."
+    },
+    "projectileSpeedRatio": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 3.2,
+      "description": "Player bullet travel speed expressed as a multiple of player base movement speed."
+    },
+    "spreadBloomModel": {
+      "type": "string",
+      "enum": [
+        "pinpoint-laser",
+        "fixed-cone-spread",
+        "dynamic-sustained-bloom",
+        "pellet-pattern-fixed"
+      ],
+      "default": "dynamic-sustained-bloom",
+      "description": "How shot dispersion behaves under sustained automatic fire."
+    },
+    "recoilImpulse": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.25,
+      "description": "Physical pushback impulse applied to the shooter per shot (0 = zero push, 1 = strong recoil-surfing kick)."
+    },
+    "aimLeadAssist": {
+      "type": "string",
+      "enum": [
+        "none",
+        "subtle-reticle-magnet",
+        "auto-aim-toggle"
+      ],
+      "default": "none",
+      "description": "Targeting assistance smoothing stick or mouse aim jitter."
+    },
+    "coverInteraction": {
+      "type": "string",
+      "enum": [
+        "none",
+        "static-pillars",
+        "flippable-destructible-cover"
+      ],
+      "default": "static-pillars",
+      "description": "Role of arena obstacles in blocking enemy fire and creating tactical flanks."
+    },
+    "enemyBulletContrast": {
+      "type": "string",
+      "enum": [
+        "bright-core-dark-outline",
+        "color-coded-by-behavior",
+        "pulsing-neon-orbs"
+      ],
+      "default": "bright-core-dark-outline",
+      "description": "Visual treatment keeping hostile shots readable over explosions and player tracers."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive twin-stick twist (e.g., bullets bounce off walls gaining damage or reloading launches the empty magazine as a grenade)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional weapon archetypes, shell casing juice, or enemy spawn notes."
+    }
+  }
+}

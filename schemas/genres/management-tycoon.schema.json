@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/management-tycoon.schema.json",
+  "title": "Management & Tycoon Genre Config",
+  "description": "Economic inflows/outflows, staffing, pricing, customer demand, and bottleneck optimization mechanics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "businessDomain",
+    "revenueModel",
+    "primaryBottleneck",
+    "failureCondition"
+  ],
+  "properties": {
+    "businessDomain": {
+      "type": "string",
+      "enum": [
+        "venue-service",
+        "retail-shop",
+        "studio-production",
+        "transport-network",
+        "healthcare-facility",
+        "entertainment-park",
+        "hybrid-enterprise"
+      ],
+      "description": "Core business domain and customer or production archetype managed by the player."
+    },
+    "revenueModel": {
+      "type": "string",
+      "enum": [
+        "per-customer-service",
+        "goods-margin",
+        "project-releases",
+        "subscription-recurring",
+        "ticket-and-upsell",
+        "contract-milestones"
+      ],
+      "description": "Primary economic engine converting operational output into cash flow."
+    },
+    "primaryBottleneck": {
+      "type": "string",
+      "enum": [
+        "customer-queues",
+        "staff-capacity",
+        "supply-inventory",
+        "floor-layout",
+        "cashflow-runway",
+        "reputation-demand"
+      ],
+      "description": "Dominant operational constraint the player diagnoses and resolves moment to moment."
+    },
+    "failureCondition": {
+      "type": "string",
+      "enum": [
+        "bankruptcy",
+        "reputation-collapse",
+        "debt-deadline",
+        "inspection-shutdown",
+        "none-sandbox"
+      ],
+      "description": "Economic or operational loss state that anchors risk and reinvestment tension."
+    },
+    "pricingControl": {
+      "type": "string",
+      "enum": [
+        "fixed-catalog",
+        "per-item-sliders",
+        "dynamic-tiers",
+        "demand-negotiation"
+      ],
+      "default": "per-item-sliders",
+      "description": "Granularity of player pricing controls trading profit margin against demand volume."
+    },
+    "staffModel": {
+      "type": "string",
+      "enum": [
+        "none-solo",
+        "generic-slots",
+        "named-traits-and-fatigue",
+        "shift-scheduled-specialists"
+      ],
+      "default": "named-traits-and-fatigue",
+      "description": "Depth of employee hiring, specialization, wages, and fatigue management."
+    },
+    "demandVolatility": {
+      "type": "string",
+      "enum": [
+        "steady",
+        "day-cycle-rushes",
+        "seasonal-trends",
+        "event-shocks"
+      ],
+      "default": "day-cycle-rushes",
+      "description": "How customer traffic and preference curves fluctuate across operating cycles."
+    },
+    "startingRunwayCycles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 5,
+      "description": "Number of operating cycles initial capital can sustain fixed upkeep with zero revenue."
+    },
+    "loanAndDebtMechanics": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether players can draw credit lines with recurring interest to bridge cashflow crunches."
+    },
+    "feedbackCharts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "cashflow-ledger",
+          "queue-heatmap",
+          "customer-thought-bubbles",
+          "margin-breakdown",
+          "reputation-trend",
+          "bottleneck-alerts"
+        ]
+      },
+      "default": [
+        "cashflow-ledger",
+        "customer-thought-bubbles",
+        "bottleneck-alerts"
+      ],
+      "description": "Diagnostic telemetry surfaces showing why profit or satisfaction is rising or falling."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive economic rule, customer quirk, or systemic hook that sets this tycoon apart."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional balancing or domain implementation notes."
+    }
+  }
+}

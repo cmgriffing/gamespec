@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/spatial-escape-puzzle.schema.json",
+  "title": "Spatial & Escape Puzzle Genre Module",
+  "description": "Environmental contraptions, perspective tricks, locked-room mechanisms, and tactile object inspection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spatialHook",
+    "inspectionMode",
+    "puzzleDependencyGraph",
+    "clueDelivery"
+  ],
+  "properties": {
+    "spatialHook": {
+      "type": "string",
+      "enum": [
+        "tactile-puzzle-box",
+        "locked-room-contraptions",
+        "portal-non-euclidean",
+        "perspective-illusion",
+        "mirror-light-beams",
+        "rotatable-diorama"
+      ],
+      "description": "Core spatial or mechanical gimmick around which chambers and locks are built."
+    },
+    "inspectionMode": {
+      "type": "string",
+      "enum": [
+        "zoom-into-hotspots",
+        "free-3d-object-orbit",
+        "first-person-room-walk",
+        "fixed-screen-nodes"
+      ],
+      "description": "How players move focus between the broad environment and close-up mechanisms."
+    },
+    "puzzleDependencyGraph": {
+      "type": "string",
+      "enum": [
+        "linear-chain",
+        "parallel-branches-converging",
+        "hub-with-multi-lock-door",
+        "open-interconnected-chambers"
+      ],
+      "description": "Structural dependency flow connecting clues, keys, and locks."
+    },
+    "clueDelivery": {
+      "type": "string",
+      "enum": [
+        "environmental-diegetic",
+        "collectible-notes-diagrams",
+        "mechanical-sound-tactile",
+        "mixed-diegetic-and-notes"
+      ],
+      "description": "Primary way solutions and symbol mappings are telegraphed without external guides."
+    },
+    "inventoryUsage": {
+      "type": "string",
+      "enum": [
+        "none",
+        "key-items-only",
+        "combinable-tools",
+        "equippable-lens-or-gadget"
+      ],
+      "default": "key-items-only",
+      "description": "Role of carried items or optical gadgets when solving mechanisms."
+    },
+    "stateResetBehavior": {
+      "type": "string",
+      "enum": [
+        "persistent-room-state",
+        "per-contraption-reset-button",
+        "looping-reset-on-exit"
+      ],
+      "default": "per-contraption-reset-button",
+      "description": "How partially manipulated dials, switches, or rooms reset."
+    },
+    "hintEscalation": {
+      "type": "string",
+      "enum": [
+        "none",
+        "tiered-nudge-to-solution",
+        "visual-hotspot-glint",
+        "diegetic-journal-highlights"
+      ],
+      "default": "tiered-nudge-to-solution",
+      "description": "Anti-frustration escalation when the player misses a subtle clue."
+    },
+    "contraptionCountSlice1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 3,
+      "description": "Number of distinct interactive locks, dials, or spatial mechanisms in Slice 1."
+    },
+    "noteTakingSupport": {
+      "type": "string",
+      "enum": [
+        "none",
+        "auto-logged-clues",
+        "pinned-clue-viewer",
+        "player-sketchpad"
+      ],
+      "default": "auto-logged-clues",
+      "description": "In-game memory aid for codes, glyphs, and schematics discovered across the space."
+    },
+    "tactileFeedbackStyle": {
+      "type": "string",
+      "enum": [
+        "click-to-toggle",
+        "drag-cranks-and-sliders",
+        "physics-grab-and-place"
+      ],
+      "default": "drag-cranks-and-sliders",
+      "description": "Manipulation fidelity when interacting with switches, latches, and dials."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature spatial surprise or mechanical reveal anchoring the escape experience."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional lock-dependency notes, camera framing cues, or accessibility details."
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "../schemas/gamespec.schema.json",
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "stage": "loop",
+    "revision": 1,
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "authors": ["GameSpec Demo Studio"],
+    "tags": ["2d-platformer", "grapple", "roguelite", "one-shot-slice"]
+  },
+  "identity": {
+    "title": "Neon Tether",
+    "workingCodename": "tether-01",
+    "logline": "A high-velocity 2D grapple-swing platformer where momentum charges your plasma blade across collapsing synth-vault shafts.",
+    "coreLoopSummary": "Grapple anchor -> sling past patrol drones -> slice core to refill dash -> reach exit chute before floor destabilizes",
+    "playerFantasy": "An acrobatic neon courier threading impossible kinetic arcs at 60 FPS.",
+    "inspirations": ["Celeste", "Sanabi", "Downwell"],
+    "sessionLengthMinutes": {
+      "min": 4,
+      "max": 8
+    }
+  },
+  "technical": {
+    "dimension": "2d",
+    "targetPlatforms": ["web-browser"],
+    "framework": "canvas-2d",
+    "language": "typescript",
+    "assetStrategy": "procedural-primitives",
+    "targetFps": 60,
+    "resolution": {
+      "width": 1280,
+      "height": 720,
+      "scaling": "letterbox"
+    },
+    "persistence": "none",
+    "constraints": [
+      "Zero external sprite sheets or audio files in Slice 1",
+      "Instant R-key restart in under 100ms"
+    ]
+  },
+  "coreSystems": {
+    "camera": {
+      "perspective": "side-view",
+      "behavior": "follow-lookahead",
+      "notes": "Lead camera slightly in the direction of swing velocity so upcoming anchors stay visible."
+    },
+    "timeModel": {
+      "mode": "real-time",
+      "pacing": "frantic",
+      "timeScaleMechanics": ["brief-aim-slowmo-on-tether-hold"]
+    },
+    "controls": {
+      "primaryInput": "keyboard-mouse",
+      "actionMap": [
+        { "action": "Move Left / Right", "binding": "A / D", "feelNote": "Crisp acceleration with strong mid-air steering" },
+        { "action": "Jump / Release Boost", "binding": "Space", "feelNote": "Variable jump cut on early release" },
+        { "action": "Fire & Hold Tether", "binding": "Left Mouse Button", "feelNote": "Snaps to nearest anchor inside generous aim cone" },
+        { "action": "Kinetic Dash", "binding": "Right Mouse / Shift", "feelNote": "Refreshes on anchor swing release or drone slice" },
+        { "action": "Instant Restart", "binding": "R" }
+      ]
+    }
+  },
+  "artDirection": {
+    "palette": {
+      "background": "#0B0F1A",
+      "surface": "#162033",
+      "primary": "#22D3EE",
+      "secondary": "#A78BFA",
+      "accent": "#FBBF24",
+      "hazard": "#FB7185",
+      "text": "#F8FAFC"
+    },
+    "styleKeywords": ["neon-vector", "kinetic-trails", "high-contrast-arcade", "dark-grid"],
+    "prototypeVisuals": {
+      "renderingStyle": "Crisp geometric vector silhouettes on a dark perspective grid with glowing velocity trails.",
+      "readabilityRules": [
+        "Player capsule and tether spline always render in bright cyan (#22D3EE)",
+        "Grapple anchors pulse warm amber (#FBBF24) with an outer snap-radius ring when in range",
+        "Lethal spikes, lasers, and patrol drones strictly use crimson (#FB7185)"
+      ],
+      "placeholderShapes": "Capsule courier, diamond patrol drones, ringed amber grapple nodes, glowing dashed tether spline."
+    }
+  },
+  "mechanics": {
+    "primaryGenre": "platformer-2d",
+    "genres": {
+      "platformer-2d": {
+        "jumpProfile": "variable-height-crisp",
+        "movementAbilities": ["grapple-swing", "air-dash", "wall-jump"],
+        "hazardLethality": "one-hit-instant-respawn",
+        "checkpointStyle": "per-screen-instant",
+        "coyoteTimeMs": 100,
+        "jumpBufferMs": 115,
+        "airControl": 0.88,
+        "wallMechanics": "wall-slide-and-kick",
+        "fallGravityMultiplier": 1.7,
+        "apexHangBoost": true,
+        "uniqueTwist": "Releasing a grapple swing above threshold velocity converts the player into an invincible kinetic blade that slices through drones and resets dash."
+      },
+      "roguelike-roguelite": {
+        "runStructure": "room-chain-floors",
+        "metaProgression": "unlock-pool-only",
+        "rewardDraftModel": "pick-one-of-three",
+        "permadeathScope": "full-run-reset",
+        "targetRunMinutes": 6,
+        "floorsOrZones": 3,
+        "synergyAxes": ["tether-momentum", "dash-reset", "arc-lightning"],
+        "uniqueTwist": "Drafted mods alter tether physics directly (elastic bungee recoil, twin anchors, shockwave release) rather than flat stat boosts."
+      }
+    },
+    "blendingNotes": "2D precision grapple traversal drives moment-to-moment flow while a lightweight 3-room roguelite upgrade draft gives each 5-minute run distinct kinetic physics builds."
+  },
+  "slices": [
+    {
+      "id": "core-tether-loop",
+      "name": "Slice 1: Grapple Momentum & 3-Room Chain",
+      "purpose": "Prove that chaining grapple swings into momentum-charged drone slices feels exhilarating and readable in pure geometric Canvas 2D.",
+      "stageTarget": "loop",
+      "includedGenres": ["platformer-2d", "roguelike-roguelite"],
+      "includedMiniGames": [],
+      "outOfScope": [
+        "Title screens, save files, and meta-unlock menus",
+        "Custom hand-crafted sprite sheets or parallax backgrounds",
+        "Boss encounters or more than 2 patrol drone archetypes",
+        "Optional vault mini-games (deferred to Slice 2)"
+      ],
+      "hypotheses": [
+        {
+          "id": "h1-swing-feel",
+          "question": "Does snapping to grapple anchors and releasing into a kinetic slice feel effortless and thrilling within 60 seconds?",
+          "passCriteria": "Playtesters chain at least 3 consecutive aerial grapple swings without touching the floor and voluntarily replay 3+ runs.",
+          "status": "untested"
+        },
+        {
+          "id": "h2-mod-variety",
+          "question": "Do physics-altering roguelite tether mods meaningfully change routing across a 3-room chain?",
+          "passCriteria": "Testers describe noticeably different swing rhythms between Elastic Recoil and Twin Anchor builds.",
+          "status": "untested"
+        }
+      ],
+      "status": "planned"
+    }
+  ]
+}

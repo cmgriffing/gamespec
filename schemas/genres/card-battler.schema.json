@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/card-battler.schema.json",
+  "title": "Card Battler Genre Module",
+  "description": "Lane or board-based head-to-head card combat built around mana curves, keywords, and tempo trades.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boardLayout",
+    "costCurveModel",
+    "combatResolution",
+    "winCondition"
+  ],
+  "properties": {
+    "boardLayout": {
+      "type": "string",
+      "enum": [
+        "fixed-lanes",
+        "free-battlefield-row",
+        "frontline-backline-rows",
+        "multi-location-zones",
+        "grid-tactical-board"
+      ],
+      "description": "Spatial structure where unit and spell cards are deployed."
+    },
+    "costCurveModel": {
+      "type": "string",
+      "enum": [
+        "escalating-mana-per-turn",
+        "sacrifice-blood-or-bones",
+        "resource-cards-in-deck",
+        "shared-pool-draft",
+        "zero-cost-one-card-per-turn"
+      ],
+      "description": "Economy governing card tempo and early-vs-late-game power spikes."
+    },
+    "combatResolution": {
+      "type": "string",
+      "enum": [
+        "manual-target-attackers",
+        "auto-lane-clash",
+        "simultaneous-reveal-and-resolve",
+        "pass-and-round-power-sum"
+      ],
+      "description": "How deployed cards engage opposing units, blockers, or win conditions."
+    },
+    "winCondition": {
+      "type": "string",
+      "enum": [
+        "reduce-leader-hp-to-zero",
+        "tip-damage-scale",
+        "win-majority-of-locations",
+        "best-of-three-rounds",
+        "mill-opponent-deck"
+      ],
+      "description": "Decisive match victory condition."
+    },
+    "laneCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7,
+      "default": 4,
+      "description": "Number of active lanes, zones, or columns contested on the battlefield."
+    },
+    "startingHandSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4,
+      "description": "Number of cards dealt at match start before any mulligan step."
+    },
+    "mulliganRule": {
+      "type": "string",
+      "enum": [
+        "none",
+        "replace-selected-once",
+        "full-hand-redraw",
+        "guaranteed-low-cost-opener"
+      ],
+      "default": "replace-selected-once",
+      "description": "Opening-hand smoothing mechanic preventing non-games."
+    },
+    "keywordVocabularySize": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16,
+      "default": 5,
+      "description": "Number of distinct unit/spell keywords implemented in Slice 1."
+    },
+    "turnLengthCap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30,
+      "default": 0,
+      "description": "Fixed turn limit ending the match on points (0 means unbounded turns until victory)."
+    },
+    "opponentIntentVisibility": {
+      "type": "string",
+      "enum": [
+        "hidden-hand-reactive",
+        "telegraphed-next-lane-play",
+        "open-board-simultaneous"
+      ],
+      "default": "telegraphed-next-lane-play",
+      "description": "How much of the opponent's upcoming play or attack is visible before committing."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature combat mechanic, bluffing stake, or board rule differentiating this battler."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional faction identity notes, tie-breaker rules, or AI heuristic guidelines."
+    }
+  }
+}

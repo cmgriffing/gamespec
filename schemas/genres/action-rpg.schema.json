@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/action-rpg.schema.json",
+  "title": "Action RPG Genre Config",
+  "description": "Real-time combat paired with character stats, loot affixes, skill trees, and escalating gear builds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lootModel",
+    "progressionStructure",
+    "combatResourceModel",
+    "worldStructure"
+  ],
+  "properties": {
+    "lootModel": {
+      "type": "string",
+      "enum": [
+        "affix-rarity-drops",
+        "handcrafted-unique-gear",
+        "modular-socket-gems",
+        "salvage-and-craft",
+        "hybrid-affix-and-uniques"
+      ],
+      "description": "How gear is generated, differentiated, and upgraded during play."
+    },
+    "progressionStructure": {
+      "type": "string",
+      "enum": [
+        "skill-tree-nodes",
+        "class-archetypes-with-branches",
+        "skill-gems-and-links",
+        "weapon-mastery-loadouts",
+        "attribute-and-perk-deck"
+      ],
+      "description": "Core system through which players specialize builds as they level up."
+    },
+    "combatResourceModel": {
+      "type": "string",
+      "enum": [
+        "mana-pool-regen",
+        "builder-spender",
+        "cooldown-rotation",
+        "stamina-and-energy",
+        "charge-flasks-on-kill"
+      ],
+      "description": "Primary combat resource governing skill cadence and burst windows."
+    },
+    "worldStructure": {
+      "type": "string",
+      "enum": [
+        "hub-plus-procedural-zones",
+        "interconnected-act-regions",
+        "endless-rift-dungeons",
+        "open-overworld-with-delves"
+      ],
+      "description": "Macro-level spatial structure connecting safe town services to combat zones."
+    },
+    "activeSkillSlots": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12,
+      "default": 5,
+      "description": "Number of simultaneously equipped active skills available on the combat bar."
+    },
+    "rarityTiers": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 7,
+      "default": 4,
+      "description": "Number of distinct gear rarity tiers (e.g., Common, Magic, Rare, Unique)."
+    },
+    "potionOrHealingModel": {
+      "type": "string",
+      "enum": [
+        "refillable-kill-flasks",
+        "consumable-stacks",
+        "health-orbs-on-hit",
+        "lifesteal-and-regen",
+        "cooldown-heal-skill"
+      ],
+      "default": "refillable-kill-flasks",
+      "description": "How players sustain health during sustained encounters."
+    },
+    "enemyAffixSystem": {
+      "type": "string",
+      "enum": [
+        "none",
+        "elite-pack-modifiers",
+        "elemental-resistances",
+        "telegraphed-boss-phases",
+        "affixes-plus-boss-phases"
+      ],
+      "default": "elite-pack-modifiers",
+      "description": "How elite monsters and bosses remix baseline enemy behaviors."
+    },
+    "respecFriction": {
+      "type": "string",
+      "enum": [
+        "free-anytime",
+        "town-gold-cost",
+        "consumable-orb",
+        "locked-per-character"
+      ],
+      "default": "town-gold-cost",
+      "description": "Cost or restriction for re-allocating build points and trying new synergies."
+    },
+    "damageScalingCurve": {
+      "type": "string",
+      "enum": [
+        "flat-tactical-numbers",
+        "additive-build-multipliers",
+        "exponential-power-fantasy"
+      ],
+      "default": "additive-build-multipliers",
+      "description": "Mathematical pace at which stats and damage numbers inflate across levels."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature build-crafting or loot rule that sets this ARPG apart."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on stat formulas, itemization, or endgame hooks."
+    }
+  }
+}

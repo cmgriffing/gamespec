@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F1A"/>
+      <stop offset="100%" stop-color="#171E33"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowHazard" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <!-- Perspective grid -->
+  <g stroke="#24304D" stroke-width="1" opacity="0.65">
+    <line x1="0" y1="60" x2="640" y2="60"/>
+    <line x1="0" y1="120" x2="640" y2="120"/>
+    <line x1="0" y1="180" x2="640" y2="180"/>
+    <line x1="0" y1="240" x2="640" y2="240"/>
+    <line x1="0" y1="300" x2="640" y2="300"/>
+    <line x1="80" y1="0" x2="80" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="240" y1="0" x2="240" y2="360"/>
+    <line x1="320" y1="0" x2="320" y2="360"/>
+    <line x1="400" y1="0" x2="400" y2="360"/>
+    <line x1="480" y1="0" x2="480" y2="360"/>
+    <line x1="560" y1="0" x2="560" y2="360"/>
+  </g>
+  <!-- Platforms -->
+  <rect x="48" y="256" width="164" height="16" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="410" y="210" width="180" height="16" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Grapple anchor -->
+  <circle cx="320" cy="96" r="46" fill="url(#glowCyan)"/>
+  <circle cx="320" cy="96" r="12" fill="#0B0F1A" stroke="#FBBF24" stroke-width="3"/>
+  <circle cx="320" cy="96" r="4" fill="#FBBF24"/>
+  <!-- Tether arc & player silhouette -->
+  <path d="M 164 218 Q 250 180 320 96" fill="none" stroke="#22D3EE" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M 164 218 Q 260 278 394 180" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.5"/>
+  <circle cx="164" cy="218" r="34" fill="url(#glowCyan)"/>
+  <rect x="150" y="200" width="28" height="36" rx="12" fill="#22D3EE" stroke="#F8FAFC" stroke-width="2"/>
+  <!-- Hazard drone -->
+  <circle cx="486" cy="144" r="42" fill="url(#glowHazard)"/>
+  <polygon points="486,120 510,144 486,168 462,144" fill="#FB7185" stroke="#FFE4E6" stroke-width="2"/>
+  <!-- Minimal diegetic HUD hint -->
+  <text x="24" y="34" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13" font-weight="700">NEON TETHER // SILHOUETTE &amp; CONTRAST STUDY</text>
+  <text x="24" y="338" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">BG #0B0F1A · PLAYER #22D3EE · ANCHOR #FBBF24 · HAZARD #FB7185</text>
+</svg>

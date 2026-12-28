@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/creature-collector.schema.json",
+  "title": "Creature Collector Genre Config",
+  "description": "Capturing, raising, evolving, and synergetically teaming distinct creatures across elemental or trait matchups.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "captureMechanic",
+    "battleFormat",
+    "evolutionAndGrowth",
+    "matchupSystem"
+  ],
+  "properties": {
+    "captureMechanic": {
+      "type": "string",
+      "enum": [
+        "weaken-and-throw-trap",
+        "negotiation-and-persuasion",
+        "egg-or-hatch-discovery",
+        "defeat-to-recruit-shard",
+        "minigame-bond-catch"
+      ],
+      "description": "How wild creatures are recruited into the player's roster."
+    },
+    "battleFormat": {
+      "type": "string",
+      "enum": [
+        "1v1-switch-duel",
+        "2v2-or-3v3-synergy-team",
+        "auto-battler-squad",
+        "real-time-companion-action",
+        "tactical-grid-summons"
+      ],
+      "description": "Encounter structure showcasing creature roles and team synergies."
+    },
+    "evolutionAndGrowth": {
+      "type": "string",
+      "enum": [
+        "level-threshold-evolution",
+        "branching-item-or-bond-evo",
+        "fusion-and-trait-inheritance",
+        "skill-tree-per-species",
+        "equipment-and-stance-tuning"
+      ],
+      "description": "How collected creatures transform, specialize, or combine over time."
+    },
+    "matchupSystem": {
+      "type": "string",
+      "enum": [
+        "classic-elemental-chart",
+        "elemental-reactions-and-buffs",
+        "trait-tribe-synergies",
+        "role-triangle-tank-dps-support"
+      ],
+      "description": "Core advantage system driving team-building and switching choices."
+    },
+    "activeTeamSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 3,
+      "description": "Maximum number of creatures carried in the active squad."
+    },
+    "prototypeSpeciesCount": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 50,
+      "default": 8,
+      "description": "Total distinct creature species included in the initial prototype roster."
+    },
+    "typeCount": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 18,
+      "default": 6,
+      "description": "Number of elemental affinities or trait classes in the matchup system."
+    },
+    "movesPerCreature": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8,
+      "default": 4,
+      "description": "Maximum equipped moves or active abilities per creature."
+    },
+    "captureFailConsequence": {
+      "type": "string",
+      "enum": [
+        "retry-until-out-of-traps",
+        "creature-flees-or-enrages",
+        "single-chance-per-encounter",
+        "guaranteed-after-condition"
+      ],
+      "default": "retry-until-out-of-traps",
+      "description": "What happens when a capture attempt fails during an encounter."
+    },
+    "bondingOrCareLoop": {
+      "type": "string",
+      "enum": [
+        "none",
+        "camp-feeding-and-morale",
+        "combat-affinity-unlocks",
+        "sanctuary-habitat-management"
+      ],
+      "default": "combat-affinity-unlocks",
+      "description": "Non-combat nurturing or relationship loop that deepens attachment to creatures."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature collection, fusion, or battling twist differentiating the roster loop."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes on shiny variants, habitat tables, or stat individuality."
+    }
+  }
+}

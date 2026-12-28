@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/sandbox-physics-toy.schema.json",
+  "title": "Sandbox & Physics Toy Genre Config",
+  "description": "Open-ended systemic toys, emergent material/physics interactions, and expressive player-driven experiments.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "simulationSubstrate",
+    "interactionPalette",
+    "goalStructure",
+    "materialReactionDepth"
+  ],
+  "properties": {
+    "simulationSubstrate": {
+      "type": "string",
+      "enum": [
+        "rigid-body-2d",
+        "rigid-body-3d",
+        "falling-sand-cellular",
+        "destructible-voxels",
+        "soft-body-and-springs",
+        "fluid-and-particles",
+        "hybrid-rigid-and-cellular"
+      ],
+      "description": "Underlying physical or cellular simulation model powering emergent toy interactions."
+    },
+    "interactionPalette": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "spawn-brush",
+          "grab-and-fling",
+          "weld-and-joints",
+          "explosives-impulse",
+          "heat-and-fire",
+          "electricity-signals",
+          "slice-and-demolish",
+          "gravity-manipulator",
+          "chemical-mixing"
+        ]
+      },
+      "description": "Core tactile manipulation tools the player uses to build, perturb, and trigger chain reactions."
+    },
+    "goalStructure": {
+      "type": "string",
+      "enum": [
+        "pure-open-toybox",
+        "optional-challenge-prompts",
+        "heist-or-demolition-objectives",
+        "emergent-survival-sandbox"
+      ],
+      "description": "Degree of external framing or goals wrapped around open-ended physical experimentation."
+    },
+    "materialReactionDepth": {
+      "type": "string",
+      "enum": [
+        "kinematic-only",
+        "destructible-stress-thresholds",
+        "elemental-chemistry-matrix",
+        "powered-contraption-circuits"
+      ],
+      "description": "Richness of cross-material reactions to force, temperature, conductivity, or chemical contact."
+    },
+    "materialCount": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 64,
+      "default": 8,
+      "description": "Number of distinct interactive materials, elements, or prop archetypes in Slice 1."
+    },
+    "destructionGranularity": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pre-fractured-chunks",
+        "dynamic-stress-break",
+        "per-voxel-or-pixel"
+      ],
+      "default": "dynamic-stress-break",
+      "description": "Spatial resolution at which structures fracture, shatter, melt, or erode under force."
+    },
+    "physicsFeelProfile": {
+      "type": "string",
+      "enum": [
+        "snappy-arcade",
+        "realistic-mass-ratios",
+        "bouncy-cartoon",
+        "chaotic-ragdoll"
+      ],
+      "default": "snappy-arcade",
+      "description": "Tuning bias for mass, restitution, damping, and impulse exaggeration."
+    },
+    "quickResetWorkflow": {
+      "type": "string",
+      "enum": [
+        "single-key-scene-reset",
+        "undo-stack-and-reset",
+        "snapshot-save-slots"
+      ],
+      "default": "undo-stack-and-reset",
+      "description": "Fast cleanup loop encouraging reckless experimentation without setup tedium."
+    },
+    "performanceBudgetCap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxActiveEntities",
+        "cleanupPolicy"
+      ],
+      "properties": {
+        "maxActiveEntities": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 100000,
+          "description": "Hard ceiling on simultaneously simulated bodies, voxels, or active particles."
+        },
+        "cleanupPolicy": {
+          "type": "string",
+          "enum": [
+            "fifo-despawn",
+            "sleep-freeze-distant",
+            "merge-static-debris",
+            "hard-spawn-cap"
+          ],
+          "description": "Eviction or stabilization strategy triggered when the simulation budget ceiling is reached."
+        }
+      },
+      "default": {
+        "maxActiveEntities": 600,
+        "cleanupPolicy": "fifo-despawn"
+      },
+      "description": "Simulation ceiling and debris stabilization policy protecting framerate during chain reactions."
+    },
+    "starterScenePresets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3,
+      "description": "Number of pre-built playgrounds or contraptions loaded for immediate tactile play on first launch."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Distinctive physical rule, anomalous material interaction, or toybox hook."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional solver stability, fixed-timestep, or material matrix notes."
+    }
+  }
+}

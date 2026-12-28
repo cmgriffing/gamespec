@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/bullet-heaven.schema.json",
+  "title": "Bullet Heaven / Survivors Genre Mechanics",
+  "description": "Auto-firing horde survival driven by kiting positioning, XP pickup magnetism, weapon/passive slots, and exponential build synergies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "targetingModel",
+    "arenaFormat",
+    "upgradeDraftStructure",
+    "runDurationMinutes"
+  ],
+  "properties": {
+    "targetingModel": {
+      "type": "string",
+      "enum": [
+        "fully-auto-weapons",
+        "auto-fire-with-manual-aim-toggle",
+        "directional-facing-triggers",
+        "orbit-and-zone-auras"
+      ],
+      "description": "How weapons choose targets while the player focuses on positioning and kiting."
+    },
+    "arenaFormat": {
+      "type": "string",
+      "enum": [
+        "infinite-wrapping-plane",
+        "bounded-wave-arena",
+        "corridor-horde-lane",
+        "multi-room-shrinking-ring"
+      ],
+      "description": "Spatial bounds shaping horde encirclement and escape routes."
+    },
+    "upgradeDraftStructure": {
+      "type": "string",
+      "enum": [
+        "level-up-3-choice-cards",
+        "between-wave-shop-draft",
+        "chest-evolution-synergies",
+        "level-draft-plus-boss-chests"
+      ],
+      "description": "How new weapons, passives, and build evolutions enter the run."
+    },
+    "runDurationMinutes": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 45,
+      "default": 15,
+      "description": "Target length of a full survival run from first weak wave to final boss climax."
+    },
+    "maxWeaponSlots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 6,
+      "description": "Maximum simultaneous active weapon slots per build."
+    },
+    "maxPassiveSlots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12,
+      "default": 6,
+      "description": "Maximum simultaneous passive stat or synergy item slots per build."
+    },
+    "weaponEvolutionEnabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether pairing a maxed weapon with a matching passive unlocks a high-impact evolved weapon form."
+    },
+    "xpMagnetRadiusPx": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 400,
+      "default": 85,
+      "description": "Base pickup attraction radius in pixels before passive magnet upgrades."
+    },
+    "draftChoicesCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 5,
+      "default": 3,
+      "description": "Number of upgrade options presented per level-up or shop refresh."
+    },
+    "draftMitigationTools": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "reroll",
+          "banish",
+          "skip-for-heal",
+          "lock-slot"
+        ]
+      },
+      "default": [
+        "reroll",
+        "banish"
+      ],
+      "description": "RNG-smoothing tools allowing players to steer build synergies."
+    },
+    "enemySwarmCap": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 1500,
+      "default": 300,
+      "description": "Maximum simultaneous horde entities on screen before culling/merging distant enemies."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature bullet-heaven twist (e.g., weapons only fire while standing still or enemies drop volatile tiles that chain-detonate)."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional wave script, spatial hash collision, or gem merging notes."
+    }
+  }
+}

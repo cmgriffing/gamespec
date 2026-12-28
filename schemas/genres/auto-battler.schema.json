@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.dev/schemas/genres/auto-battler.schema.json",
+  "title": "Auto-Battler Genre Module",
+  "description": "Shop or draft preparation alternating with automated squad resolution driven by unit synergies and board placement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prepShopModel",
+    "boardTopology",
+    "synergyArchitecture",
+    "matchProgression"
+  ],
+  "properties": {
+    "prepShopModel": {
+      "type": "string",
+      "enum": [
+        "rolling-gold-shop",
+        "draft-pick-pack",
+        "grid-backpack-shop",
+        "carousel-plus-shop"
+      ],
+      "description": "How players acquire new units, items, or upgrades between automated battles."
+    },
+    "boardTopology": {
+      "type": "string",
+      "enum": [
+        "line-order-queue",
+        "square-formation-grid",
+        "hex-arena-board",
+        "spatial-bag-adjacency"
+      ],
+      "description": "Spatial structure governing unit targeting, range, and positioning bonuses."
+    },
+    "synergyArchitecture": {
+      "type": "string",
+      "enum": [
+        "trait-threshold-tags",
+        "spatial-adjacency-triggers",
+        "merge-tier-triples",
+        "equipment-slot-combos",
+        "hybrid-traits-and-merges"
+      ],
+      "description": "Core build-crafting multiplier linking units and items together."
+    },
+    "matchProgression": {
+      "type": "string",
+      "enum": [
+        "hearts-vs-async-ghosts",
+        "hp-pool-8-player-lobby",
+        "pve-gauntlet-waves",
+        "endless-streak-ladder"
+      ],
+      "description": "Round-to-round stakes, opponent pairing, and run termination format."
+    },
+    "maxActiveUnits": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12,
+      "default": 6,
+      "description": "Maximum units simultaneously deployed on the player's side of the board."
+    },
+    "shopOfferSize": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8,
+      "default": 5,
+      "description": "Number of unit or item cards shown per shop refresh."
+    },
+    "rerollCost": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 2,
+      "description": "Gold cost to refresh the current shop offer tray."
+    },
+    "interestEconomy": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether saving unspent currency across rounds generates compounding interest."
+    },
+    "mergeCopyRequirement": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4,
+      "default": 3,
+      "description": "Number of identical copies required to merge a unit to the next tier."
+    },
+    "freezeShopSlots": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether players can lock shop items or the full tray across round transitions."
+    },
+    "tiebreakerOrFatigueRule": {
+      "type": "string",
+      "enum": [
+        "sudden-death-damage-ramp",
+        "draw-no-damage",
+        "highest-hp-wins",
+        "defender-wins-draw"
+      ],
+      "default": "sudden-death-damage-ramp",
+      "description": "Stalemate-breaking rule preventing endless combat loops."
+    },
+    "uniqueTwist": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Signature build twist such as backpack spatial star-triggers, trigger-order chains, or mid-fight spells."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional combat readability cues, pool sizing, or hybrid meta-progression notes."
+    }
+  }
+}
