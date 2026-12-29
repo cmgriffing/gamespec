@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "runId": "b",
+  "buildId": "rooms-01",
+  "fixture": true,
+  "launch": {
+    "status": "launched"
+  },
+  "shared": [
+    {
+      "id": "advance-once",
+      "setup": "Reset to a nonterminal state with a safe card and note the current threat and forecast.",
+      "action": "Study the room without acting, then commit the safe card.",
+      "expected": "The patrol waits during deliberation and advances exactly once as forecast when the card resolves.",
+      "method": "Compare the visible threat before, during and after the card with the forecast.",
+      "execution": "manual",
+      "outcome": "passed",
+      "observed": "The guard stayed put until the card resolved, then entered the previewed room once."
+    }
+  ],
+  "local": [
+    {
+      "id": "enter-gate",
+      "setup": "Restart in the safe room with the exit marked as the patrol's next destination.",
+      "action": "Enter the exit immediately.",
+      "expected": "The patrol catches the player at the exit.",
+      "method": "Compare the marked room, guard position and result banner.",
+      "execution": "manual",
+      "outcome": "passed",
+      "observed": "Entering the marked room produced the caught banner."
+    },
+    {
+      "id": "wait-gate",
+      "setup": "Restart in the safe room with the exit marked as the patrol's next destination.",
+      "action": "Wait in safety until the patrol leaves the exit, then enter while it targets another room.",
+      "expected": "The player escapes without being spotted.",
+      "method": "Compare the marked room, guard position and result banner.",
+      "execution": "manual",
+      "outcome": "passed",
+      "observed": "The patrol left the exit. Entering on the next safe card produced the escape banner."
+    }
+  ],
+  "playtest": {
+    "task": "Find the exit. Try again with the other starting patrol state.",
+    "prompts": [
+      "Watch the chosen route on both attempts before asking why.",
+      "What did you expect the guard to do next?"
+    ],
+    "signals": [
+      "Predicts the next threat without coaching.",
+      "Chooses the slower route when the fast one becomes unsafe."
+    ],
+    "status": "observed",
+    "participants": [
+      {
+        "id": "p1",
+        "behavior": "Moved immediately during the safe start and waited at the changed start.",
+        "feedback": "I waited because I could see where the patrol would go next."
+      }
+    ],
+    "conclusions": "The destination preview may help players predict danger."
+  },
+  "findings": [
+    {
+      "id": "preview",
+      "kind": "experience",
+      "description": "The participant explained the slower route by pointing to the forecast patrol destination.",
+      "decisionIds": [
+        "threat-display"
+      ],
+      "participantIds": [
+        "p1"
+      ]
+    }
+  ],
+  "surprises": [
+    "The player used waiting as a deliberate route choice."
+  ],
+  "limitations": [
+    "Illustrative fixture only. No game was built and no person was tested.",
+    "One scripted participant cannot establish a general result."
+  ]
+}

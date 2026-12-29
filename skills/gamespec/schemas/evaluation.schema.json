@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.local/1.0/evaluation.schema.json",
+  "title": "GameSpec evidence for one tested build",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "gameId",
+    "revision",
+    "runId",
+    "buildId",
+    "fixture",
+    "launch",
+    "shared",
+    "local",
+    "playtest",
+    "findings",
+    "surprises",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {"$ref": "common.schema.json#/$defs/version"},
+    "gameId": {"$ref": "common.schema.json#/$defs/id"},
+    "revision": {"$ref": "common.schema.json#/$defs/id"},
+    "runId": {"$ref": "common.schema.json#/$defs/id"},
+    "buildId": {"$ref": "common.schema.json#/$defs/id"},
+    "fixture": {"type": "boolean"},
+    "launch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["launched", "blocked", "untested"]},
+        "reason": {"$ref": "common.schema.json#/$defs/text"}
+      },
+      "if": {"required": ["status"], "properties": {"status": {"enum": ["blocked", "untested"]}}},
+      "then": {"required": ["reason"]},
+      "else": {"properties": {"reason": false}}
+    },
+    "shared": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/result"}},
+    "local": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/result"}},
+    "playtest": {"$ref": "#/$defs/observation"},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "surprises": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}},
+    "limitations": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}}
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "setup", "action", "expected", "method", "execution", "outcome"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "setup": {"$ref": "common.schema.json#/$defs/text"},
+        "action": {"$ref": "common.schema.json#/$defs/text"},
+        "expected": {"$ref": "common.schema.json#/$defs/text"},
+        "method": {"$ref": "common.schema.json#/$defs/text"},
+        "execution": {"enum": ["automated", "manual"]},
+        "outcome": {"enum": ["passed", "failed", "blocked", "untested"]},
+        "observed": {"$ref": "common.schema.json#/$defs/text"},
+        "reason": {"$ref": "common.schema.json#/$defs/text"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["outcome"], "properties": {"outcome": {"enum": ["passed", "failed"]}}},
+          "then": {"required": ["observed"]},
+          "else": {"properties": {"observed": false}}
+        },
+        {
+          "if": {"required": ["outcome"], "properties": {"outcome": {"enum": ["blocked", "untested"]}}},
+          "then": {"required": ["reason"]},
+          "else": {"properties": {"reason": false}}
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "prompts", "signals", "status", "participants"],
+      "properties": {
+        "task": {"$ref": "common.schema.json#/$defs/text"},
+        "prompts": {"$ref": "common.schema.json#/$defs/texts"},
+        "signals": {"$ref": "common.schema.json#/$defs/texts"},
+        "status": {"enum": ["observed", "pending", "unavailable"]},
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "behavior", "feedback"],
+            "properties": {
+              "id": {"$ref": "common.schema.json#/$defs/id"},
+              "behavior": {"$ref": "common.schema.json#/$defs/text"},
+              "feedback": {"$ref": "common.schema.json#/$defs/text"}
+            }
+          }
+        },
+        "conclusions": {"$ref": "common.schema.json#/$defs/text"},
+        "reason": {"$ref": "common.schema.json#/$defs/text"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "observed"}}},
+          "then": {
+            "required": ["conclusions"],
+            "properties": {"participants": {"type": "array", "minItems": 1}, "reason": false}
+          },
+          "else": {
+            "required": ["reason"],
+            "properties": {"participants": {"type": "array", "maxItems": 0}, "conclusions": false}
+          }
+        }
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "description"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "kind": {"enum": ["implementation-defect", "specification-gap", "experience"]},
+        "description": {"$ref": "common.schema.json#/$defs/text"},
+        "decisionIds": {"$ref": "common.schema.json#/$defs/ids"},
+        "checkIds": {"$ref": "common.schema.json#/$defs/ids"},
+        "participantIds": {"$ref": "common.schema.json#/$defs/ids"}
+      },
+      "anyOf": [{"required": ["checkIds"]}, {"required": ["participantIds"]}],
+      "allOf": [
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "implementation-defect"}}},
+          "then": {"required": ["checkIds"]}
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "experience"}}},
+          "then": {"required": ["participantIds"]}
+        }
+      ]
+    }
+  }
+}

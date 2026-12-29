@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "clay-line",
+  "revision": "r1",
+  "stage": "prototype",
+  "title": "Clay Line",
+  "concept": {
+    "pitch": "Route clay from two pits into a slow brick press and keep the belts moving.",
+    "experience": "Enjoy spotting a bottleneck and fixing it with a small change.",
+    "genres": ["Factory automation"]
+  },
+  "play": {
+    "loop": [
+      {"step": "Connect a belt", "feedback": "Flow arrows show the route."},
+      {"step": "Run the press", "feedback": "Queues grow behind the slowest machine."},
+      {"step": "Reroute clay", "feedback": "The output counter responds to the new route."}
+    ],
+    "actions": [
+      {"id": "connect", "name": "Connect", "effect": "Route one belt segment."},
+      {"id": "tick", "name": "Advance", "effect": "Move clay and process a batch."}
+    ],
+    "mechanics": [
+      {
+        "id": "production",
+        "name": "Brick press",
+        "actionIds": ["tick"],
+        "decisionIds": ["machine-input"],
+        "effect": "Consume clay to make bricks.",
+        "example": "A batch removes two clay units."
+      },
+      {
+        "id": "transport",
+        "name": "Belt network",
+        "actionIds": ["connect", "tick"],
+        "decisionIds": ["throughput", "routing"],
+        "effect": "Carry clay to the press.",
+        "example": "A full belt leaves the next unit waiting."
+      },
+      {
+        "id": "automation",
+        "name": "Continuous flow",
+        "actionIds": ["tick"],
+        "decisionIds": ["machine-input", "throughput"],
+        "effect": "Repeat processing at a chosen rate.",
+        "example": "The second pit creates a queue."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "machine-input",
+      "subject": "Clay per brick",
+      "constraint": "required",
+      "origin": "designer",
+      "rationale": "Make conservation easy to inspect.",
+      "value": 2
+    },
+    {
+      "id": "throughput",
+      "subject": "Belt throughput",
+      "constraint": "experimental",
+      "origin": "designer",
+      "rationale": "Compare one lane with a wider belt."
+    },
+    {
+      "id": "routing",
+      "subject": "Route selection",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "Let each builder decide how to connect machines."
+    }
+  ],
+  "experiment": {
+    "hypothesis": "A growing queue will help players locate the throughput limit.",
+    "scope": ["Two pits, a press, a handful of belt sections and a pause button."],
+    "setup": "Pause with two units of clay in the idle press and all feeders disconnected.",
+    "required": ["machine-input"],
+    "exclusions": [],
+    "checks": [
+      {
+        "id": "batch",
+        "actionId": "tick",
+        "setup": "The idle press holds two clay and no bricks. No feeders are connected.",
+        "action": "Advance one complete production cycle.",
+        "expected": "The press has used both units of clay and made one brick.",
+        "method": "Read the input and output counts before and after the cycle.",
+        "assertions": [{"decisionId": "machine-input", "operator": "equals", "value": 2}]
+      }
+    ],
+    "playtest": {
+      "task": "Run both pits and try to reduce the queue.",
+      "prompts": ["Which part did you change first, and why?"],
+      "signals": ["Locates the constrained segment by watching the flow."]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "runId": "a",
+  "buildId": "bell-01",
+  "fixture": true,
+  "launch": {
+    "status": "launched"
+  },
+  "shared": [
+    {
+      "id": "advance-once",
+      "setup": "Reset to a nonterminal state with a safe card and note the current threat and forecast.",
+      "action": "Study the room without acting, then commit the safe card.",
+      "expected": "The patrol waits during deliberation and advances exactly once as forecast when the card resolves.",
+      "method": "Compare the visible threat before, during and after the card with the forecast.",
+      "execution": "automated",
+      "outcome": "passed",
+      "observed": "The display held at two while idle and changed from two to one on Step."
+    }
+  ],
+  "local": [
+    {
+      "id": "dash-2",
+      "setup": "Restart two tiles from the gate with 2 cards until the scan.",
+      "action": "Play Dash once.",
+      "expected": "Escape before the next scan.",
+      "method": "Observe the countdown and the terminal banner after each card.",
+      "execution": "manual",
+      "outcome": "passed",
+      "observed": "Dash reached the gate with one card left. The escape banner appeared."
+    },
+    {
+      "id": "steps-2",
+      "setup": "Restart two tiles from the gate with 2 cards until the scan.",
+      "action": "Play Step twice.",
+      "expected": "Get caught at the gate before escape resolves.",
+      "method": "Observe the countdown and the terminal banner after each card.",
+      "execution": "manual",
+      "outcome": "passed",
+      "observed": "The second step triggered the scan and the caught banner appeared."
+    },
+    {
+      "id": "dash-1",
+      "setup": "Restart two tiles from the gate with 1 card until the scan.",
+      "action": "Play Dash once.",
+      "expected": "Get caught at the gate before escape resolves.",
+      "method": "Observe the countdown and the terminal banner after each card.",
+      "execution": "manual",
+      "outcome": "passed",
+      "observed": "The scan caught the dash at the gate before escape."
+    },
+    {
+      "id": "steps-1",
+      "setup": "Restart two tiles from the gate with 1 card until the scan.",
+      "action": "Play Step twice.",
+      "expected": "Escape before the next scan.",
+      "method": "Observe the countdown and the terminal banner after each card.",
+      "execution": "manual",
+      "outcome": "passed",
+      "observed": "The first step triggered a scan away from the gate. The second step escaped."
+    }
+  ],
+  "playtest": {
+    "task": "Find the exit. Try again with the other starting patrol state.",
+    "prompts": [
+      "Watch the chosen route on both attempts before asking why.",
+      "What did you expect the guard to do next?"
+    ],
+    "signals": [
+      "Predicts the next threat without coaching.",
+      "Chooses the slower route when the fast one becomes unsafe."
+    ],
+    "status": "observed",
+    "participants": [
+      {
+        "id": "p1",
+        "behavior": "Chose Dash at both starts and was caught on the second attempt.",
+        "feedback": "I thought the number was how far I could go."
+      }
+    ],
+    "conclusions": "The countdown did not communicate its meaning to this participant."
+  },
+  "findings": [
+    {
+      "id": "misread-count",
+      "kind": "experience",
+      "description": "The counter was read as distance even though the patrol advanced correctly.",
+      "decisionIds": [
+        "threat-display"
+      ],
+      "participantIds": [
+        "p1"
+      ]
+    }
+  ],
+  "surprises": [
+    "The numeral was mistaken for movement range."
+  ],
+  "limitations": [
+    "Illustrative fixture only. No game was built and no person was tested.",
+    "One scripted participant cannot establish a general result."
+  ]
+}

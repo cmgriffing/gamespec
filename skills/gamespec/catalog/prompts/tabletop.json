@@ -1,0 +1,22 @@
+{
+  "acquire": {"prompt": "How are cards acquired?", "trial": "Exhaust the deck and draw again."},
+  "deck-recycle": {"prompt": "When does the discard pile return?"},
+  "deck-limits": {"prompt": "What limits deck composition?", "trial": "Attempt an illegal deck and an unaffordable play."},
+  "card-cost": {"prompt": "How are costs paid?"},
+  "follow-suit": {"prompt": "Must players follow suit?", "trial": "Resolve competing suits with a trump."},
+  "winning-trick": {"prompt": "What determines the winning card?"},
+  "legal-transfer": {"prompt": "Which transfers are legal?", "trial": "Reach a blocked layout."},
+  "no-moves": {"prompt": "What happens when moves run out?"},
+  "die-faces": {"prompt": "Can faces change?", "trial": "Inspect possible outcomes after modifying a die."},
+  "rerolls": {"prompt": "What grants rerolls?"},
+  "dice-use": {"prompt": "How are results assigned?", "trial": "Attempt to place an incompatible result."},
+  "dice-placement": {"prompt": "What limits placement?"},
+  "tile-edges": {"prompt": "Which edges must match?", "trial": "Close a region with one final tile."},
+  "region-score": {"prompt": "When are regions scored?"},
+  "space-occupancy": {"prompt": "Are occupied spaces exclusive?", "trial": "Compete for a single action space."},
+  "worker-return": {"prompt": "When do workers return?"},
+  "public-state": {"prompt": "What is public information?", "trial": "Reach a position with no legal move."},
+  "match-ending": {"prompt": "What ends a match?"},
+  "challenge-rule": {"prompt": "Which claims can be challenged?", "trial": "Resolve a true claim and a bluff."},
+  "challenge-cost": {"prompt": "What does a failed challenge cost?"}
+}

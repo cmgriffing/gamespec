@@ -1,0 +1,22 @@
+{
+  "crop-growth": {"prompt": "How do crops mature?", "trial": "Plant, water, advance time and harvest."},
+  "daily-resources": {"prompt": "Which resources limit daily work?"},
+  "competing-needs": {"prompt": "How do needs compete?", "trial": "Leave a character with conflicting needs."},
+  "autonomy": {"prompt": "Which activities are autonomous?"},
+  "wellbeing": {"prompt": "What influences wellbeing?", "trial": "Compare an active session with an absence."},
+  "offline-time": {"prompt": "Does time pass offline?"},
+  "bite-cue": {"prompt": "What signals a bite?", "trial": "Land and lose a fish at different tensions."},
+  "line-tension": {"prompt": "How does tension affect the catch?"},
+  "materials": {"prompt": "How are materials collected?", "trial": "Prepare for one environmental hazard."},
+  "craft-pressure": {"prompt": "What creates the need to craft?"},
+  "build-limits": {"prompt": "What limits placement?", "trial": "Build, change and restore a structure."},
+  "undo": {"prompt": "Can creations be undone?"},
+  "overlap": {"prompt": "Which overlaps are permitted?", "trial": "Rotate furniture in a tight room."},
+  "arrangement": {"prompt": "How does the player judge an arrangement?"},
+  "composition": {"prompt": "What changes the composition?", "trial": "Frame a moving subject in two ways."},
+  "subject-behavior": {"prompt": "How do subjects create opportunities?"},
+  "terrain-properties": {"prompt": "Which terrain properties can change?", "trial": "Raise a bank and observe water flow."},
+  "terrain-response": {"prompt": "What nearby systems respond?"},
+  "animal-senses": {"prompt": "How do animals perceive the player?", "trial": "Approach an animal from two directions."},
+  "tracks": {"prompt": "What reveals their tracks?"}
+}

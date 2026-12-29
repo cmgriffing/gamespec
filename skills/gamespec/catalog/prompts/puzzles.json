@@ -1,0 +1,22 @@
+{
+  "push-groups": {"prompt": "Which pieces can move together?", "trial": "Push a block into a corner."},
+  "deadlock-recovery": {"prompt": "How are deadlocks reversed?"},
+  "physical-properties": {"prompt": "Which physical properties matter?", "trial": "Try two different arrangements."},
+  "alternative-solutions": {"prompt": "Are alternative solutions accepted?"},
+  "piece-transforms": {"prompt": "Can pieces rotate or flip?", "trial": "Compare a valid fit with a small overlap."},
+  "space-fill": {"prompt": "Must all space be filled?"},
+  "legal-swaps": {"prompt": "Which swaps are legal?", "trial": "Count moves after a multi-stage cascade."},
+  "cascade-cost": {"prompt": "How are cascades charged?"},
+  "wall-rotation": {"prompt": "How does wall rotation work?", "trial": "Rotate a piece in a narrow gap."},
+  "lock-delay": {"prompt": "When does a piece lock?"},
+  "merge-rule": {"prompt": "What combines?", "trial": "Slide a row of identical objects."},
+  "chain-merge": {"prompt": "Can one move trigger multiple merges?"},
+  "dictionary": {"prompt": "Which words are valid?", "trial": "Submit a guess with duplicated letters."},
+  "duplicate-letters": {"prompt": "How are repeated letters counted?"},
+  "placement-constraints": {"prompt": "What constrains placement?", "trial": "Compare a legal partial board with a contradiction."},
+  "solution-count": {"prompt": "Must each puzzle have one solution?"},
+  "clue-format": {"prompt": "How are clues represented?", "trial": "Derive an answer from intersecting clues."},
+  "hypothesis-test": {"prompt": "Can players test a hypothesis?"},
+  "instructions": {"prompt": "Which instructions are available?", "trial": "Run a loop that encounters a blocked step."},
+  "program-budget": {"prompt": "What limits program complexity?"}
+}

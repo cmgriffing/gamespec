@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.local/1.0/common.schema.json",
+  "title": "GameSpec shared definitions",
+  "$defs": {
+    "version": {"const": "1.0"},
+    "id": {"type": "string", "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "texts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+    "ids": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "value": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "number"}, {"type": "boolean"}]},
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max", "unit"],
+      "properties": {"min": {"type": "number"}, "max": {"type": "number"}, "unit": {"$ref": "#/$defs/text"}}
+    },
+    "procedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "setup", "action", "expected", "method"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "setup": {"$ref": "#/$defs/text"},
+        "action": {"$ref": "#/$defs/text"},
+        "expected": {"$ref": "#/$defs/text"},
+        "method": {"$ref": "#/$defs/text"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "runId", "buildId", "findingId"],
+      "properties": {
+        "revision": {"$ref": "#/$defs/id"},
+        "runId": {"$ref": "#/$defs/id"},
+        "buildId": {"$ref": "#/$defs/id"},
+        "findingId": {"$ref": "#/$defs/id"}
+      }
+    }
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "stage": "prototype",
+  "title": "Second Bell",
+  "concept": {
+    "pitch": "Sneak past a guard using cards. Each card advances the patrol.",
+    "genres": [
+      "Stealth",
+      "Card game"
+    ],
+    "experience": "Feel clever for predicting danger and choosing a slower, safer route.",
+    "audience": "People who enjoy short, deliberate puzzles.",
+    "fantasy": "Outwit the watch on the way out of a bell tower.",
+    "inspirations": [
+      {
+        "source": "Tabletop stealth puzzles",
+        "borrow": "Readable threats that respond to a player's choices.",
+        "avoid": "Hidden dice rolls or bookkeeping."
+      }
+    ]
+  },
+  "play": {
+    "loop": [
+      {
+        "step": "Read the patrol",
+        "feedback": "A cue forecasts the threat.",
+        "mediaId": "watch"
+      },
+      {
+        "step": "Choose a card",
+        "feedback": "The route shows what the card will do.",
+        "mediaId": "choose"
+      },
+      {
+        "step": "Resolve the move",
+        "feedback": "The guard advances once. See whether you escaped, stayed hidden or were spotted.",
+        "mediaId": "resolve"
+      }
+    ],
+    "actions": [
+      {
+        "id": "play-card",
+        "name": "Play a card",
+        "effect": "Commit the selected action and advance the threat."
+      },
+      {
+        "id": "restart",
+        "name": "Restart",
+        "effect": "Return to a known patrol state and replay."
+      }
+    ],
+    "mechanics": [
+      {
+        "id": "card-play",
+        "name": "Move by playing cards",
+        "actionIds": [
+          "play-card"
+        ],
+        "decisionIds": [
+          "timing",
+          "draw-policy",
+          "dash-distance"
+        ],
+        "effect": "A committed card changes the player's route or waits.",
+        "example": "Play a quick move to reach the exit or take a slower route."
+      },
+      {
+        "id": "detection",
+        "name": "Evade the patrol",
+        "actionIds": [
+          "play-card"
+        ],
+        "decisionIds": [
+          "timing",
+          "patrol-advance",
+          "detection",
+          "threat-display"
+        ],
+        "effect": "The threat changes on each committed action.",
+        "example": "A route that was safe a moment ago may now lead to capture."
+      }
+    ]
+  },
+  "target": {
+    "dimensions": "2D",
+    "rendering": "3D",
+    "camera": "Fixed overhead",
+    "platforms": [
+      "Desktop browser"
+    ],
+    "inputs": [
+      "Keyboard",
+      "Pointer"
+    ],
+    "players": {
+      "min": 1,
+      "max": 1
+    },
+    "framework": "framework"
+  },
+  "presentation": {
+    "art": "Ink silhouettes against warm limestone.",
+    "readability": "Distinguish danger with shape and contrast as well as color.",
+    "sound": "A bell can punctuate the patrol's response."
+  },
+  "decisions": [
+    {
+      "id": "timing",
+      "subject": "Action timing",
+      "constraint": "required",
+      "value": "turn-based",
+      "origin": "designer",
+      "rationale": "Players can study the patrol before acting."
+    },
+    {
+      "id": "patrol-advance",
+      "subject": "Patrol advances per card",
+      "constraint": "required",
+      "value": 1,
+      "origin": "designer",
+      "rationale": "Make the consequences predictable.",
+      "dependsOn": [
+        "timing"
+      ]
+    },
+    {
+      "id": "detection",
+      "subject": "Detection during movement",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "Builders can choose how and when the guard checks a route.",
+      "dependsOn": [
+        "timing"
+      ]
+    },
+    {
+      "id": "draw-policy",
+      "subject": "Draw policy",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "A fixed hand or a draw pile can serve the same test."
+    },
+    {
+      "id": "dash-distance",
+      "subject": "Dash distance",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "Explore tiles, rooms or another movement model."
+    },
+    {
+      "id": "map",
+      "subject": "Map representation",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "Use a layout that makes the decision legible."
+    },
+    {
+      "id": "threat-display",
+      "subject": "Threat presentation",
+      "constraint": "experimental",
+      "origin": "designer",
+      "rationale": "Compare how people explain different forecasts."
+    },
+    {
+      "id": "framework",
+      "subject": "Preferred framework",
+      "constraint": "preferred",
+      "value": "Three.js",
+      "origin": "assumption",
+      "rationale": "Fast browser iteration."
+    },
+    {
+      "id": "encounter-length",
+      "subject": "Encounter length",
+      "constraint": "bounded",
+      "origin": "designer",
+      "rationale": "Leave room for a second attempt.",
+      "bounds": {
+        "min": 2,
+        "max": 5,
+        "unit": "minutes"
+      }
+    },
+    {
+      "id": "persistent-upgrades",
+      "subject": "Persistent upgrades",
+      "constraint": "excluded",
+      "origin": "designer",
+      "rationale": "Keep prior attempts from changing the rules."
+    },
+    {
+      "id": "deck-construction",
+      "subject": "Deck construction",
+      "constraint": "excluded",
+      "origin": "designer",
+      "rationale": "Test play with the cards on offer."
+    }
+  ],
+  "media": [
+    {
+      "id": "watch",
+      "src": "assets/watch.png",
+      "purpose": "Storyboard",
+      "origin": "Original GameSpec diagram",
+      "influence": "exploratory",
+      "intent": "Show how the cue draws attention to danger.",
+      "description": "Read the room",
+      "alt": "A scout watches a guard across a courtyard.",
+      "builder": "required"
+    },
+    {
+      "id": "choose",
+      "src": "assets/choose.png",
+      "purpose": "Storyboard",
+      "origin": "Original GameSpec diagram",
+      "influence": "exploratory",
+      "intent": "Show the decision before commitment.",
+      "description": "Consider a route",
+      "alt": "Two cards offer a short step or a longer dash.",
+      "builder": "optional"
+    },
+    {
+      "id": "resolve",
+      "src": "assets/resolve.png",
+      "purpose": "Storyboard",
+      "origin": "Original GameSpec diagram",
+      "influence": "exploratory",
+      "intent": "Make it clear that one action changed the threat.",
+      "description": "Notice the response",
+      "alt": "The scout moves and the guard's scan reaches the gate.",
+      "builder": "review"
+    }
+  ],
+  "future": [
+    "Explore progression across a longer campaign."
+  ],
+  "experiment": {
+    "hypothesis": "Players who can predict the next threat will deliberately take a slower route when the patrol changes.",
+    "scope": [
+      "One replayable room with a faster and a slower route.",
+      "Two selectable starting patrol states and a reset."
+    ],
+    "exclusions": [
+      "persistent-upgrades",
+      "deck-construction"
+    ],
+    "standIns": [
+      "Simple shapes for the tower and its occupants."
+    ],
+    "setup": "Start outside the exit with a visible forecast, a choice of cards and a known patrol state.",
+    "required": [
+      "timing",
+      "patrol-advance"
+    ],
+    "checks": [
+      {
+        "id": "advance-once",
+        "setup": "Reset to a nonterminal state with a safe card and note the current threat and forecast.",
+        "actionId": "play-card",
+        "action": "Study the room without acting, then commit the safe card.",
+        "expected": "The patrol waits during deliberation and advances exactly once as forecast when the card resolves.",
+        "method": "Compare the visible threat before, during and after the card with the forecast.",
+        "assertions": [
+          {
+            "decisionId": "timing",
+            "operator": "equals",
+            "value": "turn-based"
+          },
+          {
+            "decisionId": "patrol-advance",
+            "operator": "equals",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playtest": {
+      "task": "Find the exit. Try again with the other starting patrol state.",
+      "prompts": [
+        "Watch the chosen route on both attempts before asking why.",
+        "What did you expect the guard to do next?"
+      ],
+      "signals": [
+        "Predicts the next threat without coaching.",
+        "Chooses the slower route when the fast one becomes unsafe."
+      ]
+    }
+  }
+}

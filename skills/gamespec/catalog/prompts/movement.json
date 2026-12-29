@@ -1,0 +1,44 @@
+{
+  "ledge-grace": {
+    "prompt": "How late can a player jump after leaving a ledge?",
+    "trial": "Try both sides of the timing boundaries."
+  },
+  "jump-buffer": {"prompt": "How early can they press jump before landing?"},
+  "air-control": {"prompt": "How much control remains in the air?", "trial": "Approach one platform from three angles."},
+  "landing-cue": {"prompt": "Which cue shows where the player will land?"},
+  "forward-speed": {"prompt": "Who controls forward speed?", "trial": "Replay a sequence at increasing speeds."},
+  "obstacle-preview": {"prompt": "How far ahead can the player read an obstacle?"},
+  "movable-objects": {"prompt": "Which objects can move?", "trial": "Trap an object and reset the room."},
+  "room-reset": {"prompt": "How does a player recover from a dead end?"},
+  "hook-attachment": {"prompt": "Where can a hook attach?", "trial": "Vary release timing across a gap."},
+  "swing-release": {"prompt": "What momentum survives release?"},
+  "traversal-surfaces": {"prompt": "Which surfaces support traversal?", "trial": "Vault into a wall run."},
+  "move-chain": {"prompt": "How do moves chain together?"},
+  "grip-limit": {"prompt": "What limits grip?", "trial": "Reach a ledge just before losing grip."},
+  "rest-opportunities": {"prompt": "When can a player rest?"},
+  "route-ability": {"prompt": "What new action opens a route?", "trial": "Return to an early obstacle with a new ability."},
+  "route-memory": {"prompt": "How will players remember a blocked path?"},
+  "pursuit-route": {"prompt": "How do pursuers choose routes?", "trial": "Compare behavior at the same junction."},
+  "chase-reversal": {"prompt": "What lets the player reverse the chase?"},
+  "speed-gain": {"prompt": "How does speed build up?", "trial": "Enter a slope at two different speeds."},
+  "slope-response": {"prompt": "What changes on a slope?"},
+  "jump": {
+    "prompt": "How many jumps can a player make before landing?",
+    "options": ["single", "double", "variable"],
+    "trial": "Leave the ledge and press jump twice before landing."
+  },
+  "single": {
+    "prompt": "Does releasing the single jump early shorten its arc?",
+    "options": ["Fixed arc", "Release cuts ascent"],
+    "trial": "Compare a tap and a hold at the same edge."
+  },
+  "extra": {
+    "prompt": "What restores a spent midair jump?",
+    "trial": "Spend the extra jump, touch a wall, then try again."
+  },
+  "model": {
+    "prompt": "How does a player describe a move and see its route before committing?",
+    "options": ["Step across a grid", "Move between rooms", "Steer freely", "Compare interpretations"],
+    "trial": "Try the same destination from two starting positions and compare the routes."
+  }
+}

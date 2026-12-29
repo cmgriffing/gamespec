@@ -1,0 +1,28 @@
+{
+  "item-pairs": {"prompt": "Which objects interact?", "trial": "Combine two objects to open a route."},
+  "invalid-pairs": {"prompt": "How are invalid combinations explained?"},
+  "command-format": {"prompt": "How are commands interpreted?", "trial": "Express one intention in two ways."},
+  "parser-ambiguity": {"prompt": "How is ambiguity resolved?"},
+  "choice-horizon": {"prompt": "How long do choices matter?", "trial": "Revisit a shared scene after opposing choices."},
+  "convergence": {"prompt": "Can branches reconverge?"},
+  "dialogue-advance": {"prompt": "How does dialogue advance?", "trial": "Reach two outcomes from one scene."},
+  "character-route": {"prompt": "Which choices change character routes?"},
+  "relationship-state": {"prompt": "How is a relationship represented?", "trial": "Alter a later meeting through conversation."},
+  "availability": {"prompt": "What changes character availability?"},
+  "evidence": {
+    "prompt": "What evidence supports a conclusion?",
+    "trial": "Accuse someone before collecting a key clue."
+  },
+  "wrong-theory": {"prompt": "Can players submit an incorrect theory?"},
+  "search-target": {"prompt": "What counts as a target?", "trial": "Locate the same target at different zoom levels."},
+  "hint-rule": {"prompt": "How are hints offered?"},
+  "lock-dependency": {"prompt": "Which solutions depend on each other?", "trial": "Find a late clue first."},
+  "early-clues": {"prompt": "Can clues arrive out of order?"},
+  "reset-state": {"prompt": "What resets?", "trial": "Act on knowledge from the last loop."},
+  "memory": {"prompt": "Which people or objects retain information?"},
+  "story-reveal": {
+    "prompt": "How does exploration reveal history?",
+    "trial": "Ask the tester what happened in a room and why."
+  },
+  "inspection": {"prompt": "What invites closer inspection?"}
+}

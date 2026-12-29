@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "late-light",
+  "revision": "r1",
+  "stage": "prototype",
+  "title": "Late Light",
+  "concept": {
+    "pitch": "Make one clean jump between two rooftops just as the lamps come on.",
+    "experience": "Feel in control even when a jump starts a little late.",
+    "genres": ["Precision platformer"]
+  },
+  "play": {
+    "loop": [
+      {"step": "Approach the edge", "feedback": "Footfalls mark the last few steps."},
+      {"step": "Jump", "feedback": "The silhouette rises or begins to fall."},
+      {"step": "Land or retry", "feedback": "A lamp lights on landing. A miss returns you to the roof."}
+    ],
+    "actions": [
+      {"id": "jump", "name": "Jump", "effect": "Launch from an eligible position."},
+      {"id": "run", "name": "Run", "effect": "Approach and cross the ledge."}
+    ],
+    "mechanics": [
+      {
+        "id": "jump",
+        "name": "Single jump",
+        "actionIds": ["run", "jump"],
+        "decisionIds": ["jump-type", "ledge-grace", "jump-buffer"],
+        "effect": "A brief grace period survives leaving the ledge.",
+        "example": "A slightly late jump still launches from empty air."
+      }
+    ]
+  },
+  "target": {"dimensions": "2D", "rendering": "2D", "camera": "Side view", "inputs": ["Keyboard"]},
+  "decisions": [
+    {
+      "id": "jump-type",
+      "subject": "Jump count",
+      "constraint": "required",
+      "origin": "designer",
+      "rationale": "Keep the recovery readable.",
+      "value": "single"
+    },
+    {
+      "id": "ledge-grace",
+      "subject": "Grace after leaving the roof",
+      "constraint": "bounded",
+      "origin": "designer",
+      "rationale": "Let builders tune forgiveness at a fixed step.",
+      "bounds": {"min": 3, "max": 6, "unit": "simulation ticks"}
+    },
+    {
+      "id": "jump-buffer",
+      "subject": "Buffer before landing",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "Compare early inputs without fixing their timing."
+    },
+    {
+      "id": "grapple",
+      "subject": "Grappling",
+      "constraint": "excluded",
+      "origin": "designer",
+      "rationale": "Isolate the ledge timing."
+    }
+  ],
+  "experiment": {
+    "hypothesis": "A short grace period will let players recover late jumps without a second jump.",
+    "scope": ["Two roofs, one gap, a quick restart and a single-tick debug step."],
+    "setup": "Run at a fixed 60 ticks per second. Show the number of airborne ticks.",
+    "required": ["jump-type", "ledge-grace"],
+    "exclusions": ["grapple"],
+    "checks": [
+      {
+        "id": "grace-window",
+        "actionId": "jump",
+        "setup": "Hold Run to cross the first edge. Reset to the same position for each attempt.",
+        "action": "Tap Jump on each tick from one through seven after leaving the roof in separate trials.",
+        "expected": "The last accepted launch falls between ticks three and six inclusive.",
+        "method": "Record the last accepted airborne tick and verify the next input falls.",
+        "assertions": [
+          {
+            "decisionId": "ledge-grace",
+            "operator": "between",
+            "bounds": {"min": 3, "max": 6, "unit": "simulation ticks"}
+          }
+        ]
+      }
+    ],
+    "playtest": {
+      "task": "Cross the gap twice.",
+      "prompts": ["Where did you think the jump started?"],
+      "signals": ["Recovers a late press without searching for a double jump."]
+    }
+  }
+}

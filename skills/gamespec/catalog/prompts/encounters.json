@@ -1,0 +1,20 @@
+{
+  "counters": {"prompt": "What can be blocked or countered?", "trial": "Punish a missed attack."},
+  "interruptions": {"prompt": "Which attacks can interrupt others?"},
+  "launch-scaling": {"prompt": "How does damage affect knockback?", "trial": "Repeat a launch at low and high damage."},
+  "launch-recovery": {"prompt": "How can a launched fighter recover?"},
+  "attacker-limit": {"prompt": "How many foes can attack at once?", "trial": "Face several enemies in a narrow corridor."},
+  "crowd-attacks": {"prompt": "Which attacks hit groups?"},
+  "cancel-window": {"prompt": "Which moves can be canceled?", "trial": "Compare repeated and mixed attack chains."},
+  "combo-variety": {"prompt": "How does the game reward variety?"},
+  "stamina-costs": {"prompt": "What costs stamina?", "trial": "Vary dodge timing against a visible windup."},
+  "dodge-window": {"prompt": "When does dodging prevent damage?"},
+  "boss-telegraph": {"prompt": "How does the boss signal an attack?", "trial": "Cross a phase threshold mid-attack."},
+  "phase-trigger": {"prompt": "What triggers a new phase?"},
+  "system-overlap": {"prompt": "Which systems interact?", "trial": "Complete one objective in two ways."},
+  "alternate-routes": {"prompt": "What alternative routes can solve a problem?"},
+  "threat-response": {"prompt": "Can threats be defeated?", "trial": "Escape with a partly depleted inventory."},
+  "supply-tension": {"prompt": "Which supplies create tension?"},
+  "role-advantage": {"prompt": "What advantage does each role have?", "trial": "Replay the encounter from each side."},
+  "team-response": {"prompt": "How can weaker players coordinate?"}
+}

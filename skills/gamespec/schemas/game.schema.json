@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.local/1.0/game.schema.json",
+  "title": "GameSpec game, proposal and prototype",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "gameId", "revision", "stage"],
+  "properties": {
+    "schemaVersion": {"$ref": "common.schema.json#/$defs/version"},
+    "gameId": {"$ref": "common.schema.json#/$defs/id"},
+    "revision": {"$ref": "common.schema.json#/$defs/id"},
+    "parent": {"$ref": "common.schema.json#/$defs/id"},
+    "change": {"$ref": "#/$defs/change"},
+    "stage": {"enum": ["draft", "proposal", "prototype"]},
+    "title": {"$ref": "common.schema.json#/$defs/text"},
+    "concept": {"$ref": "#/$defs/concept"},
+    "target": {"$ref": "#/$defs/target"},
+    "play": {"$ref": "#/$defs/play"},
+    "presentation": {"$ref": "#/$defs/presentation"},
+    "narrative": {"$ref": "#/$defs/narrative"},
+    "media": {"type": "array", "items": {"$ref": "#/$defs/media"}},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}},
+    "unresolved": {"type": "array", "items": {"$ref": "#/$defs/topic"}},
+    "future": {"$ref": "common.schema.json#/$defs/texts"},
+    "concerns": {"$ref": "common.schema.json#/$defs/texts"},
+    "experiment": {"$ref": "#/$defs/experiment"}
+  },
+  "dependentRequired": {"change": ["parent"], "parent": ["change"]},
+  "allOf": [
+    {
+      "if": {"required": ["stage"], "properties": {"stage": {"enum": ["proposal", "prototype"]}}},
+      "then": {
+        "required": ["title", "concept", "play"],
+        "properties": {
+          "concept": {"type": "object", "required": ["pitch", "experience"]},
+          "play": {"type": "object", "required": ["loop"]}
+        }
+      }
+    },
+    {
+      "if": {"required": ["stage"], "properties": {"stage": {"const": "prototype"}}},
+      "then": {
+        "required": ["experiment", "decisions"],
+        "properties": {
+          "decisions": {"type": "array", "minItems": 1},
+          "play": {
+            "type": "object",
+            "required": ["actions", "mechanics"],
+            "properties": {
+              "actions": {"type": "array", "minItems": 1},
+              "mechanics": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["actionIds", "decisionIds", "effect", "example"],
+                  "allOf": [
+                    {
+                      "if": {"required": ["id"], "properties": {"id": {"const": "card-play"}}},
+                      "then": {
+                        "properties": {
+                          "decisionIds": {
+                            "type": "array",
+                            "allOf": [{"contains": {"const": "timing"}}, {"contains": {"const": "draw-policy"}}]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {"required": ["id"], "properties": {"id": {"const": "detection"}}},
+                      "then": {
+                        "properties": {"decisionIds": {"type": "array", "allOf": [{"contains": {"const": "detection"}}]}}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "experiment": {
+            "type": "object",
+            "required": ["hypothesis", "scope", "exclusions", "setup", "required", "checks", "playtest"]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pitch": {"$ref": "common.schema.json#/$defs/text"},
+        "experience": {"$ref": "common.schema.json#/$defs/text"},
+        "audience": {"$ref": "common.schema.json#/$defs/text"},
+        "fantasy": {"$ref": "common.schema.json#/$defs/text"},
+        "genres": {"$ref": "common.schema.json#/$defs/texts"},
+        "inspirations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "borrow"],
+            "properties": {
+              "source": {"$ref": "common.schema.json#/$defs/text"},
+              "borrow": {"$ref": "common.schema.json#/$defs/text"},
+              "avoid": {"$ref": "common.schema.json#/$defs/text"}
+            }
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": {"$ref": "common.schema.json#/$defs/text"},
+        "rendering": {"$ref": "common.schema.json#/$defs/text"},
+        "camera": {"$ref": "common.schema.json#/$defs/text"},
+        "platforms": {"$ref": "common.schema.json#/$defs/texts"},
+        "inputs": {"$ref": "common.schema.json#/$defs/texts"},
+        "players": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {"min": {"type": "integer", "minimum": 1}, "max": {"type": "integer", "minimum": 1}}
+        },
+        "framework": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "ID of a framework decision, including its degree of commitment."
+        }
+      }
+    },
+    "play": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "loop": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["step", "feedback"],
+            "properties": {
+              "step": {"$ref": "common.schema.json#/$defs/text"},
+              "feedback": {"$ref": "common.schema.json#/$defs/text"},
+              "mediaId": {"$ref": "common.schema.json#/$defs/id"}
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "effect"],
+            "properties": {
+              "id": {"$ref": "common.schema.json#/$defs/id"},
+              "name": {"$ref": "common.schema.json#/$defs/text"},
+              "effect": {"$ref": "common.schema.json#/$defs/text"}
+            }
+          }
+        },
+        "mechanics": {"type": "array", "items": {"$ref": "#/$defs/mechanic"}},
+        "goals": {"$ref": "common.schema.json#/$defs/texts"},
+        "progression": {"$ref": "common.schema.json#/$defs/text"}
+      }
+    },
+    "mechanic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "name": {"$ref": "common.schema.json#/$defs/text"},
+        "actionIds": {"$ref": "common.schema.json#/$defs/ids"},
+        "decisionIds": {"$ref": "common.schema.json#/$defs/ids"},
+        "effect": {"$ref": "common.schema.json#/$defs/text"},
+        "example": {"$ref": "common.schema.json#/$defs/text"}
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "art": {"$ref": "common.schema.json#/$defs/text"},
+        "readability": {"$ref": "common.schema.json#/$defs/text"},
+        "sound": {"$ref": "common.schema.json#/$defs/text"}
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "story": {"$ref": "common.schema.json#/$defs/text"},
+        "world": {"$ref": "common.schema.json#/$defs/text"},
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "role"],
+            "properties": {
+              "name": {"$ref": "common.schema.json#/$defs/text"},
+              "role": {"$ref": "common.schema.json#/$defs/text"}
+            }
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "src", "purpose", "origin", "influence", "intent", "description", "alt", "builder"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "src": {"$ref": "common.schema.json#/$defs/text"},
+        "purpose": {"$ref": "common.schema.json#/$defs/text"},
+        "origin": {"$ref": "common.schema.json#/$defs/text"},
+        "influence": {"enum": ["exploratory", "preferred", "required"]},
+        "intent": {"$ref": "common.schema.json#/$defs/text"},
+        "description": {"$ref": "common.schema.json#/$defs/text"},
+        "alt": {"$ref": "common.schema.json#/$defs/text"},
+        "builder": {"enum": ["review", "optional", "required"]}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "subject", "constraint", "origin", "rationale"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "subject": {"$ref": "common.schema.json#/$defs/text"},
+        "constraint": {"enum": ["required", "preferred", "bounded", "open", "experimental", "excluded"]},
+        "origin": {"enum": ["designer", "assumption", "evidence"]},
+        "rationale": {"$ref": "common.schema.json#/$defs/text"},
+        "value": {"$ref": "common.schema.json#/$defs/value"},
+        "bounds": {"$ref": "common.schema.json#/$defs/bounds"},
+        "dependsOn": {"$ref": "common.schema.json#/$defs/ids"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["constraint"], "properties": {"constraint": {"enum": ["required", "preferred"]}}},
+          "then": {"required": ["value"]},
+          "else": {"properties": {"value": false}}
+        },
+        {
+          "if": {"required": ["constraint"], "properties": {"constraint": {"const": "bounded"}}},
+          "then": {"required": ["bounds"]},
+          "else": {"properties": {"bounds": false}}
+        }
+      ]
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question", "blocking"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "question": {"$ref": "common.schema.json#/$defs/text"},
+        "blocking": {"type": "boolean"}
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis": {"$ref": "common.schema.json#/$defs/text"},
+        "scope": {"$ref": "common.schema.json#/$defs/texts"},
+        "exclusions": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/id"}, "uniqueItems": true},
+        "standIns": {"$ref": "common.schema.json#/$defs/texts"},
+        "setup": {"$ref": "common.schema.json#/$defs/text"},
+        "required": {"$ref": "common.schema.json#/$defs/ids"},
+        "checks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/check"}},
+        "playtest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["task", "prompts", "signals"],
+          "properties": {
+            "task": {"$ref": "common.schema.json#/$defs/text"},
+            "prompts": {"$ref": "common.schema.json#/$defs/texts"},
+            "signals": {"$ref": "common.schema.json#/$defs/texts"}
+          }
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "setup", "actionId", "action", "expected", "method", "assertions"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "setup": {"$ref": "common.schema.json#/$defs/text"},
+        "actionId": {"$ref": "common.schema.json#/$defs/id"},
+        "action": {"$ref": "common.schema.json#/$defs/text"},
+        "expected": {"$ref": "common.schema.json#/$defs/text"},
+        "method": {"$ref": "common.schema.json#/$defs/text"},
+        "assertions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/assertion"}}
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decisionId", "operator"],
+      "properties": {
+        "decisionId": {"$ref": "common.schema.json#/$defs/id"},
+        "operator": {"enum": ["verify", "equals", "between", "absent"]},
+        "value": {"$ref": "common.schema.json#/$defs/value"},
+        "bounds": {"$ref": "common.schema.json#/$defs/bounds"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["operator"], "properties": {"operator": {"const": "equals"}}},
+          "then": {"required": ["value"]},
+          "else": {"properties": {"value": false}}
+        },
+        {
+          "if": {"required": ["operator"], "properties": {"operator": {"const": "between"}}},
+          "then": {"required": ["bounds"]},
+          "else": {"properties": {"bounds": false}}
+        }
+      ]
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rationale", "decisionIds", "evidence"],
+      "properties": {
+        "rationale": {"$ref": "common.schema.json#/$defs/text"},
+        "decisionIds": {"$ref": "common.schema.json#/$defs/ids"},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "common.schema.json#/$defs/evidence"},
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

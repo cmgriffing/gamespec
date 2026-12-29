@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.local/1.0/catalog.schema.json",
+  "title": "Question catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profiles", "mechanics", "topics", "prompts"],
+  "properties": {
+    "profiles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/profile"}},
+    "mechanics": {
+      "type": "object",
+      "propertyNames": {"$ref": "common.schema.json#/$defs/id"},
+      "additionalProperties": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}, "uniqueItems": true}
+    },
+    "topics": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/topic"}},
+    "prompts": {
+      "type": "object",
+      "propertyNames": {"$ref": "common.schema.json#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {"$ref": "common.schema.json#/$defs/id"},
+        "additionalProperties": {"$ref": "#/$defs/prompt"}
+      }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "family", "aliases", "mechanics", "questionIds"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "label": {"$ref": "common.schema.json#/$defs/text"},
+        "family": {"type": "integer", "minimum": 1},
+        "aliases": {"$ref": "common.schema.json#/$defs/texts"},
+        "mechanics": {"$ref": "common.schema.json#/$defs/ids"},
+        "questionIds": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target", "needs", "priority", "summary"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"},
+        "target": {"$ref": "common.schema.json#/$defs/id"},
+        "needs": {"$ref": "common.schema.json#/$defs/ids"},
+        "priority": {"enum": [1, 2, 3]},
+        "summary": {"$ref": "common.schema.json#/$defs/text"},
+        "followUps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"},
+          "uniqueItems": true
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target", "values"],
+          "properties": {
+            "target": {"$ref": "common.schema.json#/$defs/id"},
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"$ref": "common.schema.json#/$defs/value"},
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt"],
+      "properties": {
+        "prompt": {"$ref": "common.schema.json#/$defs/text"},
+        "trial": {"$ref": "common.schema.json#/$defs/text"},
+        "options": {"$ref": "common.schema.json#/$defs/texts"}
+      }
+    }
+  }
+}

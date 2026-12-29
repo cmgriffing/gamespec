@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "stage": "draft",
+  "title": "Second Bell",
+  "concept": {
+    "pitch": "Sneak past a guard using cards. Each card advances the patrol.",
+    "genres": [
+      "Stealth",
+      "Card game"
+    ]
+  },
+  "decisions": [
+    {
+      "id": "timing",
+      "subject": "Action timing",
+      "constraint": "required",
+      "value": "turn-based",
+      "origin": "designer",
+      "rationale": "Players can study the patrol before acting."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "detection",
+      "question": "When does the guard check the route?",
+      "blocking": true
+    }
+  ]
+}

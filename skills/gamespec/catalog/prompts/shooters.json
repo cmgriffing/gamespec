@@ -1,0 +1,22 @@
+{
+  "arena-speed": {"prompt": "How fast can players cross the arena?", "trial": "Race an opponent to a pickup."},
+  "pickup-pressure": {"prompt": "What draws them to contested areas?"},
+  "hit-lethality": {"prompt": "What determines hit lethality?", "trial": "Compare moving and stationary fire."},
+  "stance-accuracy": {"prompt": "How do stance and motion affect accuracy?"},
+  "cover-entry": {"prompt": "How do players enter cover?", "trial": "Aim, shoot and retreat."},
+  "cover-exposure": {"prompt": "When are they exposed?"},
+  "role-synergy": {"prompt": "Which roles complement each other?", "trial": "Combine two abilities on one objective."},
+  "ability-limits": {"prompt": "What limits ability use?"},
+  "aim-direction": {"prompt": "Can movement and aim diverge?", "trial": "Circle a target while aiming at it."},
+  "fire-rate": {"prompt": "Who controls the firing cadence?"},
+  "scroll-control": {"prompt": "Who controls scrolling?", "trial": "Survive a fixed wave from two starting positions."},
+  "wave-cue": {"prompt": "What signals the next formation?"},
+  "hitbox": {"prompt": "Where is the vulnerable hitbox?", "trial": "Pass between narrowly spaced projectiles."},
+  "grazing": {"prompt": "Do near misses matter?"},
+  "target-selection": {"prompt": "How are targets selected?", "trial": "Replay a wave with different upgrades."},
+  "wave-upgrades": {"prompt": "How are upgrades offered?"},
+  "extraction-condition": {"prompt": "What completes extraction?", "trial": "Compare inventories after escape and defeat."},
+  "failed-extraction": {"prompt": "What survives a failed run?"},
+  "safe-area": {"prompt": "How does safe space change?", "trial": "Stage a final encounter with a few bots."},
+  "contact-pressure": {"prompt": "What drives players into contact?"}
+}

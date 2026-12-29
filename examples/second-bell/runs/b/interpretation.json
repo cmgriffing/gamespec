@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "runId": "b",
+  "buildId": "rooms-01",
+  "build": "fixture://second-bell/rooms-01",
+  "launch": "Open the supplied build's index.html and choose Practice.",
+  "reset": "Select Restart, choose the starting patrol state and confirm.",
+  "mechanics": [
+    "A patrol enters the highlighted room after each card. Sharing that room triggers detection before escape."
+  ],
+  "choices": [
+    {
+      "decisionId": "dash-distance",
+      "value": "One room"
+    },
+    {
+      "decisionId": "map",
+      "value": "Rooms and doors"
+    },
+    {
+      "decisionId": "threat-display",
+      "value": "Preview the patrol destination"
+    },
+    {
+      "decisionId": "draw-policy",
+      "value": "Reusable hand"
+    },
+    {
+      "decisionId": "detection",
+      "value": "Check the destination after the patrol moves."
+    }
+  ],
+  "assumptions": [
+    "The waiting room is always safe."
+  ],
+  "deviations": [],
+  "localChecks": [
+    {
+      "id": "enter-gate",
+      "setup": "Restart in the safe room with the exit marked as the patrol's next destination.",
+      "action": "Enter the exit immediately.",
+      "expected": "The patrol catches the player at the exit.",
+      "method": "Compare the marked room, guard position and result banner."
+    },
+    {
+      "id": "wait-gate",
+      "setup": "Restart in the safe room with the exit marked as the patrol's next destination.",
+      "action": "Wait in safety until the patrol leaves the exit, then enter while it targets another room.",
+      "expected": "The player escapes without being spotted.",
+      "method": "Compare the marked room, guard position and result banner."
+    }
+  ]
+}

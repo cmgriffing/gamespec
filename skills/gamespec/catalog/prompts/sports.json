@@ -1,0 +1,22 @@
+{
+  "traction": {"prompt": "What affects grip?", "trial": "Take one bend at two speeds."},
+  "assists": {"prompt": "Which assists are enabled?"},
+  "power-ups": {"prompt": "How are power-ups distributed?", "trial": "Drift through a turn and use the reward."},
+  "drift-reward": {"prompt": "What rewards drifting?"},
+  "terrain-preview": {"prompt": "How is upcoming terrain communicated?", "trial": "Repeat a stage with a damaged vehicle."},
+  "handling-damage": {"prompt": "How does damage affect handling?"},
+  "flight-forces": {"prompt": "Which forces are modeled?", "trial": "Recover from a low-speed maneuver."},
+  "stall": {"prompt": "How does a stall resolve?"},
+  "turn-inertia": {"prompt": "What momentum survives a turn?", "trial": "Rotate while drifting and track a moving target."},
+  "target-tracking": {"prompt": "How are distant targets tracked?"},
+  "wind-speed": {"prompt": "How does wind affect speed?", "trial": "Reach an upwind destination."},
+  "sail-control": {"prompt": "Who controls sail angle?"},
+  "turnover": {"prompt": "How does possession change?", "trial": "Pass, intercept and attempt to score."},
+  "teammates": {"prompt": "How are teammates controlled?"},
+  "aim-shot": {"prompt": "What controls shot direction?", "trial": "Return similar shots at different timings."},
+  "reach": {"prompt": "How does position limit reach?"},
+  "power-meter": {"prompt": "How are power and accuracy chosen?", "trial": "Repeat a shot from two surfaces."},
+  "ball-surface": {"prompt": "How does the surface change ball movement?"},
+  "trick-link": {"prompt": "What chains tricks together?", "trial": "Complete a combination and break it on purpose."},
+  "landing": {"prompt": "What counts as a landing?"}
+}

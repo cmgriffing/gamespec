@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "stage": "proposal",
+  "title": "Second Bell",
+  "concept": {
+    "pitch": "Sneak past a guard using cards. Each card advances the patrol.",
+    "genres": [
+      "Stealth",
+      "Card game"
+    ],
+    "experience": "Feel clever for predicting danger and choosing a slower, safer route."
+  },
+  "play": {
+    "loop": [
+      {
+        "step": "Read the patrol",
+        "feedback": "A cue forecasts the threat."
+      },
+      {
+        "step": "Choose a card",
+        "feedback": "The route shows what the card will do."
+      },
+      {
+        "step": "Resolve the move",
+        "feedback": "The guard advances once. See whether you escaped, stayed hidden or were spotted."
+      }
+    ]
+  }
+}

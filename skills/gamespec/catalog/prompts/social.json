@@ -1,0 +1,25 @@
+{
+  "timing-window": {"prompt": "How wide is the timing window?", "trial": "Try inputs just inside and outside the window."},
+  "latency": {"prompt": "How is device latency handled?"},
+  "edit-sequence": {"prompt": "Which actions edit a sequence?", "trial": "Change one event during playback."},
+  "quantization": {"prompt": "When do edits take effect?"},
+  "round-teaching": {"prompt": "How is a round taught?", "trial": "Introduce a first-time player mid-session."},
+  "tie-breaker": {"prompt": "How are ties resolved?"},
+  "question-selection": {
+    "prompt": "How are questions selected?",
+    "trial": "Compare a quick mistake with a slower correct answer."
+  },
+  "speed-score": {"prompt": "How do speed and correctness interact?"},
+  "corrections": {"prompt": "Can mistakes be corrected?", "trial": "Type a phrase with a corrected error."},
+  "typing-difficulty": {"prompt": "What raises difficulty?"},
+  "learning-goal": {"prompt": "What skill is being taught?", "trial": "Apply the idea in an unfamiliar case."},
+  "understanding": {"prompt": "How can a tester distinguish understanding from guessing?"},
+  "private-information": {"prompt": "Who has private information?", "trial": "Resolve a tied vote with a revealed role."},
+  "vote-resolution": {"prompt": "How are votes resolved?"},
+  "information-split": {"prompt": "What does each player know?", "trial": "Solve a task using split information."},
+  "joint-actions": {"prompt": "Which actions need coordination?"},
+  "saved-actions": {"prompt": "Which opponent actions are saved?", "trial": "Race against a recorded attempt."},
+  "fair-conditions": {"prompt": "How are conditions kept comparable?"},
+  "communication-limits": {"prompt": "What limits communication?", "trial": "Try two descriptions of the same drawing."},
+  "accepted-guesses": {"prompt": "Which equivalent guesses count?"}
+}

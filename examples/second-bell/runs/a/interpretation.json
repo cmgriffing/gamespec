@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "runId": "a",
+  "buildId": "bell-01",
+  "build": "fixture://second-bell/bell-01",
+  "launch": "Open the supplied build's index.html and choose Practice.",
+  "reset": "Select Restart, choose the starting patrol state and confirm.",
+  "mechanics": [
+    "A scan checks the exit every second card before escape resolves.",
+    "A step covers one tile and a dash covers two."
+  ],
+  "choices": [
+    {
+      "decisionId": "dash-distance",
+      "value": 2
+    },
+    {
+      "decisionId": "map",
+      "value": "Three tiles in a row"
+    },
+    {
+      "decisionId": "threat-display",
+      "value": "Countdown to the next scan"
+    },
+    {
+      "decisionId": "draw-policy",
+      "value": "Reusable hand"
+    },
+    {
+      "decisionId": "detection",
+      "value": "Scan the exit before resolving escape."
+    }
+  ],
+  "assumptions": [
+    "The middle tile is safe.",
+    "An exit scan resets the countdown to two."
+  ],
+  "deviations": [],
+  "localChecks": [
+    {
+      "id": "dash-2",
+      "setup": "Restart two tiles from the gate with 2 cards until the scan.",
+      "action": "Play Dash once.",
+      "expected": "Escape before the next scan.",
+      "method": "Observe the countdown and the terminal banner after each card."
+    },
+    {
+      "id": "steps-2",
+      "setup": "Restart two tiles from the gate with 2 cards until the scan.",
+      "action": "Play Step twice.",
+      "expected": "Get caught at the gate before escape resolves.",
+      "method": "Observe the countdown and the terminal banner after each card."
+    },
+    {
+      "id": "dash-1",
+      "setup": "Restart two tiles from the gate with 1 card until the scan.",
+      "action": "Play Dash once.",
+      "expected": "Get caught at the gate before escape resolves.",
+      "method": "Observe the countdown and the terminal banner after each card."
+    },
+    {
+      "id": "steps-1",
+      "setup": "Restart two tiles from the gate with 1 card until the scan.",
+      "action": "Play Step twice.",
+      "expected": "Escape before the next scan.",
+      "method": "Observe the countdown and the terminal banner after each card."
+    }
+  ]
+}

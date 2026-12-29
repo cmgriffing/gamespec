@@ -1,0 +1,30 @@
+{
+  "reaction": {
+    "prompt": "Can the guard react partway through a multi-tile card move, only at its destination or at the end of a turn?",
+    "options": ["Every traversed tile", "Destination only", "End of turn", "Compare across builds"],
+    "trial": "Cross a watched tile and finish out of sight."
+  },
+  "harvest": {
+    "prompt": "Does a machine spend the same time and energy as manual harvesting?",
+    "options": ["Same cost", "Machine spends fuel", "Time only"],
+    "trial": "Harvest equivalent plots by hand and by machine, then compare the clock and remaining energy."
+  },
+  "memory": {
+    "prompt": "Whose memories or relationship changes survive a reset?",
+    "options": ["Player knowledge only", "Both people remember", "Some bonds persist"],
+    "trial": "Change a bond before the reset, then repeat the same greeting."
+  },
+  "solvability": {
+    "prompt": "What guarantees a generated puzzle has a solution and how can a failed layout be reproduced?",
+    "trial": "Save the seed, replay the board and exhibit a valid sequence."
+  },
+  "separation": {
+    "prompt": "Which supplies and consequences are shared when players separate?",
+    "trial": "Separate two players and spend the last healing item. Check both inventories and health bars."
+  },
+  "offbeat": {
+    "prompt": "What does an off-beat attack do to damage and the next action?",
+    "options": ["Ignore the attack", "Reduce damage", "Delay recovery"],
+    "trial": "Use the same attack on and just after the beat. Compare damage and recovery."
+  }
+}

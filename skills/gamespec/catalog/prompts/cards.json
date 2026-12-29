@@ -1,0 +1,11 @@
+{
+  "draw": {
+    "prompt": "What changes in the hand after a card resolves?",
+    "options": ["Fixed hand", "Draw a replacement", "Leave it open"],
+    "trial": "Play the last card in hand and inspect the next choice."
+  },
+  "cost": {
+    "prompt": "What limits the cards the player can commit?",
+    "trial": "Try a costly play with too few resources."
+  }
+}

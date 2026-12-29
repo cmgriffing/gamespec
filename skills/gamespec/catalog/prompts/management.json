@@ -1,0 +1,22 @@
+{
+  "resident-demand": {"prompt": "What drives resident demand?", "trial": "Disconnect one neighborhood from a utility."},
+  "service-coverage": {"prompt": "How do services reach buildings?"},
+  "work-priority": {"prompt": "How are tasks chosen?", "trial": "Introduce a shortage during construction."},
+  "urgent-needs": {"prompt": "Which needs override work?"},
+  "machine-input": {"prompt": "How do machines consume inputs?", "trial": "Send two producers into one slow belt."},
+  "throughput": {"prompt": "Where can throughput stall?"},
+  "routing": {"prompt": "Who chooses routes?", "trial": "Break a connection and observe rerouting."},
+  "delivery-priority": {"prompt": "What determines delivery priority?"},
+  "stock-source": {"prompt": "Where does stock come from?", "trial": "Vary one item's price."},
+  "price-perception": {"prompt": "How do customers judge a price?"},
+  "order-arrival": {"prompt": "How are orders generated?", "trial": "Fulfill two simultaneous orders."},
+  "kitchen-overlap": {"prompt": "Can preparation and service overlap?"},
+  "fixed-costs": {"prompt": "What drives operating costs?", "trial": "Add capacity while demand stays flat."},
+  "expansion-risk": {"prompt": "What makes expansion risky?"},
+  "supply-price": {"prompt": "How do prices react to supply?", "trial": "Resell goods across two markets."},
+  "cargo-limit": {"prompt": "What limits transport?"},
+  "roster-impact": {"prompt": "How do roster choices affect play?", "trial": "Repeat a match after a substitution."},
+  "recruiting-limit": {"prompt": "What constrains recruitment?"},
+  "auto-unlock": {"prompt": "What becomes automatic?", "trial": "Compare early progress before and after a reset."},
+  "reset-incentive": {"prompt": "What makes a reset worthwhile?"}
+}

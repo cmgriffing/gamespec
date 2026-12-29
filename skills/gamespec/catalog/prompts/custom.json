@@ -1,0 +1,10 @@
+{
+  "action": {"prompt": "What can the player do to the thing they control?"},
+  "effect": {"prompt": "What changes in the world after that action?"},
+  "cue": {"prompt": "How does the player notice what changed?"},
+  "limit": {"prompt": "What is impossible, limited or costly?"},
+  "probe": {
+    "prompt": "What would a reviewer see if the idea worked?",
+    "trial": "Repeat one action under two starting conditions and compare the feedback."
+  }
+}

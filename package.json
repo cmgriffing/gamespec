@@ -1,0 +1,20 @@
+{
+  "name": "gamespec-workspace",
+  "private": true,
+  "workspaces": [
+    "skills/gamespec"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:review": "node test/review.browser.mjs",
+    "walkthrough": "node examples/walkthrough.mjs",
+    "gamespec": "node skills/gamespec/scripts/gamespec.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.4",
+    "playwright": "1.61.1"
+  }
+}

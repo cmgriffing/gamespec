@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.local/1.0/interpretation.schema.json",
+  "title": "Builder interpretation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "gameId",
+    "revision",
+    "runId",
+    "buildId",
+    "build",
+    "launch",
+    "reset",
+    "mechanics",
+    "choices",
+    "assumptions",
+    "deviations",
+    "localChecks"
+  ],
+  "properties": {
+    "schemaVersion": {"$ref": "common.schema.json#/$defs/version"},
+    "gameId": {"$ref": "common.schema.json#/$defs/id"},
+    "revision": {"$ref": "common.schema.json#/$defs/id"},
+    "runId": {"$ref": "common.schema.json#/$defs/id"},
+    "buildId": {"$ref": "common.schema.json#/$defs/id"},
+    "build": {"$ref": "common.schema.json#/$defs/text"},
+    "launch": {"$ref": "common.schema.json#/$defs/text"},
+    "reset": {"$ref": "common.schema.json#/$defs/text"},
+    "mechanics": {"$ref": "common.schema.json#/$defs/texts"},
+    "choices": {"type": "array", "minItems": 1, "items": {"$ref": "direction.schema.json"}},
+    "assumptions": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/text"}},
+    "deviations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["decisionId", "reason"],
+        "properties": {
+          "decisionId": {"$ref": "common.schema.json#/$defs/id"},
+          "reason": {"$ref": "common.schema.json#/$defs/text"}
+        }
+      }
+    },
+    "localChecks": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/procedure"}}
+  }
+}

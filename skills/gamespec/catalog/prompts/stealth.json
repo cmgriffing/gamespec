@@ -1,0 +1,11 @@
+{
+  "senses": {
+    "prompt": "How do guards detect the player through sight and sound?",
+    "options": ["Sight alone", "Noise draws attention", "Compare both"],
+    "trial": "Enter a sightline and retreat."
+  },
+  "fade": {
+    "prompt": "When does suspicion fade after the player breaks contact?",
+    "trial": "Hide after an alert and watch the guard's search."
+  }
+}

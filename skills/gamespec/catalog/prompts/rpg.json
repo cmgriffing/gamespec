@@ -1,0 +1,28 @@
+{
+  "initiative": {"prompt": "What determines action order?", "trial": "Apply a status across a turn boundary."},
+  "status-resolution": {"prompt": "When do status effects resolve?"},
+  "party-input": {"prompt": "Who controls each member?", "trial": "Coordinate support and damage in one fight."},
+  "party-synergy": {"prompt": "What benefits come from combining roles?"},
+  "attribute-effects": {
+    "prompt": "How do attributes affect active combat?",
+    "trial": "Compare two builds against the same enemy."
+  },
+  "ability-loadout": {"prompt": "How are abilities equipped?"},
+  "positional-growth": {"prompt": "How do growth and position interact?", "trial": "Finish with a fallen ally."},
+  "unit-loss": {"prompt": "What happens to defeated units?"},
+  "creature-capture": {"prompt": "How are creatures recruited?", "trial": "Recruit a creature and use it in battle."},
+  "team-composition": {"prompt": "What makes team composition matter?"},
+  "map-reveal": {
+    "prompt": "How is the map revealed?",
+    "trial": "Weigh returning to safety against entering another room."
+  },
+  "exploration-budget": {"prompt": "What limits exploration?"},
+  "world-step": {"prompt": "Which actions advance the world?", "trial": "Replay moves on a fixed map."},
+  "retained-knowledge": {"prompt": "What knowledge survives death?"},
+  "run-loss": {"prompt": "What resets after a run?", "trial": "Restart and inspect abilities and resources."},
+  "persistent-upgrades": {"prompt": "Which rewards carry forward?"},
+  "shared-state": {"prompt": "What state is shared?", "trial": "Complete a shared encounter with stand-ins."},
+  "group-objectives": {"prompt": "How do players coordinate group objectives?"},
+  "item-rolls": {"prompt": "How are item properties generated?", "trial": "Compare competing upgrades in one encounter."},
+  "gear-tradeoffs": {"prompt": "Which trade-offs justify replacing gear?"}
+}

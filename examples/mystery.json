@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "last-ferry",
+  "revision": "r1",
+  "stage": "prototype",
+  "title": "Last Ferry",
+  "concept": {
+    "pitch": "Reconstruct a missing passenger's route from a torn ticket and a ferryman's log.",
+    "experience": "Feel a contradiction click into place before making a claim.",
+    "genres": ["Detective mystery"]
+  },
+  "play": {
+    "loop": [
+      {"step": "Examine a clue", "feedback": "A new fact appears in the notebook."},
+      {"step": "Connect two facts", "feedback": "The mismatch in their dates becomes visible."},
+      {"step": "Present a theory", "feedback": "The ferryman responds to the supplied evidence."}
+    ],
+    "actions": [
+      {"id": "inspect", "name": "Inspect", "effect": "Save a clue in the notebook."},
+      {"id": "submit", "name": "Submit", "effect": "Present the theory and its supporting clues."}
+    ],
+    "mechanics": [
+      {
+        "id": "investigation",
+        "name": "Reason from clues",
+        "actionIds": ["inspect", "submit"],
+        "decisionIds": ["evidence", "wrong-theory"],
+        "effect": "A conclusion depends on both dated records.",
+        "example": "The ticket alone cannot establish the date of departure."
+      }
+    ]
+  },
+  "narrative": {
+    "world": "A river port at the end of the sailing season.",
+    "story": "An unsigned entry disputes the date on the last ticket.",
+    "characters": [{"name": "Reed", "role": "Ferryman and keeper of the log"}]
+  },
+  "decisions": [
+    {
+      "id": "evidence",
+      "subject": "Evidence for departure",
+      "constraint": "required",
+      "origin": "designer",
+      "rationale": "Test whether the contradiction is legible.",
+      "value": "Ticket and log"
+    },
+    {
+      "id": "wrong-theory",
+      "subject": "Response to an incomplete theory",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "Try different ways to suggest another look."
+    }
+  ],
+  "experiment": {
+    "hypothesis": "Two conflicting dates will prompt a player to inspect both sources before accusing the ferryman.",
+    "scope": ["One dock, two clues and one exchange with Reed."],
+    "setup": "Start with an empty notebook and both clues accessible.",
+    "required": ["evidence"],
+    "exclusions": [],
+    "checks": [
+      {
+        "id": "missing-log",
+        "actionId": "submit",
+        "setup": "Collect the ticket only.",
+        "action": "Submit a departure date without the log.",
+        "expected": "The game does not confirm the date or resolve the case.",
+        "method": "Check the notebook and conversation for an accepted conclusion.",
+        "assertions": [{"decisionId": "evidence", "operator": "equals", "value": "Ticket and log"}]
+      }
+    ],
+    "playtest": {
+      "task": "Find out when the passenger left.",
+      "prompts": ["Which clue changed your mind?"],
+      "signals": ["Compares the dates before submitting a theory."]
+    }
+  }
+}

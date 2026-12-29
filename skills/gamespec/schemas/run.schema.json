@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.local/1.0/run.schema.json",
+  "title": "Independent or directed run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "gameId", "revision", "runId", "mode"],
+  "properties": {
+    "schemaVersion": {"$ref": "common.schema.json#/$defs/version"},
+    "gameId": {"$ref": "common.schema.json#/$defs/id"},
+    "revision": {"$ref": "common.schema.json#/$defs/id"},
+    "runId": {"$ref": "common.schema.json#/$defs/id"},
+    "mode": {"enum": ["independent", "directed"]},
+    "direction": {"$ref": "direction.schema.json"}
+  },
+  "if": {"required": ["mode"], "properties": {"mode": {"const": "directed"}}},
+  "then": {"required": ["direction"]},
+  "else": {"properties": {"direction": false}}
+}

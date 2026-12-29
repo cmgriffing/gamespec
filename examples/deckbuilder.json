@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "last-leaf",
+  "revision": "r1",
+  "stage": "prototype",
+  "title": "Last Leaf",
+  "concept": {
+    "pitch": "Choose a leaf to add to a tiny deck, then grow a canopy by replaying the leaves.",
+    "experience": "Notice how one purchase changes the next pass through the deck.",
+    "genres": ["Deckbuilder"]
+  },
+  "play": {
+    "loop": [
+      {"step": "Choose a leaf", "feedback": "The new card appears in the discard pile."},
+      {"step": "Play a card", "feedback": "The canopy gains a branch."},
+      {"step": "Draw again", "feedback": "An empty draw pile brings spent leaves back."}
+    ],
+    "actions": [
+      {"id": "buy", "name": "Buy a leaf", "effect": "Place the chosen leaf in the discard."},
+      {"id": "play", "name": "Play a leaf", "effect": "Grow a branch, discard the leaf and draw."}
+    ],
+    "mechanics": [
+      {
+        "id": "card-play",
+        "name": "Grow the canopy",
+        "actionIds": ["play"],
+        "decisionIds": ["timing", "draw-policy"],
+        "effect": "Play one leaf and draw its replacement.",
+        "example": "The third leaf adds a branch."
+      },
+      {
+        "id": "deck-construction",
+        "name": "Add a leaf",
+        "actionIds": ["buy", "play"],
+        "decisionIds": ["acquire", "deck-recycle"],
+        "effect": "New leaves join later draws.",
+        "example": "A purchased leaf becomes available after the empty draw."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "timing",
+      "subject": "Turn structure",
+      "constraint": "required",
+      "origin": "designer",
+      "rationale": "Make each draw easy to follow.",
+      "value": "One play per turn"
+    },
+    {
+      "id": "draw-policy",
+      "subject": "Hand size",
+      "constraint": "open",
+      "origin": "designer",
+      "rationale": "Test different hand sizes."
+    },
+    {
+      "id": "acquire",
+      "subject": "Purchase destination",
+      "constraint": "required",
+      "origin": "designer",
+      "rationale": "Delay the benefit.",
+      "value": "discard pile"
+    },
+    {
+      "id": "deck-recycle",
+      "subject": "Refill trigger",
+      "constraint": "required",
+      "origin": "designer",
+      "rationale": "Make the new leaf appear in the next cycle.",
+      "value": "Draw requested with an empty pile"
+    }
+  ],
+  "experiment": {
+    "hypothesis": "Players will plan purchases for the next cycle after observing one refill.",
+    "scope": ["Three basic leaves, two purchase choices and a visible discard pile."],
+    "setup": "Begin with one leaf in hand, an empty draw pile and enough credit for one purchase.",
+    "required": ["timing", "acquire", "deck-recycle"],
+    "exclusions": [],
+    "checks": [
+      {
+        "id": "refill",
+        "actionId": "play",
+        "setup": "Buy one marked leaf into the discard with an empty draw pile.",
+        "action": "Play the last leaf in hand and request its replacement.",
+        "expected": "The discard, including the purchased leaf, returns to circulation before the draw.",
+        "method": "Inspect the draw history and the remaining pile for the marked leaf.",
+        "assertions": [
+          {"decisionId": "deck-recycle", "operator": "equals", "value": "Draw requested with an empty pile"},
+          {"decisionId": "acquire", "operator": "equals", "value": "discard pile"}
+        ]
+      }
+    ],
+    "playtest": {
+      "task": "Buy a leaf and make it grow a branch.",
+      "prompts": ["When did you expect to draw the new leaf?"],
+      "signals": ["Identifies the discard as a future resource."]
+    }
+  }
+}

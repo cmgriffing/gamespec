@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "still-water",
+  "revision": "r1",
+  "stage": "prototype",
+  "title": "Still Water",
+  "concept": {
+    "pitch": "Wander along a reed bed and photograph birds reflected in the water.",
+    "experience": "Explore the same quiet scene from many angles at your own pace.",
+    "genres": ["Photography"]
+  },
+  "play": {
+    "loop": [
+      {"step": "Explore", "feedback": "A bird shifts position among the reeds."},
+      {"step": "Frame a reflection", "feedback": "The preview follows the camera."},
+      {"step": "Take a photograph", "feedback": "The last frame remains available for comparison."}
+    ],
+    "actions": [
+      {"id": "aim", "name": "Reframe", "effect": "Change the visible area."},
+      {"id": "capture", "name": "Take a photograph", "effect": "Keep a copy of the current view."}
+    ],
+    "mechanics": [
+      {
+        "id": "framing",
+        "name": "Composition",
+        "actionIds": ["aim", "capture"],
+        "decisionIds": ["composition", "subject-behavior"],
+        "effect": "Reframing changes the resulting photograph.",
+        "example": "A low angle includes the bird and its reflection."
+      }
+    ]
+  },
+  "target": {"dimensions": "3D", "camera": "Free viewpoint", "inputs": ["Pointer"]},
+  "presentation": {"art": "Layered paper silhouettes and bands of reflected color."},
+  "decisions": [
+    {
+      "id": "composition",
+      "subject": "Saved framing",
+      "constraint": "required",
+      "origin": "designer",
+      "rationale": "Let the photographer control composition.",
+      "value": "Match the viewfinder"
+    },
+    {
+      "id": "subject-behavior",
+      "subject": "Bird movement",
+      "constraint": "experimental",
+      "origin": "designer",
+      "rationale": "Compare fixed perches with individual wandering."
+    }
+  ],
+  "experiment": {
+    "hypothesis": "A responsive viewfinder will encourage voluntary reframing of the same subject.",
+    "scope": ["A short bank, one bird, a viewfinder and the last image."],
+    "setup": "Begin on the bank facing a bird with its reflection visible.",
+    "required": ["composition"],
+    "exclusions": [],
+    "checks": [
+      {
+        "id": "crop",
+        "actionId": "capture",
+        "setup": "Frame the bird with a reed on the left edge and water below.",
+        "action": "Take a photograph and then turn away.",
+        "expected": "The photograph retains the original framing after the camera moves.",
+        "method": "Compare the positions of the bird and the reed in the preview and the saved image.",
+        "assertions": [{"decisionId": "composition", "operator": "equals", "value": "Match the viewfinder"}]
+      }
+    ],
+    "playtest": {
+      "task": "Explore the bank and take any photographs you like.",
+      "prompts": ["What made you reframe the scene?"],
+      "signals": ["Tries another angle without a prompt."]
+    }
+  }
+}

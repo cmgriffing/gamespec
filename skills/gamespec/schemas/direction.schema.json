@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamespec.local/1.0/direction.schema.json",
+  "title": "Per-run choice",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decisionId", "value"],
+  "properties": {
+    "decisionId": {"$ref": "common.schema.json#/$defs/id"},
+    "value": {"$ref": "common.schema.json#/$defs/value"},
+    "unit": {"$ref": "common.schema.json#/$defs/text"}
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameSpec"
+  short_description: "Turn a game pitch into a testable prototype brief"
+  default_prompt: "Use $gamespec to interview me about my game idea and draft a proposal."

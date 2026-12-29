@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "gameId": "second-bell",
+  "revision": "r1",
+  "id": "adopt-preview",
+  "action": "revise",
+  "rationale": "Test whether showing the next patrol destination helps players anticipate danger. Keep movement open.",
+  "evidence": [
+    {
+      "revision": "r1",
+      "runId": "b",
+      "buildId": "rooms-01",
+      "findingId": "preview"
+    }
+  ],
+  "childRevision": "r2",
+  "adopt": [
+    {
+      "id": "threat-display",
+      "subject": "Threat presentation",
+      "constraint": "required",
+      "origin": "evidence",
+      "rationale": "The scripted room-patrol example suggests trying a visible destination preview.",
+      "value": "Preview the next patrol destination before each choice."
+    }
+  ]
+}

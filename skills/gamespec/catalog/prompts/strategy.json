@@ -1,0 +1,22 @@
+{
+  "gather-method": {"prompt": "How are resources gathered?", "trial": "Gather, build, recruit and attack."},
+  "army-capacity": {"prompt": "What limits army production?"},
+  "move-range": {"prompt": "What determines movement range?", "trial": "Attack from two terrain types."},
+  "combat-terrain": {"prompt": "How does terrain affect combat?"},
+  "expansion-cost": {"prompt": "What makes expansion worth the cost?", "trial": "Found a second settlement near a rival."},
+  "victory-paths": {"prompt": "Which victory paths compete?"},
+  "political-limits": {"prompt": "What limits political decisions?", "trial": "Resolve a dispute through negotiation or force."},
+  "diplomatic-change": {"prompt": "How do relationships change over time?"},
+  "supply-morale": {"prompt": "How do supplies affect morale?", "trial": "Cut a unit's supply line."},
+  "fog-of-war": {"prompt": "What does each side know?"},
+  "tower-placement": {"prompt": "Where can defenses be built?", "trial": "Try blocking the last enemy route."},
+  "path-blocking": {"prompt": "Can towers redirect paths?"},
+  "formation-changes": {"prompt": "What can change before combat?", "trial": "Change formation and replay a fight."},
+  "auto-targeting": {"prompt": "How are targets chosen?"},
+  "lane-control": {"prompt": "What creates lane pressure?", "trial": "Capture an objective and observe nearby lanes."},
+  "team-objectives": {"prompt": "Which objectives help the whole team?"},
+  "trajectory": {"prompt": "What affects trajectories?", "trial": "Repeat a shot after a crater forms."},
+  "impact-terrain": {"prompt": "Can impacts change the terrain?"},
+  "divine-control": {"prompt": "How directly can the player intervene?", "trial": "Alter one condition and watch adaptation."},
+  "independent-agents": {"prompt": "What do inhabitants decide independently?"}
+}

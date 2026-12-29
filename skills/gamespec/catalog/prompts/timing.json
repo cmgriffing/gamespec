@@ -1,0 +1,13 @@
+{
+  "clock": {
+    "prompt": "What advances the world and what can happen while the player waits?",
+    "options": ["Turns", "Real time", "A mix"]
+  },
+  "patrol": {"prompt": "What advances a guard's patrol?", "trial": "Wait without acting, then move once."},
+  "cards": {"prompt": "What advances time when cards are in play?"},
+  "shared": {
+    "prompt": "What advances the patrol while the player considers and plays cards?",
+    "options": ["Each card", "End of a turn", "Continuous movement"],
+    "trial": "Wait, play one card, then compare the guard's position."
+  }
+}
